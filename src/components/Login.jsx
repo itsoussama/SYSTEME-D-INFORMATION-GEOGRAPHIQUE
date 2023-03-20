@@ -7,6 +7,9 @@ import { useEffect, useState } from 'react';
 
 function Login() {
     const [user, setUser] = useState({})
+    const [errors, setErrors] = useState(false)
+    //Password or username is incorrect
+    const [errorMsg, setErrorMsg] = useState('')
     useEffect(() => {
         document.title = 'Chichaoua | Login'
     })
@@ -41,8 +44,8 @@ function Login() {
             {/* Pattern */}
             <div className="overflow-hidden relative h-56">
                 <div className="pattern scale-150 md:scale-100  h-full mt-5 w-full overflow-hidden">
-                    <div className="title bg-mainColor scale-[0.7] md:scale-100 absolute -left-0 md:left-0 top-1/2 -translate-y-1/2 py-5 px-0 md:px-8 w-full md:w-3/6 xl:w-2/5">
-                        <p className='uppercase text-center text-lg md:text-2xl font-medium'>Programme equipements publics locaux</p>
+                    <div className="title bg-[#F9F0D6] scale-[0.7] md:scale-100 absolute -left-0 md:left-0 top-1/2 -translate-y-1/2 py-5 px-0 md:px-8 w-full md:w-3/6 xl:w-2/5">
+                        <p className='uppercase text-center text-lg md:text-2xl font-bold'>Programme equipements publics locaux</p>
                     </div>
                 </div>
             </div>
@@ -58,22 +61,25 @@ function Login() {
             <div className="container mx-auto">
                 <div className="login-content relative flex flex-col md:flex-row items-center gap-2">
                     <div className="text-content flex flex-col md:w-1/2 py-10 px-5">
-                        <p className=' text-lg md:text-xl my-2'>Plateforme de collecte, d'actualisation et d'analyse des équipements publics locaux</p>
-                        <p className='place-self-end text-lg md:text-xl my-2'>منصة جمع وتحيين وتحليل المعطيات حول المرافق العمومية المحلية</p>
+                        <p className='info-fr text-lg md:text-xl lg:text-2xl xl:text-3xl my-2'>Plateforme de collecte, d'actualisation et d'analyse des équipements publics locaux</p>
+                        <p className='info-ar place-self-end text-lg md:text-xl lg:text-2xl xl:text-3xl my-2 text-right'>منصة جمع وتحيين وتحليل المعطيات حول المرافق العمومية المحلية</p>
                     </div>
-                    <div className="login md:absolute right-0 lg:right-20 -top-6 lg:-top-14 rounded-xl w-4/5 shadow-md md:shadow md:w-6/12 lg:w-2/6  p-8 lg:p-10 bg-gray-100">
+                    <div className="login md:absolute -right-5 lg:right-12 xl:right-28 -top-9 lg:-top-20 rounded-xl w-4/5 shadow-md md:shadow md:w-6/12 lg:w-5/12 xl:w-2/6  p-8 lg:p-10 bg-[#FFFFFF80]">
+                            <h1 className='text-lg font-bold md:text-3xl lg:text-4xl mb-4'>Connexion</h1>
+                        {errorMsg !== '' && <div className='bg-red-300 text-red-900 p-2 my-5'>
+                            {errorMsg}
+                            </div>}
                         <form action="" onSubmit={submitHandler}>
-                            <h1 className='text-lg md:text-3xl mb-4'>Connexion</h1>
 
                             <div className="username flex flex-col">
                                 <label htmlFor="username" className='text-sm mb-1'>Identifiant</label>
-                                <input type="text" name="username" id="username" className='p-2 bg-mainColor mb-5 rounded-md' onChange={changeHandle} />
+                                <input type="text" name="username" id="username" required className={`p-2 border-4 ${errors ? 'border-red-500': 'border-mainColor'}  mb-5 rounded-md`} onChange={changeHandle} />
                             </div>
                             <div className="password flex flex-col">
                                 <label htmlFor="password" className='text-sm mb-1'>Mot de pass</label>
-                                <input type="password" name="password" id="password" className='p-2 bg-mainColor mb-5 rounded-md' onChange={changeHandle} />
+                                <input type="password" name="password" id="password" required className={`p-2 border-4 ${errors ? 'border-red-500': 'border-mainColor'}  mb-5 rounded-md`} onChange={changeHandle} />
                             </div>
-                            <input type="submit" value="Se Connecter" className='cursor-pointer w-full my-2 bg-mainColor duration-300 hover:bg-zinc-300 py-3 rounded-lg' />
+                            <input type="submit" value="Se Connecter" className='cursor-pointer w-full my-2 text-white text-lg bg-mainColor duration-300 hover:bg-mainColorHover py-3 rounded-md' />
                             <Link to={'/forget-password'} className='text-sm'>Mot de pass oublié?</Link>
                         </form>
                     </div>

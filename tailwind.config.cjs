@@ -7,7 +7,9 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        "mainColor": '#d9d9d9'
+        "mainColor": '#806B2F',
+        "mainColorHover": '#6c5a27',
+
       }
     },
   },

@@ -4,3 +4,7 @@
     background-size: cover;
     background-position: 0px 50%;
 }
+
+.info-fr {
+    line-height: 1.5 !important;
+}
