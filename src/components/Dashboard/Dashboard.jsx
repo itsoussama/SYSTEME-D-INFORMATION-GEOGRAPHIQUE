@@ -1,73 +1,44 @@
-import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
-import { Doughnut } from "react-chartjs-2";
+import {
+  Chart as ChartJS,
+  ArcElement,
+  Tooltip,
+  Legend,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+} from "chart.js";
+import { Bar, Doughnut } from "react-chartjs-2";
+import Header from "../Layout/Header";
+import { etablissement, PopOptions, etabOptions, population } from "./Data";
 
-ChartJS.register(ArcElement, Tooltip, Legend);
-
-export const data = {
-  labels: ["Marrakech", "Chichaoua", "Al Haouz", "El Kelâa des Sraghna"],
-  datasets: [
-    {
-      label: "Etablisement",
-      data: [12, 19, 3, 5],
-      backgroundColor: [
-        "#f72585",
-        "#7209b7",
-        "#3a0ca3",
-        "#4361ee",
-        "#4cc9f0",
-        "#b3efb2",
-      ],
-      borderWidth: 0,
-    },
-  ],
-};
-
-const options = {
-  plugins: {
-    legend: {
-      display: true,
-      position: "bottom",
-      labels: {
-        boxWidth: 20,
-        boxHeight: 7,
-        font: {
-          size: 10,
-        },
-        hidden: true,
-        padding: 20,
-        usePointStyle: true,
-        pointStyle: "circle",
-        color: "gray",
-      },
-    },
-    tooltip: {
-      // backgroundColor: 'rgb(255,255,255,0.7)',
-      usePointStyle: true,
-      pointStyle: "circle",
-      xAlign: "left",
-      titleSpacing: 15,
-      padding: 10,
-      boxPadding: 10,
-    },
-  },
-};
+import './Dashboard.css'
+ChartJS.register(
+  ArcElement,
+  Tooltip,
+  Legend,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title
+);
 
 function IndicatorTypeA() {
   return (
-    <div className='flex h-full w-72 flex-col gap-5 rounded-md bg-slate-50 p-6'>
+    <div className='flex max-h-sm w-full max-w-md flex-col flex-wrap gap-5 rounded-md bg-slate-50 p-9'>
       <span className='text-lg font-semibold'>
         Nombre d'Etablisement Scolaire par Province
       </span>
-      <Doughnut data={data} options={options} />
+      <Doughnut data={etablissement} options={etabOptions} />
     </div>
   );
 }
 
 function IndicatorTypeB() {
   return (
-    <div className='h-full w-fit space-y-6 rounded-md bg-slate-50 p-6'>
+    <div className='h-full w-full space-y-6 rounded-md bg-slate-50 p-9'>
       <div className='flex items-center gap-x-14'>
-        <span className='w-28 text-lg font-medium'>Province par region</span>
+        <span className='w-28 text-lg font-semibold'>Province par region</span>
         <span className='text-sm'>
           <div className='flex flex-col gap-y-3'>
             <div className='space-x-3'>
@@ -125,11 +96,39 @@ function IndicatorTypeB() {
   );
 }
 
-export default function Dashboard() {
-    return (
-        <div className=" grid w-full h-full grid-flow-col max-w-max gap-3 items-center">
-            <IndicatorTypeB />
-            <IndicatorTypeA />
+function IndicatorTypeC() {
+  return (
+    <div className='flex h-full w-full min-w-max col-span-full sm:col-span-1 flex-col flex-wrap gap-5 rounded-md bg-slate-50 p-9'>
+      <div className="flex justify-between gap-8">
+        <span className='text-lg font-semibold w-52'>
+          Population des Douars par Commune
+        </span>
+        <div className='flex items-center gap-3'>
+          <label className='text-slate-500' htmlFor='region'>
+            Region
+          </label>
+          <select className='rounded-lg px-2 py-2' name='region' id='region'>
+            <option>Marrakech-Safi</option>
+            <option>Souss-Massa</option>
+            <option>Settat-Casablanca</option>
+            <option>Beni Mellal-Khénifra</option>
+          </select>
         </div>
-  )
+      </div>
+      <Bar data={population} options={ PopOptions } />
+    </div>
+  );
+}
+
+export default function Dashboard() {
+  return (
+    <>
+      <Header />
+      <div className='indicators grid h-full w-full max-w-max grid-cols-1 items-center px-5 gap-5 self-center sm:grid-cols-2 md:grid-cols-3'>
+        <IndicatorTypeB />
+        <IndicatorTypeA />
+        <IndicatorTypeC />
+      </div>
+    </>
+  );
 }
