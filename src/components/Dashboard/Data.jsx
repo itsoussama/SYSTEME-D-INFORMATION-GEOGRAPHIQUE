@@ -22,7 +22,6 @@ export const population = {
 
 export const PopOptions = {
   indexAxis: "y",
-  responsive: true,
   plugins: {
     legend: {
       display: false,
@@ -64,7 +63,7 @@ export const etabOptions = {
         boxWidth: 20,
         boxHeight: 7,
         font: {
-          size: 10,
+          size: 14,
         },
         hidden: true,
         padding: 20,

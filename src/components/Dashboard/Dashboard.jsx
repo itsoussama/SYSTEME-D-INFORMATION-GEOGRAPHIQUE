@@ -12,7 +12,17 @@ import { Bar, Doughnut } from "react-chartjs-2";
 import Header from "../Layout/Header";
 import { etablissement, PopOptions, etabOptions, population } from "./Data";
 
-import './Dashboard.css'
+import CountUp from "react-countup";
+import "./Dashboard.css";
+import { useEffect, useState } from "react";
+import {
+  faHouseChimney,
+  faRoad,
+  faTents,
+  faWater,
+} from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import SideBar from "../Layout/SideBar";
 ChartJS.register(
   ArcElement,
   Tooltip,
@@ -23,54 +33,39 @@ ChartJS.register(
   Title
 );
 
-function IndicatorTypeA() {
+function IndicatorTypeA({ title, gridTemplate }) {
   return (
-    <div className='flex max-h-sm w-full max-w-md flex-col flex-wrap gap-5 rounded-md bg-slate-50 p-9'>
-      <span className='text-lg font-semibold'>
-        Nombre d'Etablisement Scolaire par Province
-      </span>
-      <Doughnut data={etablissement} options={etabOptions} />
+    <div
+      className={`flex w-full flex-col flex-wrap items-center gap-5 rounded-md bg-slate-50 p-9 ${gridTemplate}`}
+    >
+      <span className='text-lg font-semibold sm:text-xl'>{title}</span>
+      <div>
+        <Doughnut data={etablissement} options={etabOptions} />
+      </div>
     </div>
   );
 }
 
-function IndicatorTypeB() {
+function IndicatorTypeB({ gridTemplate }) {
   return (
-    <div className='h-full w-full space-y-6 rounded-md bg-slate-50 p-9'>
-      <div className='flex items-center gap-x-14'>
-        <span className='w-28 text-lg font-semibold'>Province par region</span>
-        <span className='text-sm'>
-          <div className='flex flex-col gap-y-3'>
-            <div className='space-x-3'>
-              <label className='text-slate-500' htmlFor='region'>
-                Region
-              </label>
-              <select
-                className='rounded-lg px-2 py-2'
-                name='region'
-                id='region'
-              >
-                <option>Marrakech-Safi</option>
-                <option>Souss-Massa</option>
-                <option>Settat-Casablanca</option>
-                <option>Beni Mellal-Khénifra</option>
-              </select>
-            </div>
-            {/* <div className='space-x-3'>
-              <label className='text-slate-500' htmlFor='region'>
-                Province
-              </label>
-              <select
-                className='rounded-lg px-2 py-1'
-                name='province'
-                id='province'
-              >
-                <option>Marrakech</option>
-                <option>Chichaoua</option>
-                <option>Al Haouz</option>
-                <option>El Kelâa des Sraghna</option>
-              </select>
-            </div> */}
+    <div
+      className={`h-full w-full space-y-6 rounded-md bg-slate-50 p-9 ${gridTemplate}`}
+    >
+      <div className='flex flex-col items-start justify-between gap-x-14 gap-y-4 sm:flex-row lg:flex-col xl:flex-row'>
+        <span className='w-full text-lg font-semibold sm:text-xl'>
+          Province par region
+        </span>
+        <span className='self-end text-sm'>
+          <div className='flex items-center gap-3'>
+            <label className='text-slate-500' htmlFor='region'>
+              Region
+            </label>
+            <select className='rounded-lg px-2 py-2' name='region' id='region'>
+              <option>Marrakech-Safi</option>
+              <option>Souss-Massa</option>
+              <option>Settat-Casablanca</option>
+              <option>Beni Mellal-Khénifra</option>
+            </select>
           </div>
         </span>
       </div>
@@ -96,14 +91,16 @@ function IndicatorTypeB() {
   );
 }
 
-function IndicatorTypeC() {
+function IndicatorTypeC({ gridTemplate }) {
   return (
-    <div className='flex h-full w-full min-w-max col-span-full sm:col-span-1 flex-col flex-wrap gap-5 rounded-md bg-slate-50 p-9'>
-      <div className="flex justify-between gap-8">
-        <span className='text-lg font-semibold w-52'>
+    <div
+      className={`flex h-full w-full flex-col flex-wrap gap-5 rounded-md bg-slate-50 p-9 ${gridTemplate}`}
+    >
+      <div className='flex flex-col justify-between gap-8 sm:flex-row md:flex-col'>
+        <span className='w-full text-lg font-semibold sm:text-xl'>
           Population des Douars par Commune
         </span>
-        <div className='flex items-center gap-3'>
+        <div className='flex items-center gap-3 self-end'>
           <label className='text-slate-500' htmlFor='region'>
             Region
           </label>
@@ -115,7 +112,23 @@ function IndicatorTypeC() {
           </select>
         </div>
       </div>
-      <Bar data={population} options={ PopOptions } />
+      <Bar data={population} options={PopOptions} />
+    </div>
+  );
+}
+
+function IndicatorTypeD({ title, value, icon }) {
+  return (
+    <div className='flex h-full w-full flex-col justify-between gap-5 rounded-md bg-slate-50 p-9'>
+      <span className='text-start text-lg sm:text-xl'>{title}</span>
+      <div className='flex items-center gap-4'>
+        <div className='rounded-xl bg-blue-100 p-4 '>
+          <FontAwesomeIcon size='xl' className='text-blue-500' icon={icon} />
+        </div>
+        <span className='text-6xl'>
+          <CountUp end={value} />
+        </span>
+      </div>
     </div>
   );
 }
@@ -124,10 +137,38 @@ export default function Dashboard() {
   return (
     <>
       <Header />
-      <div className='indicators grid h-full w-full max-w-max grid-cols-1 items-center px-5 gap-5 self-center sm:grid-cols-2 md:grid-cols-3'>
-        <IndicatorTypeB />
-        <IndicatorTypeA />
-        <IndicatorTypeC />
+      <div className="flex relative">
+        <SideBar />
+        <div className='indicators grid h-full w-full max-w-screen-2xl grid-cols-2 items-center gap-5 self-center p-5 lg:grid-cols-3'>
+          <div className='col-start-1 col-end-3 grid w-full grid-cols-1 gap-5 text-lg font-semibold sm:grid-cols-2 lg:col-start-1 lg:col-end-3'>
+            <IndicatorTypeD
+              title={"Nombre de douar"}
+              value={250}
+              icon={faHouseChimney}
+            />
+            <IndicatorTypeD
+              title={"Nombre de sous douar"}
+              value={80}
+              icon={faTents}
+            />
+            <IndicatorTypeD
+              title={"Nombre de Resaux hydro"}
+              value={120}
+              icon={faWater}
+            />
+            <IndicatorTypeD title={"Nombre de voirie"} value={30} icon={faRoad} />
+          </div>
+          <IndicatorTypeB gridTemplate='col-start-1 col-end-3 lg:col-start-3 lg:col-end-4' />
+          <IndicatorTypeA
+            title={"Nombre d'Etablisement Scolaire par Province"}
+            gridTemplate='col-start-1 col-end-3 sm:col-start-1 sm:col-end-2'
+          />
+          <IndicatorTypeA
+            title={"Nombre d'Etablisement Santé par Province"}
+            gridTemplate='col-start-1 col-end-3 sm:col-start-2 sm:col-end-3'
+          />
+          <IndicatorTypeC gridTemplate='col-start-1 col-end-3 lg:col-start-3 lg:col-end-4' />
+        </div>
       </div>
     </>
   );
