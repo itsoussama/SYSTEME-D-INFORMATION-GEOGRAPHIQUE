@@ -40,7 +40,7 @@ function IndicatorTypeA({ title, gridTemplate }) {
     >
       <span className='text-lg font-semibold sm:text-xl'>{title}</span>
       <div>
-        <Doughnut data={etablissement} options={etabOptions} />
+        <Doughnut data={etablissement} options={etabOptions}/>
       </div>
     </div>
   );
@@ -139,7 +139,7 @@ export default function Dashboard() {
       <Header />
       <div className="flex relative">
         <SideBar />
-        <div className='indicators grid h-full w-full max-w-screen-2xl grid-cols-2 items-center gap-5 self-center p-5 lg:grid-cols-3'>
+        <div className='indicators grid h-full w-full ml-16 max-w-screen-2xl grid-cols-2 items-center gap-5 self-center p-5 lg:grid-cols-3'>
           <div className='col-start-1 col-end-3 grid w-full grid-cols-1 gap-5 text-lg font-semibold sm:grid-cols-2 lg:col-start-1 lg:col-end-3'>
             <IndicatorTypeD
               title={"Nombre de douar"}
