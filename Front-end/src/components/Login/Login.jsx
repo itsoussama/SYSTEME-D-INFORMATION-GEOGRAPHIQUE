@@ -1,43 +1,49 @@
-import interieur from '../../assets/interieur.png'
-import Targa from '../../assets/Targa.png'
-import pattern from '../../assets/pattern.svg'
+import interieur from './../../assets/interieur.png'
+import indh from './../../assets/indh.png'
+import pattern from './../../assets/pattern.svg'
 import './Login.css'
-import { Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { useContext, useEffect, useState } from 'react';
+import AuthContext from '../../context/AuthContext';
+
+// let csrf = null
+
+// function getCsrf() {
+//     if (csrf === null) {
+//         fetch('http://127.0.0.1:8000/csrf/')
+//         .then((res) => res.json())
+//         .then((data) => console.log(data))
+//         .catch((err) => console.log(err))
+//     }
+// }
 
 function Login() {
-    const [user, setUser] = useState({})
+    const [users, setUser] = useState({})
     const [errors, setErrors] = useState(false)
     //Password or username is incorrect
     const [errorMsg, setErrorMsg] = useState('')
+
+    const {user, loginUser, error} = useContext(AuthContext)
+    let navigate = useNavigate()
+    
     useEffect(() => {
         document.title = 'Chichaoua | Login'
+        // if(user) {
+        //     navigate(-1)
+        // }
     })
     function changeHandle(e) {
         setUser((prev) => ({...prev, [e.target.name] : e.target.value}))
     }
-    function submitHandler(e) {
-        e.preventDefault()
-        //? I customize the port to 9000, but default port is 8000
-        // fetch('127.0.0.1:9000', {
-        //     //! we need csrf Token here!!
-        //     method: "POST",
-        //     headers: {
-        //         'Content-Type' : 'application/json'
-        //     },
-        //     data: {
-        //         'user' : user
-        //     }
-        // })
-
-        console.log(user);
+    if(user) {
+        return <Navigate to={'/'} />
     }
     return ( 
         <>
-            {/* Logo of Minister and Targa */}
+            {/* Logo of Minister and indh */}
             <div className="container mx-auto">
                 <div className="flex justify-evenly px-5 pt-8 pb-7 md:pb-14">
-                    <img src={Targa} alt="" className='w-36 md:w-48' />
+                    <img src={indh} alt="" className='w-36 md:w-48 object-contain' />
                     <img src={interieur} alt="" className='w-36 md:w-48' />
                 </div>
             </div>
@@ -66,18 +72,16 @@ function Login() {
                     </div>
                     <div className="login md:absolute -right-5 lg:right-12 xl:right-28 -top-9 lg:-top-20 rounded-xl w-4/5 shadow-md md:shadow md:w-6/12 lg:w-5/12 xl:w-2/6  p-8 lg:p-10 bg-[#FFFFFF80]">
                             <h1 className='text-lg font-bold md:text-3xl lg:text-4xl mb-4'>Connexion</h1>
-                        {errorMsg !== '' && <div className='bg-red-300 text-red-900 p-2 my-5'>
-                            {errorMsg}
-                            </div>}
-                        <form action="" onSubmit={submitHandler}>
+                        {error && <div className='bg-red-300 text-red-900 p-2 my-5'>Username or password incorrect</div>}
+                        <form action="" onSubmit={loginUser}>
 
                             <div className="username flex flex-col">
                                 <label htmlFor="username" className='text-sm mb-1'>Identifiant</label>
-                                <input type="text" name="username" id="username" required className={`p-2 border-4 ${errors ? 'border-red-500': 'border-mainColor'}  mb-5 rounded-md`} onChange={changeHandle} />
+                                <input type="text" name="username" id="username" required className={`p-2 border-4 ${error ? 'border-red-500': 'border-mainColor'}  mb-5 rounded-md`} onChange={changeHandle} />
                             </div>
                             <div className="password flex flex-col">
                                 <label htmlFor="password" className='text-sm mb-1'>Mot de pass</label>
-                                <input type="password" name="password" id="password" required className={`p-2 border-4 ${errors ? 'border-red-500': 'border-mainColor'}  mb-5 rounded-md`} onChange={changeHandle} />
+                                <input type="password" name="password" id="password" required className={`p-2 border-4 ${error ? 'border-red-500': 'border-mainColor'}  mb-5 rounded-md`} onChange={changeHandle} />
                             </div>
                             <input type="submit" value="Se Connecter" className='cursor-pointer w-full my-2 text-white text-lg bg-mainColor duration-300 hover:bg-mainColorHover py-3 rounded-md' />
                             <Link to={'/forget-password'} className='text-sm'>Mot de pass oublié?</Link>
