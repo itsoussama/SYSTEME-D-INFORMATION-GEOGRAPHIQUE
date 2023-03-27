@@ -25,11 +25,6 @@ export const PopOptions = {
   plugins: {
     legend: {
       display: false,
-      position: "bottom",
-    },
-    title: {
-      display: false,
-      text: "Chart.js Bar Chart",
     },
   },
 };

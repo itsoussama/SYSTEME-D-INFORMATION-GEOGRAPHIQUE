@@ -7,12 +7,17 @@ import {
   LinearScale,
   BarElement,
   Title,
+  RadialLinearScale
 } from "chart.js";
-import { Bar, Doughnut } from "react-chartjs-2";
+
+import { Bar, Doughnut, PolarArea } from "react-chartjs-2";
+
 import Header from "../Layout/Header";
+
 import { etablissement, PopOptions, etabOptions, population } from "./Data";
 
 import CountUp from "react-countup";
+
 import "./Dashboard.css";
 import { useEffect, useState } from "react";
 import {
@@ -21,8 +26,11 @@ import {
   faTents,
   faWater,
 } from "@fortawesome/free-solid-svg-icons";
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
 import SideBar from "../Layout/SideBar";
+
 ChartJS.register(
   ArcElement,
   Tooltip,
@@ -30,7 +38,8 @@ ChartJS.register(
   CategoryScale,
   LinearScale,
   BarElement,
-  Title
+  Title,
+  RadialLinearScale
 );
 
 function IndicatorTypeA({ title, gridTemplate }) {
@@ -38,9 +47,9 @@ function IndicatorTypeA({ title, gridTemplate }) {
     <div
       className={`flex w-full flex-col flex-wrap items-center gap-5 rounded-md bg-slate-50 p-9 ${gridTemplate}`}
     >
-      <span className='text-lg font-semibold sm:text-xl'>{title}</span>
-      <div>
-        <Doughnut data={etablissement} options={etabOptions}/>
+      <div className="w-full max-w-[18rem] min-w-[15rem] space-y-5">
+        <span className='text-lg font-semibold sm:text-xl'>{title}</span>
+          <Doughnut data={etablissement} options={etabOptions}/>
       </div>
     </div>
   );
@@ -51,7 +60,7 @@ function IndicatorTypeB({ gridTemplate }) {
     <div
       className={`h-full w-full space-y-6 rounded-md bg-slate-50 p-9 ${gridTemplate}`}
     >
-      <div className='flex flex-col items-start justify-between gap-x-14 gap-y-4 sm:flex-row lg:flex-col xl:flex-row'>
+      <div className='flex flex-col items-start justify-between gap-x-14 gap-y-4 sm:flex-row lg:flex-col 2xl:flex-row'>
         <span className='w-full text-lg font-semibold sm:text-xl'>
           Province par region
         </span>
@@ -60,7 +69,7 @@ function IndicatorTypeB({ gridTemplate }) {
             <label className='text-slate-500' htmlFor='region'>
               Region
             </label>
-            <select className='rounded-lg px-2 py-2' name='region' id='region'>
+            <select className='rounded-lg px-2 py-2 text-xs' name='region' id='region'>
               <option>Marrakech-Safi</option>
               <option>Souss-Massa</option>
               <option>Settat-Casablanca</option>
@@ -94,9 +103,10 @@ function IndicatorTypeB({ gridTemplate }) {
 function IndicatorTypeC({ gridTemplate }) {
   return (
     <div
-      className={`flex h-full w-full flex-col flex-wrap gap-5 rounded-md bg-slate-50 p-9 ${gridTemplate}`}
+      className={`flex h-full w-full flex-col items-center flex-wrap gap-5 rounded-md bg-slate-50 p-9 ${gridTemplate}`}
     >
-      <div className='flex flex-col justify-between gap-8 sm:flex-row md:flex-col'>
+      <div className="w-full max-w-lg min-w-lg flex flex-col gap-10">
+      <div className='flex flex-col justify-between gap-8 sm:flex-row lg:flex-col'>
         <span className='w-full text-lg font-semibold sm:text-xl'>
           Population des Douars par Commune
         </span>
@@ -104,7 +114,7 @@ function IndicatorTypeC({ gridTemplate }) {
           <label className='text-slate-500' htmlFor='region'>
             Region
           </label>
-          <select className='rounded-lg px-2 py-2' name='region' id='region'>
+          <select className='rounded-lg px-2 py-2 text-xs' name='region' id='region'>
             <option>Marrakech-Safi</option>
             <option>Souss-Massa</option>
             <option>Settat-Casablanca</option>
@@ -112,7 +122,8 @@ function IndicatorTypeC({ gridTemplate }) {
           </select>
         </div>
       </div>
-      <Bar data={population} options={PopOptions} />
+        <Bar data={population} options={PopOptions} />
+      </div>
     </div>
   );
 }
@@ -122,7 +133,7 @@ function IndicatorTypeD({ title, value, icon }) {
     <div className='flex h-full w-full flex-col justify-between gap-5 rounded-md bg-slate-50 p-9'>
       <span className='text-start text-lg sm:text-xl'>{title}</span>
       <div className='flex items-center gap-4'>
-        <div className='rounded-xl bg-blue-100 p-4 '>
+        <div className='rounded-xl bg-blue-100 p-4'>
           <FontAwesomeIcon size='xl' className='text-blue-500' icon={icon} />
         </div>
         <span className='text-6xl'>
@@ -139,7 +150,7 @@ export default function Dashboard() {
       <Header />
       <div className="flex relative">
         <SideBar />
-        <div className='indicators grid h-full w-full ml-16 max-w-screen-2xl grid-cols-2 items-center gap-5 self-center p-5 lg:grid-cols-3'>
+        <div className='indicators grid h-full w-full ml-16 grid-cols-2 items-center gap-5 self-center p-5 lg:grid-cols-3'>
           <div className='col-start-1 col-end-3 grid w-full grid-cols-1 gap-5 text-lg font-semibold sm:grid-cols-2 lg:col-start-1 lg:col-end-3'>
             <IndicatorTypeD
               title={"Nombre de douar"}
