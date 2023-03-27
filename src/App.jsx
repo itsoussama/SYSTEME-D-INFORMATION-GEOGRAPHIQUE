@@ -1,7 +1,8 @@
 import './App.css'
 import Login from './components/Login/Login'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Secteur from './components/Secteur/Secteur';
+// import Secteur from './components/Secteur/Secteur';
+import Dashboard from './components/Dashboard/Dashboard';
 
 function App() {
 
@@ -10,7 +11,7 @@ function App() {
       <Router>
         <Routes>
           <Route path='/' element={<Login />} />
-          <Route path='/secteur' element={<Secteur />} />
+          <Route path='/Dashboard' element={<Dashboard />} />
         </Routes>
       </Router>
     </div>
