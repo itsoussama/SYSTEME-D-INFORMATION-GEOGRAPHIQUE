@@ -1,6 +1,6 @@
-import interieur from './../../assets/interieur.png'
-import Targa from './../../assets/Targa.png'
-import pattern from './../../assets/pattern.svg'
+import interieur from '../../assets/interieur.png'
+import Targa from '../../assets/Targa.png'
+import pattern from '../../assets/pattern.svg'
 import './Login.css'
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
