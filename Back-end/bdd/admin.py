@@ -1,0 +1,32 @@
+from django.contrib import admin
+from .models import Region, Province, Cercle, Bdt_commune, Bdt_centre, Bdt_caidat, Batiments_administratif, Secteurs, Etab_education, Service_etab_edu, Service_exist_edu, Nature_etab_edu, Type_etab_edu, Categorie_etab_edu, Secteur_etab_edu, Voirie, EtatVoirie, MilieuVoirie, TypeVoirie, Voie_ferree, Douar, Reseau_hydro, Etab_sante, Service_etab_sante, Service_exist_sante, TypeEtabSante
+# Register your models here.
+# class RegionAdmin(admin, ModelAdmin):
+#     list_display =('Code_region','Region_fr','Region_ar')
+
+admin.site.register(Region)
+admin.site.register(Province)
+admin.site.register(Cercle)
+admin.site.register(Bdt_commune)
+admin.site.register(Bdt_centre)
+admin.site.register(Bdt_caidat)
+admin.site.register(Batiments_administratif)
+admin.site.register(Secteurs)
+admin.site.register(Etab_education)
+admin.site.register(Service_etab_edu)
+admin.site.register(Service_exist_edu)
+admin.site.register(Secteur_etab_edu)
+admin.site.register(Nature_etab_edu)
+admin.site.register(Type_etab_edu)
+admin.site.register(Categorie_etab_edu)
+admin.site.register(Voirie)
+admin.site.register(EtatVoirie)
+admin.site.register(MilieuVoirie)
+admin.site.register(TypeVoirie)
+admin.site.register(Voie_ferree)
+admin.site.register(Douar)
+admin.site.register(Reseau_hydro)
+admin.site.register(Etab_sante)
+admin.site.register(Service_etab_sante)
+admin.site.register(Service_exist_sante)
+admin.site.register(TypeEtabSante)
