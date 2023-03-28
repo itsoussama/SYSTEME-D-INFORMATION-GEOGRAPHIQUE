@@ -7,7 +7,7 @@ import {
   LinearScale,
   BarElement,
   Title,
-  RadialLinearScale
+  RadialLinearScale,
 } from "chart.js";
 
 import { Bar, Doughnut, PolarArea } from "react-chartjs-2";
@@ -19,6 +19,7 @@ import { etablissement, PopOptions, etabOptions, population } from "./Data";
 import CountUp from "react-countup";
 
 import "./Dashboard.css";
+
 import { useEffect, useState } from "react";
 import {
   faHouseChimney,
@@ -47,9 +48,9 @@ function IndicatorTypeA({ title, gridTemplate }) {
     <div
       className={`flex w-full flex-col flex-wrap items-center gap-5 rounded-md bg-slate-50 p-9 ${gridTemplate}`}
     >
-      <div className="w-full max-w-[18rem] min-w-[15rem] space-y-5">
+      <div className='w-full min-w-[15rem] max-w-[18rem] space-y-5'>
         <span className='text-lg font-semibold sm:text-xl'>{title}</span>
-          <Doughnut data={etablissement} options={etabOptions}/>
+        <Doughnut data={etablissement} options={etabOptions} />
       </div>
     </div>
   );
@@ -69,7 +70,11 @@ function IndicatorTypeB({ gridTemplate }) {
             <label className='text-slate-500' htmlFor='region'>
               Region
             </label>
-            <select className='rounded-lg px-2 py-2 text-xs' name='region' id='region'>
+            <select
+              className='rounded-lg px-2 py-2 text-xs'
+              name='region'
+              id='region'
+            >
               <option>Marrakech-Safi</option>
               <option>Souss-Massa</option>
               <option>Settat-Casablanca</option>
@@ -103,25 +108,31 @@ function IndicatorTypeB({ gridTemplate }) {
 function IndicatorTypeC({ gridTemplate }) {
   return (
     <div
-      className={`flex h-full w-full flex-col items-center flex-wrap gap-5 rounded-md bg-slate-50 p-9 ${gridTemplate}`}
+      className={`flex h-full w-full flex-col flex-wrap items-center gap-5 rounded-md bg-slate-50 p-9 ${gridTemplate}`}
     >
-      <div className="w-full max-w-lg min-w-lg flex flex-col gap-10">
-      <div className='flex flex-col justify-between gap-8 sm:flex-row lg:flex-col'>
-        <span className='w-full text-lg font-semibold sm:text-xl'>
-          Population des Douars par Commune
-        </span>
-        <div className='flex items-center gap-3 self-end'>
-          <label className='text-slate-500' htmlFor='region'>
-            Region
-          </label>
-          <select className='rounded-lg px-2 py-2 text-xs' name='region' id='region'>
-            <option>Marrakech-Safi</option>
-            <option>Souss-Massa</option>
-            <option>Settat-Casablanca</option>
-            <option>Beni Mellal-Khénifra</option>
-          </select>
+      <div className='min-w-lg flex w-full max-w-lg flex-col gap-10'>
+        <div className='flex flex-col justify-between gap-8 sm:flex-row lg:flex-col'>
+          <span className='w-full text-lg font-semibold sm:text-xl'>
+            Population des Douars par Commune
+          </span>
+          <div className='flex items-center gap-3 self-end'>
+            <label className='text-slate-500' htmlFor='region'>
+              Region
+            </label>
+            <select
+              className='rounded-lg px-2 py-2 text-xs'
+              name='region'
+              id='region'
+            >
+              <div className='menu'>
+                <option>Marrakech-Safi</option>
+                <option>Souss-Massa</option>
+                <option>Settat-Casablanca</option>
+                <option>Beni Mellal-Khénifra</option>
+              </div>
+            </select>
+          </div>
         </div>
-      </div>
         <Bar data={population} options={PopOptions} />
       </div>
     </div>
@@ -145,12 +156,89 @@ function IndicatorTypeD({ title, value, icon }) {
 }
 
 export default function Dashboard() {
+  const [isSelected, setIsSelected] = useState({
+    region: "",
+    province: "",
+    commune: "",
+  });
+
+  const handelSelect = (e) => {
+    setIsSelected(
+      (isSelected) =>
+        !e.target.options.selectedIndex == 0 ? {
+          ...isSelected,
+          [e.target.id]: e.target.value,
+        } :
+        {
+          ...isSelected,
+          [e.target.id]: "",
+        }
+    );
+  };
   return (
     <>
       <Header />
-      <div className="flex relative">
+      <div className='relative flex'>
         <SideBar />
-        <div className='indicators grid h-full w-full ml-16 grid-cols-2 items-center gap-5 self-center p-5 lg:grid-cols-3'>
+        <div className='indicators ml-16 grid h-full w-full grid-cols-2 items-center gap-5 self-center p-5 lg:grid-cols-3'>
+          {/* section for filtering the data below */}
+          <div className='col-span-full my-3 flex flex-wrap gap-6 filter sm:gap-x-12'>
+            <div className='flex items-center gap-3 self-end'>
+              <label className='text-slate-500' htmlFor='region'>
+                Region
+              </label>
+              <select
+                className='rounded-lg bg-slate-100 px-2 py-2 text-xs'
+                name='region'
+                id='region'
+                onChange={handelSelect}
+                // onChange={e => console.log(e.target.options.selectedIndex)}
+              >
+                <option>None</option>
+                <option>Marrakech-Safi</option>
+                <option>Souss-Massa</option>
+                <option>Settat-Casablanca</option>
+                <option>Beni Mellal-Khénifra</option>
+              </select>
+            </div>
+            <div className='flex items-center gap-3 self-end'>
+              <label className='text-slate-500' htmlFor='region'>
+                Province
+              </label>
+              <select
+                className='rounded-lg bg-slate-100 px-2 py-2 text-xs'
+                name='province'
+                id='province'
+                onChange={handelSelect}
+                disabled={isSelected.region ? false : true}
+              >
+                <option>None</option>
+                <option>Marrakech-Safi</option>
+                <option>Souss-Massa</option>
+                <option>Settat-Casablanca</option>
+                <option>Beni Mellal-Khénifra</option>
+              </select>
+            </div>
+            <div className='flex items-center gap-3 self-end'>
+              <label className='text-slate-500' htmlFor='region'>
+                Commune
+              </label>
+              <select
+                className='rounded-lg bg-slate-100 px-2 py-2 text-xs'
+                name='commune'
+                id='commune'
+                onChange={handelSelect}
+                disabled={isSelected.province ? false : true}
+              >
+                <option>None</option>
+                <option>Marrakech-Safi</option>
+                <option>Souss-Massa</option>
+                <option>Settat-Casablanca</option>
+                <option>Beni Mellal-Khénifra</option>
+              </select>
+            </div>
+          </div>
+          {/* Indicators for the dashbord */}
           <div className='col-start-1 col-end-3 grid w-full grid-cols-1 gap-5 text-lg font-semibold sm:grid-cols-2 lg:col-start-1 lg:col-end-3'>
             <IndicatorTypeD
               title={"Nombre de douar"}
@@ -167,7 +255,11 @@ export default function Dashboard() {
               value={120}
               icon={faWater}
             />
-            <IndicatorTypeD title={"Nombre de voirie"} value={30} icon={faRoad} />
+            <IndicatorTypeD
+              title={"Nombre de voirie"}
+              value={30}
+              icon={faRoad}
+            />
           </div>
           <IndicatorTypeB gridTemplate='col-start-1 col-end-3 lg:col-start-3 lg:col-end-4' />
           <IndicatorTypeA
