@@ -1,8 +1,36 @@
-from django.http import JsonResponse
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.views import TokenObtainPairView
+from ..models import (
+    Region,
+    Cercle,
+    Batiments_administratif,
+    Bdt_caidat,
+    Bdt_centre,
+    Bdt_commune,
+    Province,
+    Secteur_etab_edu,
+    Secteurs,
+    Service_etab_edu,
+    Service_etab_sante,
+    Service_exist_edu,
+    Service_exist_sante,
+    Etab_sante,
+    Nature_etab_edu,
+    Categorie_etab_edu,
+    Type_etab_edu,
+    Etab_education,
+    Voirie,
+    Voie_ferree,
+    TypeVoirie,
+    MilieuVoirie,
+    EtatVoirie,
+    NiveauVoirie,
+    Douar,
+    Reseau_hydro,
+    TypeEtabSante,
+)
 
 
 class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
@@ -33,3 +61,9 @@ def getRoute(request):
         '/api/token/refresh'
     ]
     return Response(routes)
+
+
+@api_view(['GET'])
+def getRegion(request):
+
+    return Response('Region')
