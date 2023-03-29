@@ -140,18 +140,27 @@ export const etabSanteOptions = {
   },
 };
 export const etabSanteEquipeMed = {
-  labels: ["Marrakech", "Chichaoua", "Al Haouz", "El Kelâa des Sraghna"],
+  labels: [
+    "hopitaux 1",
+    "hopitaux 2",
+    "hopitaux 3",
+    "hopitaux 4",
+    "hopitaux 5",
+    "hopitaux 6",
+    "hopitaux 7",
+    "hopitaux 8",
+  ],
   datasets: [
     {
-      label: "csrf",
-      data: [12, 19, 3, 5],
+      label: "Médecins",
+      data: [2, 0, 3, 5, 4, 1, 0, 2],
       backgroundColor: "#f72585",
       borderWidth: 0,
       stack: "Stack 0",
     },
     {
-      label: "ld",
-      data: [18, 2, 15, 1],
+      label: "infirmiers",
+      data: [4, 2, 2, 1, 0, 5, 4, 2],
       backgroundColor: "#7209b7",
       borderWidth: 0,
       stack: "Stack 0",
@@ -160,15 +169,17 @@ export const etabSanteEquipeMed = {
 };
 
 export const etabSanteEquipeMedOptions = {
+  responsive: true,
+  interaction: {
+    mode: "index",
+    intersect: false,
+  },
   scales: {
     x: {
       stacked: true,
     },
     y: {
       stacked: true,
-      ticks: {
-        beginAtZero: true,
-      },
     },
   },
   plugins: {

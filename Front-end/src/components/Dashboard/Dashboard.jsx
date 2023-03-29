@@ -325,7 +325,9 @@ export default function Dashboard() {
             gridTemplate='col-start-1 col-end-3 md:col-start-2 md:col-end-3 lg:col-start-1 lg:col-end-2'
           />
           <IndicatorTypeC
-            title={"Nombre d'Etablisement Santé par type"}
+            title={
+              "Nombre de médecins et d'infirmiers dans les etablissement sante"
+            }
             data={etabSanteEquipeMed}
             options={etabSanteEquipeMedOptions}
             deviceType={isMobile}
