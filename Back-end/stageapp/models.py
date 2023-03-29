@@ -9,6 +9,45 @@ class Region(models.Model):
     Region_ar = models.CharField(max_length=50)
     # Geom        = models.GeometryField()
 
+    @property
+    def Region_fr(self):
+        return self.place.Region_fr
+
+    def __str__(self):
+        return self.Region_fr
+
+
+class Region_V2(models.Model):
+    Code_region = models.CharField(max_length=20, primary_key=True)
+    Region_fr = models.CharField(max_length=50)
+    Region_ar = models.CharField(max_length=50)
+
+    @property
+    def Region_fr(self):
+        return self.place
+
+    def __str__(self):
+        return self.Region_fr
+
+
+class TestRgion(models.Model):
+    name = models.CharField(max_length=150)
+    place = models.ForeignKey(
+        Region_V2, related_name='places', related_query_name='place', on_delete=models.CASCADE)
+
+    # @property
+    # def Region_ar(self):
+    #     return self.place.Region_fr
+
+
+class TestRgi(models.Model):
+    name = models.CharField(max_length=150)
+    place = models.ForeignKey(Region_V2, on_delete=models.CASCADE)
+
+    @property
+    def Region_ar(self):
+        return self.place.Region_ar
+
 
 class Province(models.Model):
     Code_province = models.CharField(max_length=20, primary_key=True)
@@ -60,11 +99,17 @@ class Bdt_centre(models.Model):
     Centre_fr = models.CharField("nom de centre", max_length=50)
     Centre_ar = models.CharField("nom de centre en arabe", max_length=50)
 
+    def __str__(self):
+        return self.Centre_fr
+
 
 class Secteurs(models.Model):
     Code_secteur = models.CharField(max_length=15, primary_key=True)
     Secteur = models.CharField(max_length=30)
     Code_secteur_parent = models.ForeignKey('self', on_delete=models.CASCADE)
+
+    def __str__(self):
+        return self.Secteur
 
 # Etab education
 
@@ -72,17 +117,52 @@ class Secteurs(models.Model):
 class Secteur_etab_edu(models.Model):
     Secteur_edu = models.CharField(max_length=40)
 
+    def __str__(self):
+        return self.Secteur_edu
+
 
 class Nature_etab_edu(models.Model):
     Nature_etab = models.CharField(max_length=40)
+
+    def __str__(self):
+        return self.Nature_etab
 
 
 class Categorie_etab_edu(models.Model):
     Categorie_etab = models.CharField(max_length=40)
 
+    def __str__(self):
+        return self.Categorie_etab
+
 
 class Type_etab_edu(models.Model):
     Type_etab = models.CharField(max_length=40)
+
+    def __str__(self):
+        return self.Type_etab
+
+
+class Etab_education_test(models.Model):
+    Code_etab_edu = models.CharField(max_length=20, primary_key=True)
+    Code_gresa = models.CharField(max_length=10, unique=True)
+    Code_secteur = models.ForeignKey(
+        Secteurs, related_name='secteur', on_delete=models.CASCADE)
+    Etablissement_fr = models.CharField(max_length=100)
+    Etablissement_ar = models.CharField(max_length=100)
+    Secteur_etab = models.ForeignKey(
+        Secteur_etab_edu, related_name='SecteurEdu', on_delete=models.CASCADE)
+    Nature_etab = models.ForeignKey(
+        Nature_etab_edu, related_name='NatureEtab', on_delete=models.CASCADE)
+    Categorie_etab = models.ForeignKey(
+        Categorie_etab_edu, related_name='CategorieEtab', on_delete=models.CASCADE)
+    Type_etab = models.ForeignKey(
+        Type_etab_edu, related_name='TypeEtab', on_delete=models.CASCADE)
+    Fonctionne = models.CharField(max_length=3)
+    Nbr_enseignant_h = models.IntegerField()
+    Nbr_enseignant_f = models.IntegerField()
+    Nbr_inscrit_g = models.IntegerField()
+    Nbr_inscrit_f = models.IntegerField()
+    # Geom              = models.GeometryField()
 
 
 class Etab_education(models.Model):
@@ -112,6 +192,8 @@ class Etab_education(models.Model):
     Longitude = models.TextField()
     Latitude = models.TextField()
     # Geom              = models.GeometryField()
+
+# Test
 
 
 class Service_etab_edu(models.Model):

@@ -1,5 +1,6 @@
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
+from rest_framework import viewsets
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.views import TokenObtainPairView
 from ..models import (
@@ -19,6 +20,7 @@ from ..models import (
     Etab_sante,
     Nature_etab_edu,
     Categorie_etab_edu,
+    TestRgion,
     Type_etab_edu,
     Etab_education,
     Voirie,
@@ -30,7 +32,11 @@ from ..models import (
     Douar,
     Reseau_hydro,
     TypeEtabSante,
+    Etab_education_test,
+    Region_V2,
+    TestRgi,
 )
+from .serializers import EtabEduSerializers, SecteurSerializers
 
 
 class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
@@ -64,6 +70,23 @@ def getRoute(request):
 
 
 @api_view(['GET'])
-def getRegion(request):
+def getSecteurs(request):
+    secteurs = Secteurs.objects.all()
+    secteurSerializers = SecteurSerializers(secteurs, many=True)
+    return Response(secteurSerializers.data)
 
-    return Response('Region')
+
+@api_view(['GET'])
+def getEdus(request):
+    edu = Etab_education_test.objects.all()
+    eduSerializers = EtabEduSerializers(edu, many=True)
+    return Response(eduSerializers.data)
+
+
+@api_view(['POST'])
+def setEdus(request):
+    serializer = EtabEduSerializers(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    serializer.save()
+
+    return Response(serializer.data)

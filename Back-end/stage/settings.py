@@ -131,7 +131,7 @@ WSGI_APPLICATION = 'stage.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'BDD_Chichaoua',
+        'NAME': 'test_db_django',
         'USER': 'postgres',
         'PASSWORD': '2002',
         'HOST': 'localhost',

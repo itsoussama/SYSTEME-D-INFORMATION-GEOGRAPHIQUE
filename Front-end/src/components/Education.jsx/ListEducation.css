@@ -1,0 +1,12 @@
+.table-content::-webkit-scrollbar {
+    height: 10px;
+}
+
+.table-content::-webkit-scrollbar-track {
+    background: #F0F9FF;
+}
+
+.table-content::-webkit-scrollbar-thumb {
+    background-color: #7DD3FC;
+
+}
