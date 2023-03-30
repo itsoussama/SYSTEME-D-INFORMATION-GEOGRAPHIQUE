@@ -16,7 +16,7 @@ function App() {
           
           <Routes>
               <Route path='/login' element={<Login />} />
-              <Route path='/Dashboard' element={<PrivateRoute user={user}><Dashboard /></PrivateRoute>} />
+              <Route path='/' element={<PrivateRoute user={user}><Dashboard /></PrivateRoute>} />
           </Routes>
           
       </AuthProvider>

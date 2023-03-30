@@ -95,26 +95,30 @@ function IndicatorTypeB({ title, gridTemplate, data, options }) {
         </span>
       </div>
       <table className='w-full'>
-        <tr>
-          <th className='text-start text-slate-600'>Commune</th>
-          <th className='text-start text-slate-600'>Nom Etablissement</th>
-        </tr>
-        <tr className='h-12'>
-          <td className='text-sm text-slate-500'>Ahdil</td>
-          <td className='text-sm text-slate-500'>Houggat</td>
-        </tr>
-        <tr className='h-12 border-t-2'>
-          <td className='text-sm text-slate-500'>Ait Hadi</td>
-          <td className='text-sm text-slate-500'>Ait Hadi</td>
-        </tr>
-        <tr className='h-12 border-t-2'>
-          <td className='text-sm text-slate-500'>Lamzoudia</td>
-          <td className='text-sm text-slate-500'>Sidi Amara</td>
-        </tr>
-        <tr className='h-12 border-t-2'>
-          <td className='text-sm text-slate-500'>Oulad Moumna</td>
-          <td className='text-sm text-slate-500'>Oulad Moumna</td>
-        </tr>
+        <thead>
+          <tr>
+            <th className='text-start text-slate-600'>Commune</th>
+            <th className='text-start text-slate-600'>Nom Etablissement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr className='h-12'>
+            <td className='text-sm text-slate-500'>Ahdil</td>
+            <td className='text-sm text-slate-500'>Houggat</td>
+          </tr>
+          <tr className='h-12 border-t-2'>
+            <td className='text-sm text-slate-500'>Ait Hadi</td>
+            <td className='text-sm text-slate-500'>Ait Hadi</td>
+          </tr>
+          <tr className='h-12 border-t-2'>
+            <td className='text-sm text-slate-500'>Lamzoudia</td>
+            <td className='text-sm text-slate-500'>Sidi Amara</td>
+          </tr>
+          <tr className='h-12 border-t-2'>
+            <td className='text-sm text-slate-500'>Oulad Moumna</td>
+            <td className='text-sm text-slate-500'>Oulad Moumna</td>
+          </tr>
+        </tbody>
       </table>
     </div>
   );
