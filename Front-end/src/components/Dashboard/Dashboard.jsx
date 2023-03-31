@@ -170,8 +170,8 @@ function IndicatorTypeD({ title, value, icon }) {
     <div className='flex h-full w-full flex-col justify-between gap-5 rounded-md bg-slate-50 p-9'>
       <span className='text-start text-lg sm:text-xl'>{title}</span>
       <div className='flex items-center gap-4'>
-        <div className='rounded-xl bg-blue-100 p-4'>
-          <FontAwesomeIcon size='xl' className='text-blue-500' icon={icon} />
+        <div className='rounded-xl bg-fieldDrab-50 p-4'>
+          <FontAwesomeIcon size='xl' className='text-fieldDrab-500' icon={icon} />
         </div>
         <span className='text-6xl'>
           <CountUp end={value} />

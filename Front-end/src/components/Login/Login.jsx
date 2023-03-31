@@ -77,13 +77,13 @@ function Login() {
 
                             <div className="username flex flex-col">
                                 <label htmlFor="username" className='text-sm mb-1'>Identifiant</label>
-                                <input type="text" name="username" id="username" required className={`p-2 border-4 ${error ? 'border-red-500': 'border-mainColor'}  mb-5 rounded-md`} onChange={changeHandle} />
+                                <input type="text" name="username" id="username" required className={`p-2 border-4 ${error ? 'border-red-500': 'border-fieldDrab-500'}  mb-5 rounded-md`} onChange={changeHandle} />
                             </div>
                             <div className="password flex flex-col">
                                 <label htmlFor="password" className='text-sm mb-1'>Mot de pass</label>
-                                <input type="password" name="password" id="password" required className={`p-2 border-4 ${error ? 'border-red-500': 'border-mainColor'}  mb-5 rounded-md`} onChange={changeHandle} />
+                                <input type="password" name="password" id="password" required className={`p-2 border-4 ${error ? 'border-red-500': 'border-fieldDrab-500'}  mb-5 rounded-md`} onChange={changeHandle} />
                             </div>
-                            <input type="submit" value="Se Connecter" className='cursor-pointer w-full my-2 text-white text-lg bg-mainColor duration-300 hover:bg-mainColorHover py-3 rounded-md' />
+                            <input type="submit" value="Se Connecter" className='cursor-pointer w-full my-2 text-white text-lg bg-fieldDrab-500 duration-300 hover:bg-mainColorHover py-3 rounded-md' />
                             <Link to={'/forget-password'} className='text-sm'>Mot de pass oublié?</Link>
                         </form>
                     </div>
