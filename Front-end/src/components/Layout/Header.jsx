@@ -2,7 +2,7 @@ import { useContext, useEffect, useRef, useState } from "react";
 import userImg from "../../assets/user.png";
 import AuthContext from "../../context/AuthContext";
 
-export default function Header() {
+export default function Header({page}) {
   const { user, logoutUser } = useContext(AuthContext);
   const [isShow, setShow] = useState(false);
   const profileStg = useRef();
@@ -18,8 +18,8 @@ export default function Header() {
   });
 
   return (
-    <header className='flex h-max w-full justify-between bg-fieldDrab-500 py-5 px-12 text-white'>
-      <h1>Dashboard</h1>
+    <header className='flex h-max w-full justify-between bg-fieldDrab-500 py-5 px-6 text-white z-50'>
+      <h1 className="text-xl">{ page }</h1>
       <div className='profile flex items-center gap-3'>
         <span className='text-xs'>Bonjour, {user.name}</span>
         <div

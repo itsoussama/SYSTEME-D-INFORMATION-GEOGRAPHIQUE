@@ -5,6 +5,7 @@ import PrivateRoute from './utils/PrivateRoute';
 import AuthContext, { AuthProvider } from './context/AuthContext';
 import React, { useContext } from 'react';
 import Dashboard from './components/Dashboard/Dashboard';
+import DataEntry from './components/DataEntry/DataEntry';
 
 function App() {
   let { user } = useContext(AuthContext)
@@ -16,7 +17,8 @@ function App() {
           
           <Routes>
               <Route path='/login' element={<Login />} />
-              <Route path='/' element={<PrivateRoute user={user}><Dashboard /></PrivateRoute>} />
+            <Route path='/' element={<PrivateRoute user={user}><Dashboard /></PrivateRoute>} />
+            <Route path='/add/secteur/education' element={ <DataEntry/>} />
           </Routes>
           
       </AuthProvider>

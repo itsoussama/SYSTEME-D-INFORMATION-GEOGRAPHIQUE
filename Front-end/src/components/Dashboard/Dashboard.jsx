@@ -213,7 +213,7 @@ export default function Dashboard() {
   };
   return (
     <>
-      <Header />
+      <Header page='Dashboard'/>
       <div className='relative flex'>
         <SideBar deviceRes={isMobile} />
         <div

@@ -1,0 +1,8 @@
+.section{
+    grid-template-columns: 1fr 1fr 1fr;
+    height: calc(100% - 72px);
+}
+
+.container > div{
+    grid-template-columns: 1fr;
+}
