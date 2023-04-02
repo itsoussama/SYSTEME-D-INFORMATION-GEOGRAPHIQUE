@@ -10,6 +10,38 @@ function ListEducation() {
     const {user} = useContext(AuthContext)
     const [Edus, setEdus] = useState(null)
     const [isClickSetting, setIsClickSetting] = useState(false)
+    const [isChecked, setIsChecked] = useState([])
+    const [secteurs, setSecteurs] = useState(null)
+    const [nature, setNature] = useState(null)
+    const [secetub, setSecetub] = useState(null)
+    const [categorie, setCategorie] = useState(null)
+    const [type, setType] = useState(null)
+
+    const handlerCheck = (e) => {
+        const {value, checked} = e.target;
+
+        if (checked) {
+            setIsChecked([...isChecked, value])
+            console.log('Checked', value);
+        }else {
+            setIsChecked(isChecked.filter((e) => e !== value))
+            console.log('Unchecked', value);
+        }
+        console.log(isChecked);
+    } 
+
+    const SecteurData = async () => {
+        let response = await fetch(`http://127.0.0.1:8000/api/secteurs/`, {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        })
+        let data = await response.json()
+        if (response.status === 200) {
+            setSecteurs(data)
+        }
+    }
 
     const getRegion = async () => {
         let response = await fetch(`http://127.0.0.1:8000/api/edu/`, {
@@ -25,8 +57,71 @@ function ListEducation() {
             setEdus([])
         }
     }
+    async function DeleteChecked() {
+        if (isChecked.length !== 0 ) {
+            if (confirm('Are you sure?')) {
+                console.log("Deleted");
+                let response = await fetch('http://127.0.0.1:8000/api/edu/deleteedus/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(isChecked)
+                })
+                if (response.status === 200) {
+                    getRegion()
+                }
+            }
+        }else {
+            alert('Select a checkbox to delete')
+        }
+    }
     useEffect(() => {
         getRegion()
+        Promise.all([
+            fetch(`http://127.0.0.1:8000/api/secteurs/`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            }),
+            fetch(`http://127.0.0.1:8000/api/nature/`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            }),
+            fetch(`http://127.0.0.1:8000/api/secetub/`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+            }),
+            fetch(`http://127.0.0.1:8000/api/categorie/`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            }),
+            fetch(`http://127.0.0.1:8000/api/type/`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            })
+        ])
+        .then(([ datasecteurs, datanature, datasecetub, datacategorie, datatype]) => {
+            return Promise.all([ datasecteurs.json(), datanature.json(), datasecetub.json(), datacategorie.json(), datatype.json()])
+        })
+        .then(([ datasecteurs, datanature, datasecetub, datacategorie, datatype]) => {
+            setSecteurs(datasecteurs);
+            setNature(datanature);
+            setSecetub(datasecetub);
+            setCategorie(datacategorie);
+            setType(datatype);
+        })
+        
+        // SecteurData()
     }, [])
     return ( 
         <>
@@ -41,7 +136,8 @@ function ListEducation() {
                     </span>
                 </div>
             <div className="list-content rounded-t-lg pt-14 my-14 border-2 border-blue-300 overflow-hidden">
-                <div className="flex justify-end">
+                <div className="flex justify-between items-center px-2">
+                    {isChecked.length !== 0 ? <div>Select {isChecked.length}</div> : <div></div>}
                     <div className="actions flex gap-2 mb-2">
                         <div className="searchbar hidden lg:block bg-blue-200 px-2 py-1 rounded-md">
                             <FontAwesomeIcon icon={faSearch} className='text-blue-500 mr-3 text-lg ' />
@@ -50,26 +146,26 @@ function ListEducation() {
                         </div>
                         <FontAwesomeIcon icon={faSearch} className='block lg:hidden text-blue-500 mr-3 text-lg p-3 border border-blue-400 rounded-md bg-sky-200 -scale-x-100' />
                         <div className="edit hidden md:flex gap-2">
-                            <button className="bg-sky-200 flex justify-center items-center px-3 rounded-md border border-blue-400">
-                                <FontAwesomeIcon icon={faMinus} className='text-blue-500 text-xl' />
+                            <button disabled={isChecked.length === 0 ? true : false} onClick={DeleteChecked} className={`bg-sky-200 flex justify-center items-center px-3 text-blue-500 rounded-md duration-200 border border-blue-400`}>
+                                <FontAwesomeIcon icon={faMinus} className=' text-xl' />
                             </button>
                             <Link to={'add'} className="bg-sky-200 flex justify-center items-center px-3 rounded-md border border-blue-400">
                                 <FontAwesomeIcon icon={faPlus} className='text-blue-500 text-xl' />
                             </Link>
-                            <button className="bg-sky-200 flex justify-center items-center px-3 rounded-md mr-3 border border-blue-400">
-                                <FontAwesomeIcon icon={faPen} className='text-blue-500 text-xl' />
+                            <button disabled={isChecked.length !== 1 ? true : false} className="bg-sky-200 duration-200 flex justify-center text-blue-500 items-center px-3 rounded-md mr-3 border border-blue-400">
+                                <Link to={`${isChecked.length !== 0 && isChecked[0]}/update`} onClick={(e) => isChecked.length !==1 && e.preventDefault() }><FontAwesomeIcon icon={faPen} className=' text-xl' /></Link>
                             </button>
                         </div>
                         <div className="setting-mobile block md:hidden relative">
                             <FontAwesomeIcon icon={faSliders} onClick={() => setIsClickSetting((prev) => !prev)} className=' text-blue-500 mr-3 text-lg p-3 border border-blue-400 rounded-md bg-sky-200 -scale-x-100' />
                             <div className={`edit absolute  -left-2/3 -translate-x-1/2 bg-blue-50 duration-150 rounded-lg ${isClickSetting? 'p-2 h-full' : 'p-0 h-0'} overflow-hidden flex gap-2`}>
-                            <button className="bg-sky-200 flex justify-center items-center px-3 py-4 rounded-md border border-blue-400">
+                            <button disabled={isChecked.length === 0 ? true : false} className="bg-sky-200 flex justify-center items-center px-3 py-4 rounded-md border border-blue-400">
                                 <FontAwesomeIcon icon={faMinus} className='text-blue-500 text-xl' />
                             </button>
                             <button className="bg-sky-200 flex justify-center items-center px-3 py-4 rounded-md border border-blue-400">
                                 <Link to={'add'}><FontAwesomeIcon icon={faPlus} className='text-blue-500 text-xl' /></Link>
                             </button>
-                            <button className="bg-sky-200 flex justify-center items-center px-3 py-4 rounded-md mr-3 border border-blue-400">
+                            <button disabled={isChecked.length === 0 || isChecked.length >= 1 ? true : false} className="bg-sky-200 flex justify-center items-center px-3 py-4 rounded-md mr-3 border border-blue-400">
                                 <FontAwesomeIcon icon={faPen} className='text-blue-500 text-xl' />
                             </button>
                         </div>
@@ -81,10 +177,13 @@ function ListEducation() {
                     <div className="table-content overflow-x-auto sm:-mx-6 lg:-mx-8">
                         <div className="inline-block min-w-full py-2 sm:px-6 lg:px-8">
                             <div className="overflow-hidden">
+                                
                                 <table className="min-w-full text-left text-sm font-light">
                                     <thead
                                     className="border-b bg-blue-100 font-medium ">
                                     <tr>
+                                    
+                                    <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[50px]">#</th>
                                     <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Code Etab Edu</th>
                                     <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Code Gresa</th>
                                     <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Etablissement Fr</th>
@@ -104,20 +203,22 @@ function ListEducation() {
                         <tbody>
                             {Edus?.map((edu, i) => (
                                 <tr key={i} className={`border-b ${i%2 === 0 ? 'bg-white' : 'bg-blue-50'} `}>
-                                <td className="whitespace-nowrap px-6 py-4 font-medium">{edu.Code_etab_edu}</td>
-                                <td className="whitespace-nowrap px-6 py-4">{edu.Code_gresa}</td>
-                                <td className="whitespace-nowrap px-6 py-4">{edu.Etablissement_fr}</td>
-                                <td className="whitespace-nowrap px-6 py-4">{edu.Etablissement_ar}</td>
-                                <td className="whitespace-nowrap px-6 py-4">{edu.Fonctionne}</td>
-                                <td className="whitespace-nowrap px-6 py-4">{edu.Nbr_enseignant_h}</td>
-                                <td className="whitespace-nowrap px-6 py-4">{edu.Nbr_enseignant_f}</td>
-                                <td className="whitespace-nowrap px-6 py-4">{edu.Nbr_inscrit_g}</td>
-                                <td className="whitespace-nowrap px-6 py-4">{edu.Nbr_inscrit_f}</td>
-                                <td className="whitespace-nowrap px-6 py-4">{edu.Code_secteur.Secteur}</td>
-                                <td className="whitespace-nowrap px-6 py-4">{edu.Secteur_etab.Secteur_edu}</td>
-                                <td className="whitespace-nowrap px-6 py-4">{edu.Nature_etab.Nature_etab}</td>
-                                <td className="whitespace-nowrap px-6 py-4">{edu.Categorie_etab.Categorie_etab}</td>
-                                <td className="whitespace-nowrap px-6 py-4">{edu.Type_etab.Type_etab}</td>
+                                    <td className="text-center"><input type="checkbox" name="action" id="" onChange={handlerCheck} className="w-4 h-4 accent-[#d17453]" value={edu.Code_etab_edu} /></td>
+                                    <td className="whitespace-nowrap px-6 py-4 font-medium">{edu.Code_etab_edu}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{edu.Code_gresa}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{edu.Etablissement_fr}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{edu.Etablissement_ar}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{edu.Fonctionne}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{edu.Nbr_enseignant_h}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{edu.Nbr_enseignant_f}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{edu.Nbr_inscrit_g}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{edu.Nbr_inscrit_f}</td>
+                                    {/* <td className="whitespace-nowrap px-6 py-4">{edu.Code_secteur}</td> */}
+                                    <td className="whitespace-nowrap px-6 py-4">{secteurs && secteurs[0]?.Secteur}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{secetub && secetub.find(e => e.id === edu.Secteur_etab)?.Secteur_edu}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{nature && nature.find(e => e.id === edu.Nature_etab)?.Nature_etab}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{categorie && categorie.find(e => e.id === edu.Categorie_etab)?.Categorie_etab}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{type && type.find(e => e.id === edu.Type_etab)?.Type_etab}</td>
                                 </tr>
                             ))}
                         </tbody>

@@ -10,3 +10,8 @@
     background-color: #7DD3FC;
 
 }
+
+button:disabled {
+    color: #8b8b8b !important;
+    background-color: #e8e9e9 !important;
+}

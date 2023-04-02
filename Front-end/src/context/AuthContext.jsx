@@ -58,8 +58,8 @@ export function AuthProvider({children}) {
         
         let data = await response.json()
         if (response.status === 200) {
-            setAuthTokens(data)
             setUser(jwt_decode(data.access))
+            setAuthTokens(data)
             localStorage.setItem('authtoken', JSON.stringify(data))
             setError(false)
         }else {
@@ -77,7 +77,7 @@ export function AuthProvider({children}) {
             if (authTokens) {
                 updateAuthToken()
             }
-        }, 1000 * 60 * 4)
+        }, 1000 * 60 * 19)
         return () => {
             clearInterval(updateAuthInterval)
         }

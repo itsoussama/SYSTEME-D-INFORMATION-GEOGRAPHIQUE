@@ -146,7 +146,7 @@ class Etab_education_test(models.Model):
     Code_etab_edu = models.CharField(max_length=20, primary_key=True)
     Code_gresa = models.CharField(max_length=10, unique=True)
     Code_secteur = models.ForeignKey(
-        Secteurs, related_name='secteur', on_delete=models.CASCADE)
+        Secteurs, on_delete=models.CASCADE)
     Etablissement_fr = models.CharField(max_length=100)
     Etablissement_ar = models.CharField(max_length=100)
     Secteur_etab = models.ForeignKey(

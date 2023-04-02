@@ -48,7 +48,9 @@ class NatureEtabEduSerializers(ModelSerializer):
         fields = '__all__'
 
 
-class SecteurSerializers(ModelSerializer):
+class SecteurSerializers(serializers.ModelSerializer):
+    # Secteur = serializers.RelatedField()
+
     class Meta:
         model = Secteurs
         fields = '__all__'
@@ -66,12 +68,16 @@ class TypeEtabEduSerializers(ModelSerializer):
         fields = '__all__'
 
 
-class EtabEduSerializers(ModelSerializer):
-    Code_secteur = SecteurSerializers()
-    Secteur_etab = SecteurEduSerializers()
-    Nature_etab = NatureEtabEduSerializers()
-    Categorie_etab = CategorieEtabEduSerializers()
-    Type_etab = TypeEtabEduSerializers()
+class EtabEduSerializers(serializers.ModelSerializer):
+    # Code_secteur = SecteurSerializers()
+    # Code_secteur = serializers.PrimaryKeyRelatedField(read_only=True)
+    # Code_secteur = serializers.RelatedField(source='secteur', read_only=True)
+
+    # Code_secteur = serializers.CharField(source='Secteur.Code_secteur')
+    # Secteur_etab = SecteurEduSerializers()
+    # Nature_etab = NatureEtabEduSerializers()
+    # Categorie_etab = CategorieEtabEduSerializers()
+    # Type_etab = TypeEtabEduSerializers()
 
     class Meta:
         model = Etab_education_test

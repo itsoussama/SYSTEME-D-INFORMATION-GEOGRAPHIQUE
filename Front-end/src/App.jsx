@@ -7,6 +7,8 @@ import AuthContext, { AuthProvider } from './context/AuthContext';
 import React, { useContext } from 'react';
 import ListEducation from './components/Education.jsx/ListEducation';
 import AddEducation from './components/Education.jsx/Education_action/addEducation';
+import Map from './components/Data/data';
+import UpdateEdu from './components/Education.jsx/Education_action/updateEducation';
 
 function App() {
   let { user } = useContext(AuthContext)
@@ -21,6 +23,8 @@ function App() {
               <Route path='/login' element={<Login />} />
               <Route path='/list-education' element={<PrivateRoute user={user}><ListEducation /></PrivateRoute>} />
               <Route path='/list-education/add' element={<PrivateRoute user={user}><AddEducation /></PrivateRoute>} />
+              <Route path='/list-education/:id/update' element={<PrivateRoute user={user}><UpdateEdu /></PrivateRoute>} />
+              <Route path='/test' element={<Map />} />
           </Routes>
           
       </AuthProvider>

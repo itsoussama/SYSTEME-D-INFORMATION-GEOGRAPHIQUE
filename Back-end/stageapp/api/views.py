@@ -36,7 +36,7 @@ from ..models import (
     Region_V2,
     TestRgi,
 )
-from .serializers import EtabEduSerializers, SecteurSerializers
+from .serializers import CategorieEtabEduSerializers, EtabEduSerializers, SecteurSerializers, NatureEtabEduSerializers, SecteurEduSerializers, TypeEtabEduSerializers
 
 
 class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
@@ -77,9 +77,44 @@ def getSecteurs(request):
 
 
 @api_view(['GET'])
+def getNature(request):
+    nature = Nature_etab_edu.objects.all()
+    natureSerializers = NatureEtabEduSerializers(nature, many=True)
+    return Response(natureSerializers.data)
+
+
+@api_view(['GET'])
+def getSecEtub(request):
+    secEtub = Secteur_etab_edu.objects.all()
+    secEtubSerializers = SecteurEduSerializers(secEtub, many=True)
+    return Response(secEtubSerializers.data)
+
+
+@api_view(['GET'])
+def getCategorie(request):
+    categorie = Categorie_etab_edu.objects.all()
+    categorieSerializers = CategorieEtabEduSerializers(categorie, many=True)
+    return Response(categorieSerializers.data)
+
+
+@api_view(['GET'])
+def getType(request):
+    type = Type_etab_edu.objects.all()
+    typeSerializers = TypeEtabEduSerializers(type, many=True)
+    return Response(typeSerializers.data)
+
+
+@api_view(['GET'])
 def getEdus(request):
     edu = Etab_education_test.objects.all()
     eduSerializers = EtabEduSerializers(edu, many=True)
+    return Response(eduSerializers.data)
+
+
+@api_view(['GET'])
+def getEdu(request, code):
+    edu = Etab_education_test.objects.get(Code_etab_edu=code)
+    eduSerializers = EtabEduSerializers(edu, many=False)
     return Response(eduSerializers.data)
 
 
@@ -90,3 +125,23 @@ def setEdus(request):
     serializer.save()
 
     return Response(serializer.data)
+
+
+@api_view(['PUT'])
+def updateEdu(request, code):
+    edu = Etab_education_test.objects.get(Code_etab_edu=code)
+    serializer = EtabEduSerializers(
+        instance=edu, data=request.data)
+    serializer.is_valid(raise_exception=True)
+    serializer.save()
+
+    return Response(serializer.data)
+
+
+@api_view(['POST'])
+def deleteEdus(request):
+    ids_edu = request.data
+    for id_etab in ids_edu:
+        Etab_education_test.objects.get(Code_etab_edu=id_etab).delete()
+
+    return Response('Deleted')

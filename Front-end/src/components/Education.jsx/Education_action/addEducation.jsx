@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 function AddEducation() {
     const {user} = useContext(AuthContext)
     const [etabEdu, setEtabEdu] = useState(null)
+    const [getEdu, setGetEdu] = useState(null)
     const [secteurs, setSecteurs] = useState(null)
     const navigate = useNavigate()
 
@@ -34,6 +35,7 @@ function AddEducation() {
         if (response.status === 200) {
             navigate('/list-education')
         }
+        console.log(etabEdu);
 
 
     }

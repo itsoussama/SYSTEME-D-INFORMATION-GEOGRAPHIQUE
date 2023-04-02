@@ -23,7 +23,7 @@ function Secteur() {
                     <Header logoutUser={logoutUser} user={user} />
                     <div className="select-secteur flex justify-center items-center flex-col h-[85vh] md:h-5/6">
                         <p className='text-4xl'>Choisir un secteur:</p>
-                        <Link to={'/secteur-edu'} className='px-14 py-3 my-5 w-72 md:w-96 text-center bg-mainColor hover:bg-mainColorHover duration-300 text-white text-2xl rounded-md'><FontAwesomeIcon icon={faGraduationCap} className='mr-3 text-3xl' />Education</Link>
+                        <Link to={'/list-education'} className='px-14 py-3 my-5 w-72 md:w-96 text-center bg-mainColor hover:bg-mainColorHover duration-300 text-white text-2xl rounded-md'><FontAwesomeIcon icon={faGraduationCap} className='mr-3 text-3xl' />Education</Link>
                         <Link to={'/secteur-sante'} className='px-14 py-3 w-72 md:w-96 text-center bg-mainColor hover:bg-mainColorHover duration-300 text-white text-2xl rounded-md'><FontAwesomeIcon icon={faHeartPulse} className='mr-3 text-3xl'/>Santé</Link>
                     </div>
                 </div>
