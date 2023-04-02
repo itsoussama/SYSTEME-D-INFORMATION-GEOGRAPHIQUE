@@ -1,10 +1,10 @@
 import './App.css'
 import Login from './components/Login/Login'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Secteur from './components/Secteur/Secteur';
 import PrivateRoute from './utils/PrivateRoute';
 import AuthContext, { AuthProvider } from './context/AuthContext';
 import React, { useContext } from 'react';
+import Dashboard from './components/Dashboard/Dashboard';
 
 function App() {
   let { user } = useContext(AuthContext)
@@ -16,7 +16,7 @@ function App() {
           
           <Routes>
               <Route path='/login' element={<Login />} />
-              <Route path='/' element={<PrivateRoute user={user}><Secteur /></PrivateRoute>} />
+              <Route path='/' element={<PrivateRoute user={user}><Dashboard /></PrivateRoute>} />
           </Routes>
           
       </AuthProvider>
