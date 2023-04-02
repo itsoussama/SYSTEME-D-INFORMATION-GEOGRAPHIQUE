@@ -53,10 +53,10 @@ REST_FRAMEWORK = {
 }
 
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=5),
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=20),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=100),
     "ROTATE_REFRESH_TOKENS": True,
-    "BLACKLIST_AFTER_ROTATION": True,
+    "BLACKLIST_AFTER_ROTATION": False,
     "UPDATE_LAST_LOGIN": False,
 
     "ALGORITHM": "HS256",
@@ -128,23 +128,12 @@ WSGI_APPLICATION = 'stage.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases
 
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.postgresql',
-#         'NAME': 'test',
-#         'USER': 'postgres',
-#         'PASSWORD': '2002',
-#         'HOST': 'localhost',
-#         'PORT': '5432'
-#     }
-# }
-
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'demo_db',
+        'NAME': 'test_db_django',
         'USER': 'postgres',
-        'PASSWORD': 'Ou@iss@2002',
+        'PASSWORD': '2002',
         'HOST': 'localhost',
         'PORT': '5432'
     }
@@ -192,7 +181,6 @@ STATIC_URL = 'static/'
 CORS_ALLOWED_ORIGINS = ['http://localhost:5173']
 CORS_ORIGIN_WHITELIST = ['http://localhost:5173']
 CORS_ALLOW_CREDENTIALS = True
-CSRF_USE_SESSIONS = True
 # CORS_ORIGIN_ALLOW_ALL = True
 CSRF_TRUSTED_ORIGINS = ['http://localhost:5173']
 CORS_ALLOW_HEADERS = ['*']

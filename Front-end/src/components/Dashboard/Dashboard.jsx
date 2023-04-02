@@ -7,34 +7,23 @@ import {
   LinearScale,
   BarElement,
   Title,
-  RadialLinearScale,
+  RadialLinearScale
 } from "chart.js";
 
 import { Bar, Doughnut, PolarArea } from "react-chartjs-2";
 
 import Header from "../Layout/Header";
 
-import {
-  etabSante,
-  etabSanteEquipeMed,
-  etabSanteEquipeMedOptions,
-  etabSanteOptions,
-  etabScolere,
-  etabScolereOptions,
-} from "./Data";
+import { etablissement, PopOptions, etabOptions, population } from "./Data";
 
 import CountUp from "react-countup";
 
 import "./Dashboard.css";
-
 import { useEffect, useState } from "react";
 import {
-  faBus,
-  faHospital,
   faHouseChimney,
   faRoad,
   faTents,
-  faTruckMedical,
   faWater,
 } from "@fortawesome/free-solid-svg-icons";
 
@@ -53,118 +42,92 @@ ChartJS.register(
   RadialLinearScale
 );
 
-// use when you need to display data in a doughnut graph
-function IndicatorTypeA({ title, gridTemplate, data, options }) {
+function IndicatorTypeA({ title, gridTemplate }) {
   return (
     <div
-      className={`flex h-full w-full flex-col flex-wrap items-center gap-5 rounded-md bg-slate-50 p-9 ${gridTemplate}`}
+      className={`flex w-full flex-col flex-wrap items-center gap-5 rounded-md bg-slate-50 p-9 ${gridTemplate}`}
     >
-      <span className='text-lg font-semibold sm:text-xl'>{title}</span>
-      <div className='w-full min-w-[15rem] max-w-sm space-y-5'>
-        <div className='hidden'>hidden</div>
-        <Doughnut data={data} options={options} />
+      <div className="w-full max-w-[18rem] min-w-[15rem] space-y-5">
+        <span className='text-lg font-semibold sm:text-xl'>{title}</span>
+          <Doughnut data={etablissement} options={etabOptions}/>
       </div>
     </div>
   );
 }
 
-// use when you need to display data in a list
-function IndicatorTypeB({ title, gridTemplate, data, options }) {
+function IndicatorTypeB({ gridTemplate }) {
   return (
     <div
       className={`h-full w-full space-y-6 rounded-md bg-slate-50 p-9 ${gridTemplate}`}
     >
       <div className='flex flex-col items-start justify-between gap-x-14 gap-y-4 sm:flex-row lg:flex-col 2xl:flex-row'>
-        <span className='w-full text-lg font-semibold sm:text-xl'>{title}</span>
+        <span className='w-full text-lg font-semibold sm:text-xl'>
+          Province par region
+        </span>
         <span className='self-end text-sm'>
-          {/* <div className='flex items-center gap-3'>
+          <div className='flex items-center gap-3'>
             <label className='text-slate-500' htmlFor='region'>
               Region
             </label>
-            <select
-              className='rounded-lg px-2 py-2 text-xs'
-              name='region'
-              id='region'
-            >
+            <select className='rounded-lg px-2 py-2 text-xs' name='region' id='region'>
               <option>Marrakech-Safi</option>
               <option>Souss-Massa</option>
               <option>Settat-Casablanca</option>
               <option>Beni Mellal-Khénifra</option>
             </select>
-          </div> */}
+          </div>
         </span>
       </div>
       <table className='w-full'>
-        <thead>
-          <tr>
-            <th className='text-start text-slate-600'>Commune</th>
-            <th className='text-start text-slate-600'>Nom Etablissement</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr className='h-12'>
-            <td className='text-sm text-slate-500'>Ahdil</td>
-            <td className='text-sm text-slate-500'>Houggat</td>
-          </tr>
-          <tr className='h-12 border-t-2'>
-            <td className='text-sm text-slate-500'>Ait Hadi</td>
-            <td className='text-sm text-slate-500'>Ait Hadi</td>
-          </tr>
-          <tr className='h-12 border-t-2'>
-            <td className='text-sm text-slate-500'>Lamzoudia</td>
-            <td className='text-sm text-slate-500'>Sidi Amara</td>
-          </tr>
-          <tr className='h-12 border-t-2'>
-            <td className='text-sm text-slate-500'>Oulad Moumna</td>
-            <td className='text-sm text-slate-500'>Oulad Moumna</td>
-          </tr>
-        </tbody>
+        <tr className='h-12'>
+          <td className='text-sm text-slate-500'>Marrakech</td>
+          <td className='text-sm text-slate-500'>25 Communes</td>
+        </tr>
+        <tr className='h-12 border-t-2'>
+          <td className='text-sm text-slate-500'>Chichaoua</td>
+          <td className='text-sm text-slate-500'>12 Communes</td>
+        </tr>
+        <tr className='h-12 border-t-2'>
+          <td className='text-sm text-slate-500'>Al Haouz</td>
+          <td className='text-sm text-slate-500'>8 Communes</td>
+        </tr>
+        <tr className='h-12 border-t-2'>
+          <td className='text-sm text-slate-500'>El Kelâa des Sraghna</td>
+          <td className='text-sm text-slate-500'>5 Communes</td>
+        </tr>
       </table>
     </div>
   );
 }
 
-// use when you need to display data in a bar graph
-function IndicatorTypeC({ title, gridTemplate, data, options, deviceType }) {
+function IndicatorTypeC({ gridTemplate }) {
   return (
     <div
-      className={`flex h-full w-full flex-col flex-wrap items-center gap-5 rounded-md bg-slate-50 p-6 sm:p-16 ${gridTemplate}`}
+      className={`flex h-full w-full flex-col items-center flex-wrap gap-5 rounded-md bg-slate-50 p-9 ${gridTemplate}`}
     >
-      <div className='min-w-lg flex w-full max-w-4xl flex-col gap-10'>
-        <div className='flex flex-col justify-between gap-8 sm:flex-row lg:flex-col'>
-          <span className='w-full text-sm font-semibold sm:text-xl'>
-            {title}
-          </span>
-          {/* <div className='flex items-center gap-3 self-end'>
-            <label className='text-slate-500' htmlFor='region'>
-              Region
-            </label>
-            <select
-              className='rounded-lg px-2 py-2 text-xs'
-              name='region'
-              id='region'
-            >
-              <div className='menu'>
-                <option>Marrakech-Safi</option>
-                <option>Souss-Massa</option>
-                <option>Settat-Casablanca</option>
-                <option>Beni Mellal-Khénifra</option>
-              </div>
-            </select>
-          </div> */}
+      <div className="w-full max-w-lg min-w-lg flex flex-col gap-10">
+      <div className='flex flex-col justify-between gap-8 sm:flex-row lg:flex-col'>
+        <span className='w-full text-lg font-semibold sm:text-xl'>
+          Population des Douars par Commune
+        </span>
+        <div className='flex items-center gap-3 self-end'>
+          <label className='text-slate-500' htmlFor='region'>
+            Region
+          </label>
+          <select className='rounded-lg px-2 py-2 text-xs' name='region' id='region'>
+            <option>Marrakech-Safi</option>
+            <option>Souss-Massa</option>
+            <option>Settat-Casablanca</option>
+            <option>Beni Mellal-Khénifra</option>
+          </select>
         </div>
-        <Bar
-          data={data}
-          options={options}
-          height={200}
-          width={deviceType ? 200 : 500}
-        />
+      </div>
+        <Bar data={population} options={PopOptions} />
       </div>
     </div>
   );
 }
 
-// use when you need to display data in a form of numbers
 function IndicatorTypeD({ title, value, icon }) {
   return (
     <div className='flex h-full w-full flex-col justify-between gap-5 rounded-md bg-slate-50 p-9'>
@@ -182,161 +145,40 @@ function IndicatorTypeD({ title, value, icon }) {
 }
 
 export default function Dashboard() {
-  const [isSelected, setIsSelected] = useState({
-    region: "",
-    province: "",
-    commune: "",
-  });
-
-  const [isMobile, setIsMobile] = useState(
-    window.innerWidth <= 640 ? true : false
-  );
-
-  useEffect(() => {
-    window.onresize = () => {
-      console.log(window.innerWidth);
-      setIsMobile(window.innerWidth <= 640 ? true : false);
-    };
-  }, [window.innerWidth]);
-  const handelSelect = (e) => {
-    setIsSelected((isSelected) =>
-      !e.target.options.selectedIndex == 0
-        ? {
-            ...isSelected,
-            [e.target.id]: e.target.value,
-          }
-        : {
-            ...isSelected,
-            [e.target.id]: "",
-          }
-    );
-  };
   return (
     <>
       <Header />
-      <div className='relative flex'>
-        <SideBar deviceRes={isMobile} />
-        <div
-          className={`indicators ${
-            isMobile ? "m-0" : "ml-16"
-          } grid h-full w-full grid-cols-2 items-center gap-5 self-center p-5 md:px-16 md:py-4 lg:grid-cols-3`}
-        >
-          {/* section for filtering the data below */}
-          <div className='col-span-full my-3 grid gap-x-12 gap-y-6 filter'>
-            <div className='flex items-center justify-between gap-3'>
-              <label className='text-slate-500' htmlFor='region'>
-                Region
-              </label>
-              <select
-                className='w-full max-w-[13rem] rounded-lg bg-slate-100 px-2 py-3 text-xs sm:w-auto'
-                name='region'
-                id='region'
-                onChange={handelSelect}
-                // onChange={e => console.log(e.target.options.selectedIndex)}
-              >
-                <option>None</option>
-                <option>Marrakech-Safi</option>
-                <option>Souss-Massa</option>
-                <option>Settat-Casablanca</option>
-                <option>Beni Mellal-Khénifra</option>
-              </select>
-            </div>
-            <div className='flex items-center justify-between gap-3 self-end'>
-              <label className='text-slate-500' htmlFor='region'>
-                Province
-              </label>
-              <select
-                className='w-full max-w-[13rem] rounded-lg bg-slate-100 px-2 py-3 text-xs sm:w-auto'
-                name='province'
-                id='province'
-                onChange={handelSelect}
-                disabled={isSelected.region ? false : true}
-              >
-                <option>None</option>
-                <option>Marrakech-Safi</option>
-                <option>Souss-Massa</option>
-                <option>Settat-Casablanca</option>
-                <option>Beni Mellal-Khénifra</option>
-              </select>
-            </div>
-            <div className='flex items-center justify-between gap-3 self-end'>
-              <label className='text-slate-500' htmlFor='region'>
-                Commune
-              </label>
-              <select
-                className='w-full max-w-[13rem] rounded-lg bg-slate-100 px-2 py-3 text-xs sm:w-auto'
-                name='commune'
-                id='commune'
-                onChange={handelSelect}
-                disabled={isSelected.province ? false : true}
-              >
-                <option>None</option>
-                <option>Marrakech-Safi</option>
-                <option>Souss-Massa</option>
-                <option>Settat-Casablanca</option>
-                <option>Beni Mellal-Khénifra</option>
-              </select>
-            </div>
-          </div>
-          {/* Indicators for the dashbord */}
+      <div className="flex relative">
+        <SideBar />
+        <div className='indicators grid h-full w-full ml-16 grid-cols-2 items-center gap-5 self-center p-5 lg:grid-cols-3'>
           <div className='col-start-1 col-end-3 grid w-full grid-cols-1 gap-5 text-lg font-semibold sm:grid-cols-2 lg:col-start-1 lg:col-end-3'>
             <IndicatorTypeD
-              title={
-                "Nombre d'établissements de santé ne disposant pas d'internat"
-              }
-              value={32}
-              icon={faHospital}
+              title={"Nombre de douar"}
+              value={250}
+              icon={faHouseChimney}
             />
             <IndicatorTypeD
-              title={"Nombre de douar qui sont pas physique"}
-              value={40}
+              title={"Nombre de sous douar"}
+              value={80}
               icon={faTents}
             />
             <IndicatorTypeD
-              title={"Établissement de santé sans service d'urgence"}
-              value={15}
-              icon={faTruckMedical}
+              title={"Nombre de Resaux hydro"}
+              value={120}
+              icon={faWater}
             />
-            <IndicatorTypeD
-              title={"Nombre d'établissements qui manquent de transport"}
-              value={30}
-              icon={faBus}
-            />
+            <IndicatorTypeD title={"Nombre de voirie"} value={30} icon={faRoad} />
           </div>
-          <IndicatorTypeB
-            title={
-              "Établissement de santé disposant d'un module d'accouchement mais sans sage-femme"
-            }
-            gridTemplate='col-start-1 col-end-3 lg:col-start-3 lg:col-end-4'
-          />
-          <IndicatorTypeC
-            title={"Nombre d'Etablisement Santé par type"}
-            data={etabSante}
-            options={etabSanteOptions}
-            deviceType={isMobile}
-            gridTemplate='col-start-1 col-end-3 lg:col-start-1 lg:col-end-3'
+          <IndicatorTypeB gridTemplate='col-start-1 col-end-3 lg:col-start-3 lg:col-end-4' />
+          <IndicatorTypeA
+            title={"Nombre d'Etablisement Scolaire par Province"}
+            gridTemplate='col-start-1 col-end-3 sm:col-start-1 sm:col-end-2'
           />
           <IndicatorTypeA
-            title={"Population Douars"}
-            data={etabScolere}
-            options={etabScolereOptions}
-            gridTemplate='col-start-1 col-end-3 md:col-start-1 md:col-end-2  lg:col-start-3 lg:col-end-4'
+            title={"Nombre d'Etablisement Santé par Province"}
+            gridTemplate='col-start-1 col-end-3 sm:col-start-2 sm:col-end-3'
           />
-          <IndicatorTypeA
-            title={"Nombre d'Etablisement Scolaire par secteur"}
-            data={etabScolere}
-            options={etabScolereOptions}
-            gridTemplate='col-start-1 col-end-3 md:col-start-2 md:col-end-3 lg:col-start-1 lg:col-end-2'
-          />
-          <IndicatorTypeC
-            title={
-              "Nombre de médecins et d'infirmiers dans les etablissement sante"
-            }
-            data={etabSanteEquipeMed}
-            options={etabSanteEquipeMedOptions}
-            deviceType={isMobile}
-            gridTemplate='col-start-1 col-end-3 lg:col-start-2 lg:col-end-4'
-          />
+          <IndicatorTypeC gridTemplate='col-start-1 col-end-3 lg:col-start-3 lg:col-end-4' />
         </div>
       </div>
     </>
