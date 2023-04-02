@@ -53,6 +53,7 @@ function ListEducation() {
         let data = await response.json()
         if (response.status === 200) {
             setEdus(data)
+            setIsChecked([])
         }else {
             setEdus([])
         }
