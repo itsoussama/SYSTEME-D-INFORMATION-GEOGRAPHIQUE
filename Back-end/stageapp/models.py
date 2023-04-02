@@ -1,4 +1,4 @@
-from django.db import models
+from django.contrib.gis.db import models
 
 
 class User(models.Model):
@@ -19,21 +19,25 @@ class Region(models.Model):
     Code_region = models.CharField(max_length=20, primary_key= True)
     Region_fr   = models.CharField(max_length=50)
     Region_ar   = models.CharField(max_length=50)
-    # Geom        = models.GeometryField()
+
+    #GeoDjango
+    Geom        = models.MultiPolygonField()
 
 class Province(models.Model):
     Code_province   = models.CharField(max_length=20, primary_key= True)
     Code_region     = models.ForeignKey(Region, on_delete=models.CASCADE)
     Province_fr     = models.CharField("nom de province",max_length=50)
     Province_ar     = models.CharField("nom de province en arabe",max_length=50)
-    # Geom          = models.GeometryField()
+
+    #GeoDjango
+    Geom            = models.MultiPolygonField()
 
 class Cercle(models.Model):
     Code_cercle     = models.CharField(max_length=20, primary_key=True)
     Code_province   = models.ForeignKey(Province, on_delete=models.CASCADE)
     Cercle_fr       = models.CharField("nom de cercle",max_length=50)
     Cercle_ar       = models.CharField("nom de cercle en arabe",max_length=50)
-    # Geom          = models.GeometryField()
+    Geom            = models.MultiPlygonField()
 
 
 class Bdt_commune(models.Model):
@@ -42,7 +46,7 @@ class Bdt_commune(models.Model):
     Commune_fr      = models.CharField("nom de commune",max_length=50)
     Commune_ar      = models.CharField("nom de commune en arabe",max_length=50)
     Milieu          = models.CharField("milieu commune",max_length=20)    
-    # Geom          = models.GeometryField()
+    Geom            = models.MultiPlygonField()
 
 
 class Bdt_caidat(models.Model):
@@ -113,7 +117,7 @@ class Etab_education(models.Model):
     Hebergement_f      = models.IntegerField()
     Longitude          = models.TextField()
     Latitude           = models.TextField()
-    # Geom              = models.GeometryField()
+    Geom                = models.PointField()
 
 
 class Service_etab_edu(models.Model):
