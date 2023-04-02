@@ -6,3 +6,12 @@
 .container > div{
     grid-template-columns: 1fr;
 }
+
+.form-container{
+    grid-template-columns: min-content 1fr;
+    
+}
+
+.form-container > .fieldset{
+    grid-template-columns: repeat(auto-fit, 300px);
+}

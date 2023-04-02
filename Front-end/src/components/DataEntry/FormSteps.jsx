@@ -1,3 +1,5 @@
+import { faLocationDot } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, {
   createContext,
   useContext,
@@ -11,9 +13,13 @@ const Data = createContext({ incomingData: {}, setIncomingData: () => {} });
 
 function Form1({ ActvateAnimation }) {
   const { setIncomingData } = useContext(Data);
+
   const [animation, setAnimation] = useState(false);
   const [formData, setFormData] = useState({});
+  const [typeDouar, setTypeDouar] = useState(1);
+
   const fieldsCount = useRef();
+
   useEffect(() => {
     setAnimation("true");
   }, [ActvateAnimation]);
@@ -43,11 +49,9 @@ function Form1({ ActvateAnimation }) {
     <div
       className={`${
         animation ? "opacity-100" : "opacity-0"
-      } opacity-0 transition-all duration-500 ease-in`}
+      } opacity-0 transition-all duration-500 ease-in space-y-6`}
       ref={fieldsCount}
     >
-      <div className='flex'>
-        <div className='flex flex-col gap-5'>
           <div className='space-y-2'>
             <h1 className='text-4xl font-semibold'>
               Localiser l’etablissement
@@ -56,107 +60,166 @@ function Form1({ ActvateAnimation }) {
               veuillez saisir tout les information sous-dessous
             </h3>
           </div>
-          <div className='flex w-full max-w-xs flex-col gap-4'>
+      <div className='form-container grid gap-x-10 max-w-6xl'>
+          <div className='flex w-full min-w-[350px] flex-col gap-5'>
             <div className='input-group flex flex-col'>
               <label htmlFor='Region' className='mb-1'>
                 Region
               </label>
-              <input
+              <select
                 type='text'
                 name='Region'
                 id='Region'
-                className='h-10 w-full rounded-md  border-[3px] border-fieldDrab-500 focus:outline-1 focus:outline-fieldDrab-300'
+                className='box-borderpx-3 box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
                 onChange={handelChange}
-              />
+              ></select>
             </div>
             <div className='input-group flex flex-col'>
               <label htmlFor='Province' className='mb-1'>
                 Province
               </label>
-              <input
+              <select
                 type='text'
                 name='Province'
                 id='Province'
-                className='h-10 w-full rounded-md  border-[3px] border-fieldDrab-500 focus:outline-1 focus:outline-fieldDrab-300'
+                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
                 onChange={handelChange}
-              />
+              ></select>
             </div>
             <div className='input-group flex flex-col'>
               <label htmlFor='CommuneVille' className='mb-1'>
                 Commune / ville
               </label>
-              <input
+              <select
                 type='text'
                 name='CommuneVille'
                 id='CommuneVille'
-                className='h-10 w-full rounded-md  border-[3px] border-fieldDrab-500 focus:outline-1 focus:outline-fieldDrab-300'
+                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
                 onChange={handelChange}
-              />
+              ></select>
             </div>
-            <div className='input-group flex flex-col'>
+
+            <div className='input-group flex flex-col gap-2'>
               <label htmlFor='typeDouar' className='mb-1'>
                 Type Douar
               </label>
-              <div className='flex justify-between'>
-                <div class=' rounded border border-fieldDrab-200 px-4'>
+              <div className='flex gap-3'>
+                <div class='w-full rounded border-2 border-fieldDrab-200 px-4'>
                   <label
-                    for='bordered-radio-1'
-                    class='flex items-center ml-2 gap-2 w-full py-4 text-sm font-medium text-gray-900'
+                    htmlFor='1'
+                    class='ml-2 flex w-full items-center gap-2 py-4 text-sm font-medium text-gray-900'
                   >
-                  <input
-                    id='bordered-radio-1'
-                    type='radio'
-                    value=''
-                    name='bordered-radio'
-                    class='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 focus:ring-1 focus:ring-fieldDrab-500'
-                  />
-                    Default radio
+                    <input
+                      id='1'
+                      type='radio'
+                      value=''
+                    name='typeDouar'
+                    defaultChecked
+                    class='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
+                    onChange={(e) => setTypeDouar(e.currentTarget.id)}
+                    />
+                    Douar mère
                   </label>
                 </div>
-                <div class=' rounded border border-fieldDrab-200 px-4'>
+                <div class='w-full rounded border-2 border-fieldDrab-200 px-4'>
                   <label
-                    for='bordered-radio-2'
-                    class='flex items-center ml-2 gap-2 w-full py-4 text-sm font-medium text-gray-900'
+                    htmlFor='2'
+                    class='ml-2 flex w-full items-center gap-2 py-4 text-sm font-medium text-gray-900'
                   >
-                  <input
-                    id='bordered-radio-2'
-                    type='radio'
-                    value=''
-                    name='bordered-radio'
-                    class='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 focus:ring-1 focus:ring-fieldDrab-500'
-                  />
-                    Default radio
+                    <input
+                      id='2'
+                      type='radio'
+                      value=''
+                      name='typeDouar'
+                    class='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
+                    onChange={(e) => setTypeDouar(e.currentTarget.id)}
+                    />
+                    Sous douar
                   </label>
                 </div>
-                
-                
               </div>
-            </div>
+          </div>
+
+          {typeDouar !== "2" ?
             <div className='input-group flex flex-col'>
               <label htmlFor='Douar' className='mb-1'>
                 Douar
               </label>
-              <input
+              <select
                 type='text'
                 name='Douar'
                 id='Douar'
-                className='h-10 w-full rounded-md  border-[3px] border-fieldDrab-500 focus:outline-1 focus:outline-fieldDrab-300'
+                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
                 onChange={handelChange}
-              />
+              ></select>
+            </div>
+            :
+            <>
+            <div className='input-group flex flex-col'>
+              <label htmlFor='douarMere' className='mb-1'>
+                Douar mère
+              </label>
+              <select
+                type='text'
+                name='douarMere'
+                id='douarMere'
+                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                onChange={handelChange}
+              ></select>
             </div>
             <div className='input-group flex flex-col'>
-              <label htmlFor='Region' className='mb-1'>
-                Region
+              <label htmlFor='sousDouar' className='mb-1'>
+                Sous douar
+              </label>
+              <select
+                type='text'
+                name='sousDouar'
+                id='sousDouar'
+                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                onChange={handelChange}
+              ></select>
+            </div>
+            </>
+          
+          }
+            <div className='localisation grid grid-cols-2 gap-3'>
+              <span className='col-span-2 flex items-center justify-between gap-3'>
+                <p className='text-md'>
+                  Click pour marquer l ‘etablissement :
+                </p>
+                <FontAwesomeIcon
+                  icon={faLocationDot}
+                  className='h-6 w-6 rounded-md bg-fieldDrab-100 p-2 text-fieldDrab-500'
+                />
+              </span>
+              <div className='input-group flex flex-col'>
+              <label htmlFor='Douar' className='mb-1'>
+                Longitude
               </label>
               <input
                 type='text'
-                name='Region'
-                id='Region'
-                className='h-10 w-full rounded-md  border-[3px] border-fieldDrab-500 focus:outline-1 focus:outline-fieldDrab-300'
-                onChange={handelChange}
-              />
+                name='lang'
+                id='lang'
+                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                readOnly
+                />
+              </div>
+              <div className='input-group flex flex-col'>
+              <label htmlFor='Douar' className='mb-1'>
+                Latitude
+              </label>
+              <input
+                type='text'
+                name='lat'
+                id='lat'
+                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                readOnly
+                />
+                </div>
             </div>
           </div>
+        <div className="map w-full h-full bg-slate-100">
+          <div className="h-full w-full">map</div>
         </div>
       </div>
     </div>
@@ -165,58 +228,197 @@ function Form1({ ActvateAnimation }) {
 
 function Form2({ ActvateAnimation }) {
   const { setIncomingData } = useContext(Data);
+
   const [animation, setAnimation] = useState(false);
   const [formData, setFormData] = useState({});
+  const [typeDouar, setTypeDouar] = useState(1);
+
   const fieldsCount = useRef();
+
   useEffect(() => {
     setAnimation("true");
   }, [ActvateAnimation]);
 
   const handelChange = (e) => {
+    // e.target.value.length > 0 ?
     setFormData((formData) => ({
       ...formData,
       [e.target.id]: e.target.value,
     }));
+    // : delete formData[`${[e.target.id]}`];
   };
 
   useEffect(() => {
+    // console.log(Object.values(formData).length);
+    // if (
+    //   Object.values(formData).length >= fieldsCount.current.childNodes.length
+    // ) {
     setIncomingData((incomingData) => ({ ...incomingData, ...formData }));
+    // } else {
+    //   console.log("false");
+    //   setIncomingData({});
+    // }
   }, [formData]);
 
   return (
     <div
       className={`${
         animation ? "opacity-100" : "opacity-0"
-      } opacity-0 transition-all duration-500 ease-in`}
+      } opacity-0 transition-all duration-500 ease-in space-y-6`}
       ref={fieldsCount}
     >
-      <label htmlFor='secteur'>
-        secteur
-        <input
-          type='text'
-          id='secteur'
-          className='border-2 border-black'
-          onChange={handelChange}
-        />
-      </label>
-      <label htmlFor='type'>
-        type
-        <input
-          type='text'
-          id='type'
-          className='border-2 border-black'
-          onChange={handelChange}
-        />
-      </label>
-      <label htmlFor='inscrit'>
-        inscrit
-        <input
-          type='text'
-          id='inscrit'
-          className='border-2 border-black'
-          onChange={handelChange}
-        />
-      </label>
+          <div className='space-y-2'>
+            <h1 className='text-4xl font-semibold'>
+              Remplire les donner d’etablissement
+            </h1>
+            <h3 className='text-base'>
+              veuillez saisir tout les information sous-dessous
+            </h3>
+          </div>
+          <div className='form-container flex w-full min-w-[350px] flex-col gap-5'>
+            <div className="fieldset grid gap-y-8 gap-x-5">
+              <div className='input-group flex flex-col'>
+                <label htmlFor='CodeGRESA' className='mb-1 text-sm'>
+                  Code GRESA
+                </label>
+                <input
+                  type='text'
+                  name='CodeGRESA'
+                  id='CodeGRESA'
+                  className='box-borderpx-3 box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                  onChange={handelChange}
+                />
+              </div>
+              <div className='input-group flex flex-col'>
+                <label htmlFor='etablissemet_fr' className='mb-1 text-sm'>
+                  Nom établissement en français
+                </label>
+                <input
+                  type='text'
+                  name='etablissemet_fr'
+                  id='etablissemet_fr'
+                  className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                  onChange={handelChange}
+                />
+              </div>
+              <div className='input-group flex flex-col'>
+                <label htmlFor='etablissemet_ar' className='mb-1 text-sm'>
+                  Nom établissement en arabe 
+                </label>
+                <input
+                  type='text'
+                  name='etablissemet_ar'
+                  id='etablissemet_ar'
+                  className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                  onChange={handelChange}
+                />
+              </div>
+              <div className='input-group flex flex-col'>
+                <label htmlFor='adresse' className='mb-1 text-sm'>
+                  Adresse
+                </label>
+                <input
+                  type='text'
+                  name='adresse'
+                  id='adresse'
+                  className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                  onChange={handelChange}
+                />
+              </div>
+              <div className='input-group flex flex-col'>
+                <label htmlFor='tel' className='mb-1 text-sm'>
+                  Télèphone
+                </label>
+                <input
+                  type='tel'
+                  name='tel'
+                  id='tel'
+                  className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                  onChange={handelChange}
+                />
+              </div>
+              <div className='input-group flex flex-col'>
+                <label htmlFor='fax' className='mb-1 text-sm'>
+                Fax
+                </label>
+                <input
+                  type='tel'
+                  name='fax'
+                  id='fax'
+                  className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                  onChange={handelChange}
+                />
+              </div>
+              <div className='input-group flex flex-col'>
+                <label htmlFor='email' className='mb-1 text-sm'>
+                Email
+                </label>
+                <input
+                  type='email'
+                  name='email'
+                  id='email'
+                  className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                  onChange={handelChange}
+                />
+              </div>
+            </div>
+        <hr />
+        <div className="fieldset grid gap-x-5">
+              <div className="grid gap-y-8">
+                <div className='input-group flex flex-col'>
+                  <label htmlFor='nbr_enseignants_h' className='mb-1 text-sm'>
+                  Nomber enseignants homme
+                  </label>
+                  <input
+                    type='number'
+                    name='nbr_enseignants_h'
+                    id='nbr_enseignants_h'
+                    className='box-borderpx-3 box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                    onChange={handelChange}
+                  />
+                </div>
+                <div className='input-group flex flex-col'>
+                  <label htmlFor='nbr_enseignants_f' className='mb-1 text-sm'>
+                  Nomber enseignants femme
+                  </label>
+                  <input
+                    type='number'
+                    name='nbr_enseignants_f'
+                    id='nbr_enseignants_f'
+                    className='box-borderpx-3 box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                    onChange={handelChange}
+                  />
+                </div>
+              </div> 
+              <div className="grid gap-y-8">
+                <div className='input-group flex flex-col'>
+                  <label htmlFor='nbr_inscrit_g' className='mb-1 text-sm'>
+                  Nomber inscrits garçon
+                  </label>
+                  <input
+                    type='number'
+                    name='nbr_inscrit_g'
+                    id='nbr_inscrit_g'
+                    className='box-borderpx-3 box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                    onChange={handelChange}
+                  />
+                </div>
+                <div className='input-group flex flex-col'>
+                  <label htmlFor='nbr_inscrit_f' className='mb-1 text-sm'>
+                  Nomber inscrit fille
+                  </label>
+                  <input
+                    type='number'
+                    name='nbr_inscrit_f'
+                    id='nbr_inscrit_f'
+                    className='box-borderpx-3 box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                    onChange={handelChange}
+                  />
+                </div>
+              </div> 
+             
+            </div>
+          </div>
     </div>
   );
 }
