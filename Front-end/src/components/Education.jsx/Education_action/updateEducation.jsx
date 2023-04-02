@@ -15,48 +15,6 @@ function UpdateEdu() {
     const {id} = useParams()
     const navigate = useNavigate()
     useEffect(() => {
-        // fetch(`http://127.0.0.1:8000/api/edu/${id}/`, {
-        //     method: 'GET',
-        //     headers: {
-        //         'Content-Type': 'application/json'
-        //     },
-        // }).then((response) =>  response.json())
-        // .then((data) => setEtabEdu(data))
-        // fetch(`http://127.0.0.1:8000/api/secteurs/`, {
-        //     method: 'GET',
-        //     headers: {
-        //         'Content-Type': 'application/json'
-        //     },
-        // }).then((response) =>  response.json())
-        // .then((data) => setSecteurs(data))
-        // fetch(`http://127.0.0.1:8000/api/nature/`, {
-        //     method: 'GET',
-        //     headers: {
-        //         'Content-Type': 'application/json'
-        //     },
-        // }).then((response) =>  response.json())
-        // .then((data) => setNature(data))
-        // fetch(`http://127.0.0.1:8000/api/secetub/`, {
-        //     method: 'GET',
-        //     headers: {
-        //         'Content-Type': 'application/json'
-        //     },
-        // }).then((response) =>  response.json())
-        // .then((data) => setSecetub(data))
-        // fetch(`http://127.0.0.1:8000/api/categorie/`, {
-        //     method: 'GET',
-        //     headers: {
-        //         'Content-Type': 'application/json'
-        //     },
-        // }).then((response) =>  response.json())
-        // .then((data) => setCategorie(data))
-        // fetch(`http://127.0.0.1:8000/api/type/`, {
-        //     method: 'GET',
-        //     headers: {
-        //         'Content-Type': 'application/json'
-        //     },
-        // }).then((response) =>  response.json())
-        // .then((data) => setType(data))
         Promise.all([
             fetch(`http://127.0.0.1:8000/api/edu/${id}/`, {
                 method: 'GET',
@@ -191,7 +149,7 @@ function UpdateEdu() {
                         <div className="flex flex-col md:flex-row items-center gap-1 mb-4">
                             <label htmlFor="Secteur_etab" className="w-full md:w-1/4 ">Secteur Etab :</label>
                             {/* <input type="text" required defaultValue={etabEdu?.Secteur_etab} id="Secteur_etab" name="Secteur_etab" placeholder="..." onChange={changeHandler} className="w-full md:w-5/12  border border-blue-400 py-1 px-2" /> */}
-                            <select name="Secteur_etab" id="" value={etabEdu?.Secteur_etab} onChange={changeHandler}>
+                            <select name="Secteur_etab" id="" value={etabEdu?.Secteur_etab} onChange={changeHandler} required>
                             <option value="">Choose secteur</option>
                                 {secetub?.map((sec) => (
                                         <option value={sec.id} key={sec.id}>{sec.Secteur_edu}</option>
@@ -201,7 +159,7 @@ function UpdateEdu() {
                         <div className="flex flex-col md:flex-row items-center gap-1 mb-4">
                             <label htmlFor="Nature_etab" className="w-full md:w-1/4 ">Nature Etab :</label>
                             {/* <input type="text" required id="Nature_etab" name="Nature_etab" placeholder="..." onChange={changeHandler} className="w-full md:w-5/12  border border-blue-400 py-1 px-2" /> */}
-                            <select name="Nature_etab" id="" value={etabEdu?.Nature_etab} onChange={changeHandler}>
+                            <select name="Nature_etab" id="" value={etabEdu?.Nature_etab} onChange={changeHandler} required>
                             <option value="">Choose secteur</option>
                                 {nature?.map((nat) => (
                                         <option value={nat.id} key={nat.id}>{nat.Nature_etab}</option>
@@ -211,7 +169,7 @@ function UpdateEdu() {
                         <div className="flex flex-col md:flex-row items-center gap-1 mb-4">
                             <label htmlFor="Categorie_etab" className="w-full md:w-1/4 ">Categorie Etab :</label>
                             {/* <input type="text" required id="Categorie_etab" name="Categorie_etab" placeholder="..." onChange={changeHandler} className="w-full md:w-5/12  border border-blue-400 py-1 px-2" /> */}
-                            <select name="Categorie_etab" id="" value={etabEdu?.Categorie_etab} onChange={changeHandler}>
+                            <select name="Categorie_etab" id="" value={etabEdu?.Categorie_etab} onChange={changeHandler} required>
                             <option value="">Choose secteur</option>
                                 {categorie?.map((cat) => (
                                         <option value={cat.id} key={cat.id}>{cat.Categorie_etab}</option>
@@ -221,7 +179,7 @@ function UpdateEdu() {
                         <div className="flex flex-col md:flex-row items-center gap-1 mb-4">
                             <label htmlFor="Type_etab" className="w-full md:w-1/4 ">Type Etab :</label>
                             {/* <input type="text" required id="Type_etab" name="Type_etab" placeholder="..." onChange={changeHandler} className="w-full md:w-5/12  border border-blue-400 py-1 px-2" /> */}
-                            <select name="Type_etab" id="" value={etabEdu?.Type_etab} onChange={changeHandler}>
+                            <select name="Type_etab" id="" value={etabEdu?.Type_etab} onChange={changeHandler} required>
                             <option value="">Choose secteur</option>
                                 {type?.map((type) => (
                                         <option value={type.id} key={type.id}>{type.Type_etab}</option>

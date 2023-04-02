@@ -8,16 +8,62 @@ function AddEducation() {
     const [etabEdu, setEtabEdu] = useState(null)
     const [getEdu, setGetEdu] = useState(null)
     const [secteurs, setSecteurs] = useState(null)
+    const [nature, setNature] = useState(null)
+    const [secetub, setSecetub] = useState(null)
+    const [categorie, setCategorie] = useState(null)
+    const [type, setType] = useState(null)
     const navigate = useNavigate()
 
     useEffect(() => {
-        fetch(`http://127.0.0.1:8000/api/secteurs/`, {
+        // fetch(`http://127.0.0.1:8000/api/secteurs/`, {
+        //     method: 'GET',
+        //     headers: {
+        //         'Content-Type': 'application/json'
+        //     },
+        // }).then((response) =>  response.json())
+        // .then((data) => setSecteurs(data))
+        Promise.all([
+            fetch(`http://127.0.0.1:8000/api/secteurs/`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json'
             },
-        }).then((response) =>  response.json())
-        .then((data) => setSecteurs(data))
+            }),
+            fetch(`http://127.0.0.1:8000/api/nature/`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            }),
+            fetch(`http://127.0.0.1:8000/api/secetub/`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+            }),
+            fetch(`http://127.0.0.1:8000/api/categorie/`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            }),
+            fetch(`http://127.0.0.1:8000/api/type/`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            })
+        ])
+        .then(([datasecteurs, datanature, datasecetub, datacategorie, datatype]) => {
+            return Promise.all([datasecteurs.json(), datanature.json(), datasecetub.json(), datacategorie.json(), datatype.json()])
+        })
+        .then(([datasecteurs, datanature, datasecetub, datacategorie, datatype]) => {
+            setSecteurs(datasecteurs);
+            setNature(datanature);
+            setSecetub(datasecetub);
+            setCategorie(datacategorie);
+            setType(datatype);
+        })
         
     }, [])
     function changeHandler(e) {
@@ -92,28 +138,52 @@ function AddEducation() {
                         <div className="flex flex-col md:flex-row items-center gap-1 mb-4">
                             <label htmlFor="Code_secteur" className="w-full md:w-1/4 ">Code Secteur :</label>
                             {/* <input type="text" required id="Code_secteur" name="Code_secteur" placeholder="..." onChange={changeHandler} className="w-full md:w-5/12  border border-blue-400 py-1 px-2" /> */}
-                            <select name="Code_secteur" id="Code_secteur" onChange={changeHandler} required>
+                            <select name="Code_secteur" value={etabEdu?.Code_secteur} id="Code_secteur" onChange={changeHandler} required>
                                 <option value="">Choose secteur</option>
                                 {secteurs?.map((secteur) => (
-                                    <option value={secteur.Code_secteur} key={secteur.Code_secteur}>{secteur.Code_secteur} = {secteur.Secteur}</option>
+                                    <option value={secteur.Code_secteur} key={secteur.Code_secteur}>{secteur.Secteur}</option>
                                 ))}
                             </select>
                         </div>
                         <div className="flex flex-col md:flex-row items-center gap-1 mb-4">
                             <label htmlFor="Secteur_etab" className="w-full md:w-1/4 ">Secteur Etab :</label>
-                            <input type="text" required id="Secteur_etab" name="Secteur_etab" placeholder="..." onChange={changeHandler} className="w-full md:w-5/12  border border-blue-400 py-1 px-2" />
+                            {/* <input type="text" required defaultValue={etabEdu?.Secteur_etab} id="Secteur_etab" name="Secteur_etab" placeholder="..." onChange={changeHandler} className="w-full md:w-5/12  border border-blue-400 py-1 px-2" /> */}
+                            <select name="Secteur_etab" id="" value={etabEdu?.Secteur_etab} onChange={changeHandler} required>
+                            <option value="">Choose secteur</option>
+                                {secetub?.map((sec) => (
+                                        <option value={sec.id} key={sec.id}>{sec.Secteur_edu}</option>
+                                ))}
+                            </select>
                         </div>
                         <div className="flex flex-col md:flex-row items-center gap-1 mb-4">
                             <label htmlFor="Nature_etab" className="w-full md:w-1/4 ">Nature Etab :</label>
-                            <input type="text" required id="Nature_etab" name="Nature_etab" placeholder="..." onChange={changeHandler} className="w-full md:w-5/12  border border-blue-400 py-1 px-2" />
+                            {/* <input type="text" required id="Nature_etab" name="Nature_etab" placeholder="..." onChange={changeHandler} className="w-full md:w-5/12  border border-blue-400 py-1 px-2" /> */}
+                            <select name="Nature_etab" id="" value={etabEdu?.Nature_etab} onChange={changeHandler} required>
+                            <option value="">Choose secteur</option>
+                                {nature?.map((nat) => (
+                                        <option value={nat.id} key={nat.id}>{nat.Nature_etab}</option>
+                                ))}
+                            </select>
                         </div>
                         <div className="flex flex-col md:flex-row items-center gap-1 mb-4">
                             <label htmlFor="Categorie_etab" className="w-full md:w-1/4 ">Categorie Etab :</label>
-                            <input type="text" required id="Categorie_etab" name="Categorie_etab" placeholder="..." onChange={changeHandler} className="w-full md:w-5/12  border border-blue-400 py-1 px-2" />
+                            {/* <input type="text" required id="Categorie_etab" name="Categorie_etab" placeholder="..." onChange={changeHandler} className="w-full md:w-5/12  border border-blue-400 py-1 px-2" /> */}
+                            <select name="Categorie_etab" id="" value={etabEdu?.Categorie_etab} onChange={changeHandler} required>
+                            <option value="">Choose secteur</option>
+                                {categorie?.map((cat) => (
+                                        <option value={cat.id} key={cat.id}>{cat.Categorie_etab}</option>
+                                ))}
+                            </select>
                         </div>
                         <div className="flex flex-col md:flex-row items-center gap-1 mb-4">
                             <label htmlFor="Type_etab" className="w-full md:w-1/4 ">Type Etab :</label>
-                            <input type="text" required id="Type_etab" name="Type_etab" placeholder="..." onChange={changeHandler} className="w-full md:w-5/12  border border-blue-400 py-1 px-2" />
+                            {/* <input type="text" required id="Type_etab" name="Type_etab" placeholder="..." onChange={changeHandler} className="w-full md:w-5/12  border border-blue-400 py-1 px-2" /> */}
+                            <select name="Type_etab" id="" value={etabEdu?.Type_etab} onChange={changeHandler} required>
+                            <option value="">Choose secteur</option>
+                                {type?.map((type) => (
+                                        <option value={type.id} key={type.id}>{type.Type_etab}</option>
+                                ))}
+                            </select>
                         </div>
                         <div className="w-fit mx-auto">
                         <input type="submit" value={`Ajouter`} className="bg-blue-300 px-10 py-2 rounded-md " />
