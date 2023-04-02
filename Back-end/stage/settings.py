@@ -131,9 +131,9 @@ WSGI_APPLICATION = 'stage.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'test_db_django',
+        'NAME': 'demo_db',
         'USER': 'postgres',
-        'PASSWORD': '2002',
+        'PASSWORD': 'Ou@iss@2002',
         'HOST': 'localhost',
         'PORT': '5432'
     }

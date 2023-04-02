@@ -133,8 +133,8 @@ function IndicatorTypeD({ title, value, icon }) {
     <div className='flex h-full w-full flex-col justify-between gap-5 rounded-md bg-slate-50 p-9'>
       <span className='text-start text-lg sm:text-xl'>{title}</span>
       <div className='flex items-center gap-4'>
-        <div className='rounded-xl bg-blue-100 p-4'>
-          <FontAwesomeIcon size='xl' className='text-blue-500' icon={icon} />
+        <div className='rounded-xl bg-fieldDrab-50 p-4'>
+          <FontAwesomeIcon size='xl' className='text-fieldDrab-500' icon={icon} />
         </div>
         <span className='text-6xl'>
           <CountUp end={value} />
@@ -145,12 +145,104 @@ function IndicatorTypeD({ title, value, icon }) {
 }
 
 export default function Dashboard() {
+  const [isSelected, setIsSelected] = useState({
+    region: "",
+    province: "",
+    commune: "",
+  });
+
+  const [isMobile, setIsMobile] = useState(
+    window.innerWidth <= 640 ? true : false
+  );
+
+  useEffect(() => {
+    window.onresize = () => {
+      console.log(window.innerWidth);
+      setIsMobile(window.innerWidth <= 640 ? true : false);
+    };
+  }, [window.innerWidth]);
+  const handelSelect = (e) => {
+    setIsSelected((isSelected) =>
+      !e.target.options.selectedIndex == 0
+        ? {
+            ...isSelected,
+            [e.target.id]: e.target.value,
+          }
+        : {
+            ...isSelected,
+            [e.target.id]: "",
+          }
+    );
+  };
+
   return (
     <>
-      <Header />
-      <div className="flex relative">
-        <SideBar />
-        <div className='indicators grid h-full w-full ml-16 grid-cols-2 items-center gap-5 self-center p-5 lg:grid-cols-3'>
+      <Header page='Dashboard'/>
+      <div className='relative flex'>
+        <SideBar deviceRes={isMobile} />
+        <div
+          className={`indicators ${
+            isMobile ? "m-0" : "ml-16"
+          } grid h-full w-full grid-cols-2 items-center gap-5 self-center p-5 md:px-16 md:py-4 lg:grid-cols-3`}
+        >
+          {/* section for filtering the data below */}
+          <div className='col-span-full my-3 grid gap-x-12 gap-y-6 filter'>
+            <div className='flex items-center justify-between gap-3'>
+              <label className='text-slate-500' htmlFor='region'>
+                Region
+              </label>
+              <select
+                className='w-full max-w-[13rem] rounded-lg bg-slate-100 px-2 py-3 text-xs sm:w-auto'
+                name='region'
+                id='region'
+                onChange={handelSelect}
+                // onChange={e => console.log(e.target.options.selectedIndex)}
+              >
+                <option>None</option>
+                <option>Marrakech-Safi</option>
+                <option>Souss-Massa</option>
+                <option>Settat-Casablanca</option>
+                <option>Beni Mellal-Khénifra</option>
+              </select>
+            </div>
+            <div className='flex items-center justify-between gap-3 self-end'>
+              <label className='text-slate-500' htmlFor='region'>
+                Province
+              </label>
+              <select
+                className='w-full max-w-[13rem] rounded-lg bg-slate-100 px-2 py-3 text-xs sm:w-auto'
+                name='province'
+                id='province'
+                onChange={handelSelect}
+                disabled={isSelected.region ? false : true}
+              >
+                <option>None</option>
+                <option>Marrakech-Safi</option>
+                <option>Souss-Massa</option>
+                <option>Settat-Casablanca</option>
+                <option>Beni Mellal-Khénifra</option>
+              </select>
+            </div>
+            <div className='flex items-center justify-between gap-3 self-end'>
+              <label className='text-slate-500' htmlFor='region'>
+                Commune
+              </label>
+              <select
+                className='w-full max-w-[13rem] rounded-lg bg-slate-100 px-2 py-3 text-xs sm:w-auto'
+                name='commune'
+                id='commune'
+                onChange={handelSelect}
+                disabled={isSelected.province ? false : true}
+              >
+                <option>None</option>
+                <option>Marrakech-Safi</option>
+                <option>Souss-Massa</option>
+                <option>Settat-Casablanca</option>
+                <option>Beni Mellal-Khénifra</option>
+              </select>
+            </div>
+          </div>
+          {/* Indicators for the dashbord */}
           <div className='col-start-1 col-end-3 grid w-full grid-cols-1 gap-5 text-lg font-semibold sm:grid-cols-2 lg:col-start-1 lg:col-end-3'>
             <IndicatorTypeD
               title={"Nombre de douar"}
