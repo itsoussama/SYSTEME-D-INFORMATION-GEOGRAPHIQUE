@@ -1,5 +1,5 @@
 .section{
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: min-content 1fr;
     height: calc(100% - 72px);
 }
 
