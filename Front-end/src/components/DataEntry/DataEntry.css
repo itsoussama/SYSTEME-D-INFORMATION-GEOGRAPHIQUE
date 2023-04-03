@@ -12,6 +12,6 @@
     
 }
 
-.form-container > .fieldset{
-    grid-template-columns: repeat(auto-fit, 300px);
-}
+/* .form-container .fieldset{
+    grid-template-columns: ;
+} */
