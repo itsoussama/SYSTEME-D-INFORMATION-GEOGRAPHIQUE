@@ -139,7 +139,7 @@ DATABASES = {
         'ENGINE': 'django.contrib.gis.db.backends.postgresql',
         'NAME': 'test',
         'USER': 'postgres',
-        'PASSWORD': '2002',
+        'PASSWORD': 'Ou@iss@2002',
         'HOST': 'localhost',
         'PORT': '5432'
     }

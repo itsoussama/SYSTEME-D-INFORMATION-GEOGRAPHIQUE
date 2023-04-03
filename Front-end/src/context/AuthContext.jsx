@@ -13,15 +13,16 @@ export function AuthProvider({children}) {
     const [user, setUser] = useState(() => localStorage.getItem('authtoken') ? jwt_decode(localStorage.getItem('authtoken')) : null)
     const [error, setError] = useState(false)
     const navigate = useNavigate()
+
     const loginUser = async (e) => {
         e.preventDefault()
         //? You can customize the port, default port is 8000
         let response = await fetch(`http://127.0.0.1:8000/api/token/`, {
             method: 'POST',
             headers :{
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
             },
-            body: JSON.stringify({username: e.target.username.value, password: e.target.password.value})
+            body: JSON.stringify({ username: e.target.username.value, password: e.target.password.value }),
         })
         
         let data = await response.json()
@@ -51,9 +52,9 @@ export function AuthProvider({children}) {
         let response = await fetch(`http://127.0.0.1:8000/api/token/refresh/`, {
             method: 'POST',
             headers :{
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
             },
-            body: JSON.stringify({'refresh': authTokens.refresh})
+            body: JSON.stringify({ refresh: authTokens.refresh }),
         })
         
         let data = await response.json()
