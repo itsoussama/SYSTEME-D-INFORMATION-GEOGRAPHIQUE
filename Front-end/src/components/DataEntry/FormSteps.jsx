@@ -9,15 +9,15 @@ import React, {
 } from "react";
 import { realTimeStep } from "./DataEntry";
 
-const Data = createContext({
-  incomingData: {
-    
-}, setIncomingData: () => {} });
+// we will use context here as a temporary database
+// it will use the function to update data in the object from each form step
+const Data = createContext({ incomingData: {}, setIncomingData: () => {} });
 
+// first step of the form
 function Form1({ ActvateAnimation }) {
   const { setIncomingData } = useContext(Data);
 
-  const [animation, setAnimation] = useState(false);
+  const [animation, setAnimation] = useState(true);
   const [formData, setFormData] = useState({});
   const [typeDouar, setTypeDouar] = useState(1);
 
@@ -31,7 +31,7 @@ function Form1({ ActvateAnimation }) {
     // e.target.value.length > 0 ?
     setFormData((formData) => ({
       ...formData,
-      [e.target.type === 'radio' ?e.target.name : e.target.id]: e.target.value,
+      [e.target.type === "radio" ? e.target.name : e.target.id]: e.target.value,
     }));
     // : delete formData[`${[e.target.id]}`];
   };
@@ -44,7 +44,7 @@ function Form1({ ActvateAnimation }) {
     setIncomingData((incomingData) => ({ ...incomingData, ...formData }));
     // } else {
     //   console.log("false");
-      // setIncomingData({});
+    // setIncomingData({});
     // }
   }, [formData]);
 
@@ -53,7 +53,7 @@ function Form1({ ActvateAnimation }) {
       className={`${
         animation ? "opacity-100" : "opacity-0"
       } space-y-6 opacity-0 transition-all duration-500 ease-in`}
-      ref={fieldsCount}
+      
     >
       <div className='space-y-2'>
         <h1 className='text-4xl font-semibold'>Localiser l’etablissement</h1>
@@ -117,7 +117,10 @@ function Form1({ ActvateAnimation }) {
                     name='typeDouar'
                     defaultChecked
                     class='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
-                    onChange={(e) => { setTypeDouar(e.currentTarget.id); handelChange(e)}}
+                    onChange={(e) => {
+                      setTypeDouar(e.currentTarget.id);
+                      handelChange(e);
+                    }}
                   />
                   Douar mère
                 </label>
@@ -133,7 +136,10 @@ function Form1({ ActvateAnimation }) {
                     value='Sous douar'
                     name='typeDouar'
                     class='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
-                    onChange={(e) => { setTypeDouar(e.currentTarget.id);  handelChange(e)}}
+                    onChange={(e) => {
+                      setTypeDouar(e.currentTarget.id);
+                      handelChange(e);
+                    }}
                   />
                   Sous douar
                 </label>
@@ -224,38 +230,159 @@ function Form1({ ActvateAnimation }) {
   );
 }
 
+// second step of the form
 function Form2({ ActvateAnimation }) {
   const { incomingData, setIncomingData } = useContext(Data);
 
+  // we use ref hooks to store temporary data for each input group
+  // we will use them when we will intialise input with stored value in the context
+  const transportExists = useRef({
+    transport: true,
+    nbr_transport_g: 0,
+    nbr_transport_f: 0,
+  });
+  const internatExists = useRef({
+    internat: true,
+    nbr_internat_g: 0,
+    nbr_internat_f: 0,
+  });
+  const hebergExists = useRef({
+    hebergement: true,
+    nbr_hebergement_g: 0,
+    nbr_hebergement_f: 0,
+  });
+
   const [animation, setAnimation] = useState(false);
   const [formData, setFormData] = useState({});
-  const [typeDouar, setTypeDouar] = useState();
 
-  const fieldsCount = useRef();
 
   useEffect(() => {
     setAnimation("true");
   }, [ActvateAnimation]);
 
+// this function handel any change in the form
   const handelChange = (e) => {
-    // e.target.value.length > 0 ?
-    setFormData((formData) => ({
-      ...formData,
-      [e.target.type === 'radio' ?e.target.name : e.target.id]: e.target.value,
-    }));
-    // : delete formData[`${[e.target.id]}`];
+    // check if the input is radio type
+    if (e.target.type !== "radio") {
+      // check if the input is number type
+      // update state so data that has this type will be stored as integer
+      if (e.target.type === "number") {
+        setFormData((formData) => ({
+          ...formData,
+          [e.target.id]: e.target.valueAsNumber,
+        }));
+      } else {
+        setFormData((formData) => ({
+          ...formData,
+          [e.target.id]: e.target.value,
+        }));
+      }
+
+    } else {
+      // check if the boolean property of the useRef that is selected in the input is false
+      // intialise all property to a default value
+      // update the state with the recent updated object
+      if (!hebergExists.current.hebergement) {
+        hebergExists.current = {
+          hebergement: false,
+          nbr_hebergement_g: 0,
+          nbr_hebergement_f: 0,
+        };
+        setFormData((formData) => ({
+          ...formData,
+          ...hebergExists.current,
+        }));
+      }
+
+      if (!internatExists.current.internat) {
+        internatExists.current = {
+          internat: false,
+          nbr_internat_g: 0,
+          nbr_internat_f: 0,
+        };
+        setFormData((formData) => ({
+          ...formData,
+          ...internatExists.current,
+        }));
+      }
+
+      if (!transportExists.current.transport) {
+        transportExists.current = {
+          transport: false,
+          nbr_transport_g: 0,
+          nbr_transport_f: 0,
+        };
+        setFormData((formData) => ({
+          ...formData,
+          ...transportExists.current,
+        }));
+      }
+
+      // update the boolean property in the state
+      setFormData((formData) => ({
+        ...formData,
+        hebergement: hebergExists.current.hebergement,
+        internat: internatExists.current.internat,
+        transport: transportExists.current.transport
+      }));
+    }
   };
 
+  // when the component render it will check for the value for each property in the in the context object
+  // it will take does value and asign them them in the object for each property of each fildset Ref hook
   useEffect(() => {
-    // console.log(Object.values(formData).length);
-    // if (
-    //   Object.values(formData).length >= fieldsCount.current.childNodes.length
-    // ) {
+    hebergExists.current = {
+      hebergement:
+        incomingData.hebergement === undefined
+          ? true
+          : incomingData.hebergement,
+      nbr_hebergement_g:
+        incomingData.hebergement && incomingData.nbr_hebergement_g > 0
+          ? incomingData.nbr_hebergement_g
+          : 0,
+      nbr_hebergement_f:
+        incomingData.hebergement && incomingData.nbr_hebergement_f > 0
+          ? incomingData.nbr_hebergement_f
+          : 0,
+    };
+
+    internatExists.current = {
+      internat:
+        incomingData.internat === undefined ? true : incomingData.internat,
+      nbr_internat_g:
+        incomingData.internat && incomingData.nbr_internat_g > 0
+          ? incomingData.nbr_internat_g
+          : 0,
+      nbr_internat_f:
+        incomingData.internat && incomingData.nbr_internat_f > 0
+          ? incomingData.nbr_internat_f
+          : 0,
+    };
+
+    transportExists.current = {
+      transport:
+        incomingData.transport === undefined ? true : incomingData.transport,
+      nbr_transport_g:
+        incomingData.transport && incomingData.nbr_transport_g > 0
+          ? incomingData.nbr_transport_g
+          : 0,
+      nbr_transport_f:
+        incomingData.transport && incomingData.nbr_transport_f > 0
+          ? incomingData.nbr_transport_f
+          : 0,
+    };
+
+    setFormData((formData) => ({
+      ...formData,
+      ...hebergExists.current,
+      ...internatExists.current,
+      ...transportExists.current
+    }));
+  }, []);
+
+  // update data in the context
+  useEffect(() => {
     setIncomingData((incomingData) => ({ ...incomingData, ...formData }));
-    // } else {
-    //   console.log("false");
-    //   setIncomingData({});
-    // }
   }, [formData]);
 
   return (
@@ -263,7 +390,7 @@ function Form2({ ActvateAnimation }) {
       className={`${
         animation ? "opacity-100" : "opacity-0"
       } space-y-6 opacity-0 transition-all duration-500 ease-in`}
-      ref={fieldsCount}
+      
     >
       <div className='space-y-2'>
         <h1 className='text-4xl font-semibold'>
@@ -425,6 +552,8 @@ function Form2({ ActvateAnimation }) {
               />
             </div>
           </div>
+
+          {/* input group for the transporation */}
           <div className='grid grid-cols-[repeat(auto-fit,_300px)] gap-x-5 gap-y-8'>
             <div className='input-group flex flex-col'>
               <label htmlFor='transport' className='mb-1 text-sm'>
@@ -439,12 +568,14 @@ function Form2({ ActvateAnimation }) {
                     <input
                       id='transport1'
                       type='radio'
-                      value={true}
-                      checked={incomingData.transport? incomingData.transport == 'true'? true : false : null}
+                      checked={transportExists.current.transport}
                       name='transport'
                       class='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                       onChange={handelChange}
-                      // onLoad={(e) => console.log(e.target.value)}
+                      onClick={() =>
+                        (transportExists.current.transport =
+                          !transportExists.current.transport)
+                      }
                     />
                     Oui
                   </label>
@@ -457,11 +588,14 @@ function Form2({ ActvateAnimation }) {
                     <input
                       id='transport2'
                       type='radio'
-                      value={false}
-                      checked={incomingData.transport? incomingData.transport == 'false'? true: false : null}
+                      checked={!transportExists.current.transport}
                       name='transport'
                       class='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                       onChange={handelChange}
+                      onClick={() =>
+                        (transportExists.current.transport =
+                          !transportExists.current.transport)
+                      }
                     />
                     Non
                   </label>
@@ -474,11 +608,14 @@ function Form2({ ActvateAnimation }) {
               </label>
               <input
                 type='number'
+                min={0}
                 name='nbr_transport_g'
-                value={incomingData.transport == 'true'?incomingData.nbr_transport_g:0}
+                value={
+                  incomingData.transport ? incomingData.nbr_transport_g : 0
+                }
                 id='nbr_transport_g'
-                disabled = {incomingData.transport == 'true'? false: true}
-                className='box-borderpx-3 box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                disabled={incomingData.transport ? false : true}
+                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300 disabled:border-fieldDrab-400 disabled:text-gray-500'
                 onChange={handelChange}
               />
             </div>
@@ -488,11 +625,14 @@ function Form2({ ActvateAnimation }) {
               </label>
               <input
                 type='number'
+                min={0}
                 name='nbr_transport_f'
                 id='nbr_transport_f'
-                value={incomingData.transport == 'true'?incomingData.nbr_transport_f:0}
-                disabled = {incomingData.transport == 'true'? false: true}
-                className='box-borderpx-3 box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                value={
+                  incomingData.transport ? incomingData.nbr_transport_f : 0
+                }
+                disabled={incomingData.transport ? false : true}
+                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300 disabled:border-fieldDrab-400 disabled:text-gray-500'
                 onChange={handelChange}
               />
             </div>
@@ -511,11 +651,14 @@ function Form2({ ActvateAnimation }) {
                     <input
                       id='internat1'
                       type='radio'
-                      value={true}
-                      checked={incomingData.internat ? incomingData.internat == 'true' ? true : false : null}
+                      checked={internatExists.current.internat}
                       name='internat'
                       class='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                       onChange={handelChange}
+                      onClick={() =>
+                        (internatExists.current.internat =
+                          !internatExists.current.internat)
+                      }
                     />
                     Oui
                   </label>
@@ -528,11 +671,14 @@ function Form2({ ActvateAnimation }) {
                     <input
                       id='internat2'
                       type='radio'
-                      value={false}
-                      checked={incomingData.internat? incomingData.internat == 'false'? true : false : null}
+                      checked={!internatExists.current.internat}
                       name='internat'
                       class='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                       onChange={handelChange}
+                      onClick={() =>
+                        (internatExists.current.internat =
+                          !internatExists.current.internat)
+                      }
                     />
                     Non
                   </label>
@@ -545,11 +691,12 @@ function Form2({ ActvateAnimation }) {
               </label>
               <input
                 type='number'
+                min={0}
                 name='nbr_internat_g'
                 id='nbr_internat_g'
-                value={incomingData.internat == 'true'?incomingData.nbr_internat_g:0}
-                disabled = {incomingData.internat == 'true'? false: true}
-                className='box-borderpx-3 box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                value={incomingData.internat ? incomingData.nbr_internat_g : 0}
+                disabled={incomingData.internat ? false : true}
+                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300 disabled:border-fieldDrab-400 disabled:text-gray-500'
                 onChange={handelChange}
               />
             </div>
@@ -559,15 +706,18 @@ function Form2({ ActvateAnimation }) {
               </label>
               <input
                 type='number'
+                min={0}
                 name='nbr_internat_f'
                 id='nbr_internat_f'
-                value={incomingData.internat == 'true'?incomingData.nbr_internat_f:0}
-                disabled = {incomingData.internat == 'true'? false: true}
-                className='box-borderpx-3 box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                value={incomingData.internat ? incomingData.nbr_internat_f : 0}
+                disabled={incomingData.internat ? false : true}
+                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300 disabled:border-fieldDrab-400 disabled:text-gray-500'
                 onChange={handelChange}
               />
             </div>
           </div>
+
+          {/* input group for the hosting */}
           <div className='grid grid-cols-[repeat(auto-fit,_300px)] gap-x-5 gap-y-8'>
             <div className='input-group flex flex-col'>
               <label htmlFor='hebergement' className='mb-1 text-sm'>
@@ -582,11 +732,14 @@ function Form2({ ActvateAnimation }) {
                     <input
                       id='hebergement1'
                       type='radio'
-                      value={true}
-                      checked={incomingData.hebergement ? incomingData.hebergement == 'true' ? true : false : null}
+                      checked={hebergExists.current.hebergement}
                       name='hebergement'
                       class='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                       onChange={handelChange}
+                      onClick={() =>
+                        (hebergExists.current.hebergement =
+                          !hebergExists.current.hebergement)
+                      }
                     />
                     Oui
                   </label>
@@ -599,11 +752,14 @@ function Form2({ ActvateAnimation }) {
                     <input
                       id='hebergement2'
                       type='radio'
-                      value={false}
-                      checked={incomingData.hebergement? incomingData.hebergement == 'false'? true : false : null}
+                      checked={!hebergExists.current.hebergement}
                       name='hebergement'
                       class='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                       onChange={handelChange}
+                      onClick={() =>
+                        (hebergExists.current.hebergement =
+                          !hebergExists.current.hebergement)
+                      }
                     />
                     Non
                   </label>
@@ -616,11 +772,14 @@ function Form2({ ActvateAnimation }) {
               </label>
               <input
                 type='number'
+                min={0}
                 name='nbr_hebergement_g'
                 id='nbr_hebergement_g'
-                value={incomingData.hebergement == 'true'?incomingData.nbr_hebergement_g:0}
-                disabled = {incomingData.hebergement == 'true'? false: true}
-                className='box-borderpx-3 box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                value={
+                  incomingData.hebergement ? incomingData.nbr_hebergement_g : 0
+                }
+                disabled={incomingData.hebergement ? false : true}
+                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300 disabled:border-fieldDrab-400 disabled:text-gray-500'
                 onChange={handelChange}
               />
             </div>
@@ -630,11 +789,14 @@ function Form2({ ActvateAnimation }) {
               </label>
               <input
                 type='number'
+                min={0}
                 name='nbr_hebergement_f'
                 id='nbr_hebergement_f'
-                value={incomingData.hebergement == 'true'?incomingData.nbr_hebergement_f:0}
-                disabled = {incomingData.hebergement == 'true'? false: true}
-                className='box-borderpx-3 box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                value={
+                  incomingData.hebergement ? incomingData.nbr_hebergement_f : 0
+                }
+                disabled={incomingData.hebergement ? false : true}
+                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300 disabled:border-fieldDrab-400 disabled:text-gray-500'
                 onChange={handelChange}
               />
             </div>
@@ -696,6 +858,9 @@ export default function OverallFrom() {
   const [incomingData, setIncomingData] = useState({});
   let value = { incomingData, setIncomingData };
 
+  // this function take a direction as parameter
+  // and decide the direction the form will take
+  // back to previous step or go to next step
   const formSwitchBehavior = (direction) => {
     setCurrentStep((currentStep) =>
       direction === "forward"
@@ -706,9 +871,11 @@ export default function OverallFrom() {
         ? currentStep - 1
         : currentStep
     );
+    // back to top when step change
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // check for the step and display the proper form step
   const showForm = () => {
     switch (currentStep) {
       case 0:
@@ -748,9 +915,19 @@ export default function OverallFrom() {
       <div className='p-12'>
         <div>{showForm()}</div>
 
-        <div className="flex flex-wrap justify-center gap-3 mt-10">
-          <button className="w-full max-w-xs bg-fieldDrab-500 text-white py-2 px-6 rounded-md hover:bg-fieldDrab-600 active:bg-fieldDrab-700 disabled:bg-fieldDrab-50 disabled:text-fieldDrab-300" onClick={() => formSwitchBehavior('forward')}>Suivant</button>
-          <button className="w-full max-w-xs bg-fieldDrab-500 text-white py-2 px-6 rounded-md hover:bg-fieldDrab-600 active:bg-fieldDrab-700 disabled:bg-fieldDrab-50 disabled:text-fieldDrab-300" onClick={() => formSwitchBehavior('backward')}>retour</button>
+        <div className='mt-10 flex flex-wrap justify-center gap-3'>
+          <button
+            className='w-full max-w-xs rounded-md bg-fieldDrab-500 py-2 px-6 text-white hover:bg-fieldDrab-600 active:bg-fieldDrab-700 disabled:bg-fieldDrab-50 disabled:text-fieldDrab-300'
+            onClick={() => formSwitchBehavior("forward")}
+          >
+            Suivant
+          </button>
+          <button
+            className='w-full max-w-xs rounded-md bg-fieldDrab-500 py-2 px-6 text-white hover:bg-fieldDrab-600 active:bg-fieldDrab-700 disabled:bg-fieldDrab-50 disabled:text-fieldDrab-300'
+            onClick={() => formSwitchBehavior("backward")}
+          >
+            retour
+          </button>
         </div>
       </div>
     </>
