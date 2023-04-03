@@ -50,40 +50,14 @@ class TestRgi(models.Model):
 
 
 class Province(models.Model):
-<<<<<<< HEAD
-    Code_province   = models.CharField(max_length=20, primary_key= True)
-    Code_region     = models.ForeignKey(Region, on_delete=models.CASCADE)
-    Province_fr     = models.CharField("nom de province",max_length=50)
-    Province_ar     = models.CharField("nom de province en arabe",max_length=50)
-
-    #GeoDjango
-    Geom            = models.MultiPolygonField()
-=======
     Code_province = models.CharField(max_length=20, primary_key=True)
     Code_region = models.ForeignKey(Region, on_delete=models.CASCADE)
     Province_fr = models.CharField("nom de province", max_length=50)
     Province_ar = models.CharField("nom de province en arabe", max_length=50)
     # Geom          = models.GeometryField()
->>>>>>> origin/laananihamza
 
 
 class Cercle(models.Model):
-<<<<<<< HEAD
-    Code_cercle     = models.CharField(max_length=20, primary_key=True)
-    Code_province   = models.ForeignKey(Province, on_delete=models.CASCADE)
-    Cercle_fr       = models.CharField("nom de cercle",max_length=50)
-    Cercle_ar       = models.CharField("nom de cercle en arabe",max_length=50)
-    Geom            = models.MultiPlygonField()
-
-
-class Bdt_commune(models.Model):
-    Code_commune    = models.CharField(max_length=15, primary_key=True)
-    Code_cercle     = models.ForeignKey(Cercle, on_delete=models.CASCADE)
-    Commune_fr      = models.CharField("nom de commune",max_length=50)
-    Commune_ar      = models.CharField("nom de commune en arabe",max_length=50)
-    Milieu          = models.CharField("milieu commune",max_length=20)    
-    Geom            = models.MultiPlygonField()
-=======
     Code_cercle = models.CharField(max_length=20, primary_key=True)
     Code_province = models.ForeignKey(Province, on_delete=models.CASCADE)
     Cercle_fr = models.CharField("nom de cercle", max_length=50)
@@ -98,7 +72,6 @@ class Bdt_commune(models.Model):
     Commune_ar = models.CharField("nom de commune en arabe", max_length=50)
     Milieu = models.CharField("milieu commune", max_length=20)
     # Geom          = models.GeometryField()
->>>>>>> origin/laananihamza
 
 
 class Bdt_caidat(models.Model):
@@ -165,33 +138,6 @@ class Categorie_etab_edu(models.Model):
 class Type_etab_edu(models.Model):
     Type_etab = models.CharField(max_length=40)
 
-<<<<<<< HEAD
-class Etab_education(models.Model):
-    Code_etab_edu      = models.CharField(max_length=20, primary_key=True)
-    Code_gresa         = models.CharField(max_length=10, unique=True)
-    Code_secteur       = models.ForeignKey(Secteurs, on_delete=models.CASCADE)
-    Code_commune       = models.ForeignKey(Bdt_commune, on_delete=models.CASCADE)
-    Etablissement_fr   = models.CharField(max_length=100)
-    Etablissement_ar   = models.CharField(max_length=100)
-    Secteur_etab       = models.ForeignKey(Secteur_etab_edu, on_delete=models.CASCADE)
-    Nature_etab        = models.ForeignKey(Nature_etab_edu, on_delete=models.CASCADE)
-    Categorie_etab     = models.ForeignKey(Categorie_etab_edu, on_delete=models.CASCADE)
-    Type_etab          = models.ForeignKey(Type_etab_edu, on_delete=models.CASCADE)
-    Fonctionne         = models.CharField(max_length=3)
-    Nbr_enseignant_h   = models.IntegerField()
-    Nbr_enseignant_f   = models.IntegerField()
-    Nbr_inscrit_g      = models.IntegerField()
-    Nbr_inscrit_f      = models.IntegerField()
-    Transport_g        = models.IntegerField()
-    Transport_f        = models.IntegerField()
-    Internat_g         = models.IntegerField()
-    Internat_f         = models.IntegerField()
-    Hebergement_g      = models.IntegerField()
-    Hebergement_f      = models.IntegerField()
-    Longitude          = models.TextField()
-    Latitude           = models.TextField()
-    Geom                = models.PointField()
-=======
     def __str__(self):
         return self.Type_etab
 
@@ -217,7 +163,6 @@ class Etab_education_test(models.Model):
     Nbr_inscrit_g = models.IntegerField()
     Nbr_inscrit_f = models.IntegerField()
     # Geom              = models.GeometryField()
->>>>>>> origin/laananihamza
 
 
 class Etab_education(models.Model):
