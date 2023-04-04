@@ -60,7 +60,7 @@ export default function ProgressForm() {
             <div className='flex w-min flex-col gap-2'>
               {steps.map((step, i) => (
                 <>
-                  <div className='flex w-full items-center gap-4'>
+                  <div id={crypto.randomUUID()} key={i} className='flex w-full items-center gap-4'>
                     <div
                       className={`h-6 w-6 flex items-center justify-center ${
                         i <= currentStep
@@ -86,7 +86,7 @@ export default function ProgressForm() {
                   {/* remove the last line for the step for the UI */}
                   {i < steps.length - 1 ? (
                     <>
-                      <div className='relative h-full translate-x-2.5'>
+                      <div key={crypto.randomUUID()} className='relative h-full translate-x-2.5'>
                         <div className='h-full w-1 rounded-md bg-fieldDrab-200'></div>
                         <div
                           className={`absolute top-0 h-full w-1 origin-top rounded-md bg-fieldDrab-500 ${

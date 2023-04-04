@@ -7,10 +7,10 @@
     grid-template-columns: 1fr;
 }
 
-.form-container{
+/* .form-container{
     grid-template-columns: min-content 1fr;
     
-}
+} */
 
 /* .form-container .fieldset{
     grid-template-columns: ;
