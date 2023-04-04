@@ -16,34 +16,24 @@ function ListEducation() {
     const [secetub, setSecetub] = useState(null)
     const [categorie, setCategorie] = useState(null)
     const [type, setType] = useState(null)
+    const [Search, setSearch] = useState({
+        Etb_fr: '',
+        fonc: '',
+        inscG: 0
+    })
 
     const handlerCheck = (e) => {
         const {value, checked} = e.target;
 
         if (checked) {
             setIsChecked([...isChecked, value])
-            console.log('Checked', value);
         }else {
             setIsChecked(isChecked.filter((e) => e !== value))
-            console.log('Unchecked', value);
         }
-        console.log(isChecked);
     } 
 
-    const SecteurData = async () => {
-        let response = await fetch(`http://127.0.0.1:8000/api/secteurs/`, {
-        method: 'GET',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        })
-        let data = await response.json()
-        if (response.status === 200) {
-            setSecteurs(data)
-        }
-    }
 
-    const getRegion = async () => {
+    const getEdu = async () => {
         let response = await fetch(`http://127.0.0.1:8000/api/edu/`, {
             method: 'GET',
             headers: {
@@ -70,7 +60,7 @@ function ListEducation() {
                     body: JSON.stringify(isChecked)
                 })
                 if (response.status === 200) {
-                    getRegion()
+                    getEdu()
                 }
             }
         }else {
@@ -78,7 +68,7 @@ function ListEducation() {
         }
     }
     useEffect(() => {
-        getRegion()
+        getEdu()
         Promise.all([
             fetch(`http://127.0.0.1:8000/api/secteurs/`, {
             method: 'GET',
@@ -124,6 +114,19 @@ function ListEducation() {
         
         // SecteurData()
     }, [])
+    useEffect(() => {
+        fetch(`http://127.0.0.1:8000/api/edu/?Etablissement_fr=${Search.Etb_fr}&Fonctionne=${Search.fonc}&Nbr_Inscrit_G=${Search.inscG}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            
+        }).then((res) => res.json())
+        .then((data) => setEdus(data))
+    }, [Search.Etb_fr, Search.fonc, Search.inscG])
+    const searchBar = (e) => {
+        setSearch((prev) => ({...prev, [e.target.name]: e.target.value}))
+    } 
     return ( 
         <>
             <div className="container mx-auto px-7 md:px-14 py-8">
@@ -202,6 +205,17 @@ function ListEducation() {
                                     </tr>
                                 </thead>
                         <tbody>
+                            <tr>
+                                <td></td>
+                                <td>T</td>
+                                <td>T</td>
+                                <td><input type="text" name="Etb_fr" onChange={searchBar} className="border border-sky-400" /></td>
+                                <td>T</td>
+                                <td><input type="text" name="fonc" onChange={searchBar} className="border border-sky-400" /></td>
+                                <td>T</td>
+                                <td>T</td>
+                                <td><input type="number" min='0' name="inscG" onChange={searchBar} className="border border-sky-400" /></td>
+                            </tr>
                             {Edus?.map((edu, i) => (
                                 <tr key={i} className={`border-b ${i%2 === 0 ? 'bg-white' : 'bg-blue-50'} `}>
                                     <td className="text-center"><input type="checkbox" name="action" id="" onChange={handlerCheck} className="w-4 h-4 accent-[#d17453]" value={edu.Code_etab_edu} /></td>

@@ -70,6 +70,7 @@ class TypeEtabEduSerializers(ModelSerializer):
 
 class EtabEduSerializers(serializers.ModelSerializer):
     # Code_secteur = SecteurSerializers()
+    # Code_secteur = serializers.StringRelatedField(read_only=True)
     # Code_secteur = serializers.PrimaryKeyRelatedField(read_only=True)
     # Code_secteur = serializers.RelatedField(source='secteur', read_only=True)
 

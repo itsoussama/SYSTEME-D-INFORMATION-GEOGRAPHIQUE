@@ -37,6 +37,7 @@ from ..models import (
     TestRgi,
 )
 from .serializers import CategorieEtabEduSerializers, EtabEduSerializers, SecteurSerializers, NatureEtabEduSerializers, SecteurEduSerializers, TypeEtabEduSerializers
+from django_filters.rest_framework import DjangoFilterBackend
 
 
 class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
@@ -106,7 +107,16 @@ def getType(request):
 
 @api_view(['GET'])
 def getEdus(request):
+    # filter_bachends = [DjangoFilterBackend]
+    # filterset_fields = ('Etablissement_fr', 'Code_etab_edu')
     edu = Etab_education_test.objects.all()
+    Etablissement_fr = request.query_params.get('Etablissement_fr')
+    Fonctionne = request.query_params.get('Fonctionne')
+    Nbr_Inscrit_G = request.query_params.get('Nbr_Inscrit_G')
+    if Etablissement_fr is not None and Fonctionne is not None and Nbr_Inscrit_G is not None:
+        edu = Etab_education_test.objects.filter(
+            Etablissement_fr__istartswith=Etablissement_fr, Fonctionne__istartswith=Fonctionne,
+            Nbr_inscrit_g__gte=Nbr_Inscrit_G)
     eduSerializers = EtabEduSerializers(edu, many=True)
     return Response(eduSerializers.data)
 

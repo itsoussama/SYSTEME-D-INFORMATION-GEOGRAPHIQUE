@@ -90,7 +90,7 @@ function UpdateEdu() {
         <>
             <div className="container mx-auto px-7 md:px-14 py-16">
                 <div className="head flex justify-between items-center">
-                    <p className="text-xs md:text-xl">Ajouter enquéte education</p>
+                    <p className="text-xs md:text-xl">Modified enquéte education</p>
                     <span className="flex items-center md:gap-5">
                         <p className="text-xs md:text-lg mr-1">Salut, {user.name}</p>
                         <div className="user-img flex justify-center items-center bg-[#D9D9D9] rounded-full w-10 h-10 md:w-12 md:h-12">
