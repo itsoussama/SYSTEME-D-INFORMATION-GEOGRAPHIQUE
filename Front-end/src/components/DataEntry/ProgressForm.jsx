@@ -18,7 +18,7 @@ export default function ProgressForm() {
     },
     {
       step: 3,
-      label: "Choisir le secteur et nature d’etablissement",
+      label: "Choisir les service d’etablissement",
       formFilled: false,
     },
     {
@@ -28,7 +28,7 @@ export default function ProgressForm() {
     },
     {
       step: 5,
-      label: "Les information du responsable administratif ",
+      label: "Choisir le catégorie et Type d’etablissement",
       formFilled: false,
     },
   ]);
