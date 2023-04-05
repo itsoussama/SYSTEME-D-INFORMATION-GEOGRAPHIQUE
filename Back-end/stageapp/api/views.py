@@ -18,26 +18,23 @@ from ..models import (
     Service_exist_edu,
     Service_exist_sante,
     Etab_sante,
-    Nature_etab_edu,
-    Categorie_etab_edu,
-    TestRgion,
-    Type_etab_edu,
+    Niveau_edu,
+    Type_attachement,
+    Type_enseignement,
     Etab_education,
     Voirie,
     Voie_ferree,
     TypeVoirie,
-    MilieuVoirie,
     EtatVoirie,
     NiveauVoirie,
     Douar,
     Reseau_hydro,
     TypeEtabSante,
-    Etab_education_test,
-    Region_V2,
-    TestRgi,
+    # Etab_education_test,
+    # Region_V2,
+    # TestRgi,
 )
-from .serializers import CategorieEtabEduSerializers, EtabEduSerializers, SecteurSerializers, NatureEtabEduSerializers, SecteurEduSerializers, TypeEtabEduSerializers
-
+from .serializers import TypeAttachementSerializers, EtabEduSerializers, SecteurSerializers, NiveauEduSerializers, SecteurEduSerializers, TypeEnseignementSerializers
 
 class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
     @classmethod
@@ -78,8 +75,8 @@ def getSecteurs(request):
 
 @api_view(['GET'])
 def getNature(request):
-    nature = Nature_etab_edu.objects.all()
-    natureSerializers = NatureEtabEduSerializers(nature, many=True)
+    nature = Niveau_edu.objects.all()
+    natureSerializers = NiveauEduSerializers(nature, many=True)
     return Response(natureSerializers.data)
 
 
@@ -92,28 +89,28 @@ def getSecEtub(request):
 
 @api_view(['GET'])
 def getCategorie(request):
-    categorie = Categorie_etab_edu.objects.all()
-    categorieSerializers = CategorieEtabEduSerializers(categorie, many=True)
+    categorie = Type_attachement.objects.all()
+    categorieSerializers = TypeAttachementSerializers(categorie, many=True)
     return Response(categorieSerializers.data)
 
 
 @api_view(['GET'])
 def getType(request):
-    type = Type_etab_edu.objects.all()
-    typeSerializers = TypeEtabEduSerializers(type, many=True)
+    type = Type_enseignement.objects.all()
+    typeSerializers = TypeEnseignementSerializers(type, many=True)
     return Response(typeSerializers.data)
 
 
 @api_view(['GET'])
 def getEdus(request):
-    edu = Etab_education_test.objects.all()
+    edu = Etab_education.objects.all()
     eduSerializers = EtabEduSerializers(edu, many=True)
     return Response(eduSerializers.data)
 
 
 @api_view(['GET'])
 def getEdu(request, code):
-    edu = Etab_education_test.objects.get(Code_etab_edu=code)
+    edu = Etab_education.objects.get(Code_etab_edu=code)
     eduSerializers = EtabEduSerializers(edu, many=False)
     return Response(eduSerializers.data)
 
@@ -129,7 +126,7 @@ def setEdus(request):
 
 @api_view(['PUT'])
 def updateEdu(request, code):
-    edu = Etab_education_test.objects.get(Code_etab_edu=code)
+    edu = Etab_education.objects.get(Code_etab_edu=code)
     serializer = EtabEduSerializers(
         instance=edu, data=request.data)
     serializer.is_valid(raise_exception=True)
@@ -142,6 +139,6 @@ def updateEdu(request, code):
 def deleteEdus(request):
     ids_edu = request.data
     for id_etab in ids_edu:
-        Etab_education_test.objects.get(Code_etab_edu=id_etab).delete()
+        Etab_education.objects.get(Code_etab_edu=id_etab).delete()
 
     return Response('Deleted')
