@@ -4,7 +4,6 @@ import React, {
   createContext,
   useContext,
   useEffect,
-  useRef,
   useState
 } from "react";
 import { realTimeStep } from "./DataEntry";
@@ -12,16 +11,23 @@ import { realTimeStep } from "./DataEntry";
 // we will use context here as a temporary database
 // it will use the function to update data in the object from each form step
 const Data = createContext({
-  incomingData: {},
+  dataCollection: {},
   isFormFilled: false,
   setIsFormFilled: () => {},
-  setIncomingData: () => {},
+  setDataCollection: () => {},
 });
 
 //* Todo: first step of the form
 function Form1({ ActvateAnimation }) {
-  const { incomingData, setIncomingData, setIsFormFilled, isFormFilled } =
+  const { dataCollection, setDataCollection, setIsFormFilled, isFormFilled } =
     useContext(Data);
+  
+//   useEffect(() => {
+//     fetch('http://127.0.0.1:8000/', {
+//       method: 'POST',
+      
+//     })
+// })
 
   const [animation, setAnimation] = useState(true);
   const [formData, setFormData] = useState({
@@ -53,18 +59,17 @@ function Form1({ ActvateAnimation }) {
         [e.target.name]: e.target.value,
       }));
     }
-    // : delete formData[`${[e.target.id]}`];
   };
 
   useEffect(() => {
     setFormData({
-      Commune: incomingData.Commune || "",
-      Adresse: incomingData.Adresse || "",
-      Type_douar: incomingData.Type_douar || "Douar",
-      Douar_mere: incomingData.Douar_mere || "",
-      Douar: incomingData.Douar || "",
-      Longitude: incomingData.Longitude || "",
-      Latitude: incomingData.Latitude || "",
+      Commune: dataCollection.Commune || "",
+      Adresse: dataCollection.Adresse || "",
+      Type_douar: dataCollection.Type_douar || "Douar",
+      Douar_mere: dataCollection.Douar_mere || "",
+      Douar: dataCollection.Douar || "",
+      Longitude: dataCollection.Longitude || "",
+      Latitude: dataCollection.Latitude || "",
     });
   }, []);
 
@@ -84,7 +89,7 @@ function Form1({ ActvateAnimation }) {
     });
     // console.log(countEmptyField);
     if (countEmptyField == 0) {
-      setIncomingData((incomingData) => ({ ...incomingData, ...formData }));
+      setDataCollection((dataCollection) => ({ ...dataCollection, ...formData }));
       setIsFormFilled((isFormFilled) => (isFormFilled = true));
     } else {
       setIsFormFilled((isFormFilled) => (isFormFilled = false));
@@ -95,9 +100,9 @@ function Form1({ ActvateAnimation }) {
     if (formData["Type_douar"] === "Douar") {
       setFormData((formData) => ({ ...formData, Douar_mere: "" }));
     } else {
-      incomingData.Douar_mere === "" &&
+      dataCollection.Douar_mere === "" &&
         setFormData((formData) => ({ ...formData, Douar_mere: "" }));
-      incomingData.Douar === "" &&
+      dataCollection.Douar === "" &&
         setFormData((formData) => ({ ...formData, Douar: "" }));
     }
   }, [formData["Type_douar"]]);
@@ -325,7 +330,7 @@ function Form1({ ActvateAnimation }) {
 
 //* Todo:second step of the form
 function Form2({ ActvateAnimation }) {
-  const { incomingData, setIncomingData, setIsFormFilled, isFormFilled } =
+  const { dataCollection, setDataCollection, setIsFormFilled, isFormFilled } =
     useContext(Data);
 
   const [animation, setAnimation] = useState(false);
@@ -368,14 +373,14 @@ function Form2({ ActvateAnimation }) {
 
   useEffect(() => {
     setFormData({
-      Code_gresa: incomingData.Code_gresa || "",
-      Etablissement_fr: incomingData.Etablissement_fr || "",
-      Etablissement_ar: incomingData.Etablissement_ar || "",
-      Telephone: incomingData.Telephone || "",
-      Fax: incomingData.Fax || "",
-      Email: incomingData.Email || "",
+      Code_gresa: dataCollection.Code_gresa || "",
+      Etablissement_fr: dataCollection.Etablissement_fr || "",
+      Etablissement_ar: dataCollection.Etablissement_ar || "",
+      Telephone: dataCollection.Telephone || "",
+      Fax: dataCollection.Fax || "",
+      Email: dataCollection.Email || "",
       Secteur_etab: "education",
-      Fonctionnel: incomingData.Fonctionnel || "",
+      Fonctionnel: dataCollection.Fonctionnel || "",
     });
   }, []);
 
@@ -392,7 +397,7 @@ function Form2({ ActvateAnimation }) {
     });
     // console.log(countEmptyField);
     if (countEmptyField == 0) {
-      setIncomingData((incomingData) => ({ ...incomingData, ...formData }));
+      setDataCollection((dataCollection) => ({ ...dataCollection, ...formData }));
       setIsFormFilled((isFormFilled) => (isFormFilled = true));
     } else {
       setIsFormFilled((isFormFilled) => (isFormFilled = false));
@@ -550,7 +555,7 @@ function Form2({ ActvateAnimation }) {
 
 //* Todo:second step of the form
 function Form3({ ActvateAnimation }) {
-  const { incomingData, setIncomingData, setIsFormFilled, isFormFilled } = useContext(Data);
+  const { dataCollection, setDataCollection, setIsFormFilled, isFormFilled } = useContext(Data);
 
   const [animation, setAnimation] = useState(false);
   const [formData, setFormData] = useState({
@@ -600,19 +605,19 @@ function Form3({ ActvateAnimation }) {
 
   useEffect(() => {
     setFormData({
-  Nbr_enseignant_h: incomingData.Nbr_enseignant_h||0,
-  Nbr_enseignant_f: incomingData.Nbr_enseignant_f||0,
-  Nbr_inscrit_g: incomingData.Nbr_inscrit_g||0,
-  Nbr_inscrit_f: incomingData.Nbr_inscrit_f||0,
-  Existe_transport:incomingData.Existe_transport||"oui",
-  Transport_g: incomingData.Transport_g||0,
-  Transport_f: incomingData.Transport_f||0,
-  Existe_internat:incomingData.Existe_internat||"oui",
-  Internat_g: incomingData.Internat_g||0,
-  Internat_f: incomingData.Internat_f||0,
-  Existe_hebergement:incomingData.Existe_hebergement||"oui",
-  Hebergement_g: incomingData.Hebergement_g||0,
-  Hebergement_f: incomingData.Hebergement_f||0,
+  Nbr_enseignant_h: dataCollection.Nbr_enseignant_h||0,
+  Nbr_enseignant_f: dataCollection.Nbr_enseignant_f||0,
+  Nbr_inscrit_g: dataCollection.Nbr_inscrit_g||0,
+  Nbr_inscrit_f: dataCollection.Nbr_inscrit_f||0,
+  Existe_transport:dataCollection.Existe_transport||"oui",
+  Transport_g: dataCollection.Transport_g||0,
+  Transport_f: dataCollection.Transport_f||0,
+  Existe_internat:dataCollection.Existe_internat||"oui",
+  Internat_g: dataCollection.Internat_g||0,
+  Internat_f: dataCollection.Internat_f||0,
+  Existe_hebergement:dataCollection.Existe_hebergement||"oui",
+  Hebergement_g: dataCollection.Hebergement_g||0,
+  Hebergement_f: dataCollection.Hebergement_f||0,
     });
   }, []);
 
@@ -632,7 +637,7 @@ function Form3({ ActvateAnimation }) {
     });
     console.log(countEmptyField);
     if (countEmptyField == 0) {
-      setIncomingData((incomingData) => ({ ...incomingData, ...formData }));
+      setDataCollection((dataCollection) => ({ ...dataCollection, ...formData }));
       setIsFormFilled((isFormFilled) => (isFormFilled = true));
     } else {
       setIsFormFilled((isFormFilled) => (isFormFilled = false));
@@ -958,7 +963,7 @@ function Form3({ ActvateAnimation }) {
 
 //* Todo:second step of the form
 function Form4({ ActvateAnimation }) {
-  const { incomingData, setIncomingData, setIsFormFilled, isFormFilled } = useContext(Data);
+  const { dataCollection, setDataCollection, setIsFormFilled, isFormFilled } = useContext(Data);
 
   const [animation, setAnimation] = useState(false);
   const [checkedSecteur, setCheckedSecteur] = useState({Secteur:''});
@@ -976,16 +981,16 @@ function Form4({ ActvateAnimation }) {
 
   useEffect(() => {
     setCheckedSecteur((prev) => ({
-        ...prev, Secteur:incomingData.Secteur|| ''
+        ...prev, Secteur:dataCollection.Secteur|| ''
     }))
     
-    setCheckedNature((prev) =>({Nature: incomingData.Nature||[]}))
+    setCheckedNature((prev) =>({Nature: dataCollection.Nature||[]}))
   }, []);
 
   // update data in the context
   useEffect(() => {
     if (checkedSecteur.Secteur !== '' && checkedNature.Nature.length > 0) {
-      setIncomingData((incomingData) => ({ ...incomingData, ...checkedSecteur, ...checkedNature }));
+      setDataCollection((dataCollection) => ({ ...dataCollection, ...checkedSecteur, ...checkedNature }));
       setIsFormFilled((isFormFilled) => (isFormFilled = true));
     } else {
       setIsFormFilled((isFormFilled) => (isFormFilled = false));
@@ -1108,9 +1113,9 @@ function Form4({ ActvateAnimation }) {
   );
 }
 
-// Todo:second step of the form
+//* Todo:second step of the form
 function Form5({ ActvateAnimation }) {
-  const { incomingData, setIncomingData, setIsFormFilled, isFormFilled } = useContext(Data);
+  const { dataCollection, setDataCollection, setIsFormFilled, isFormFilled } = useContext(Data);
 
   const [animation, setAnimation] = useState(false);
   const [checkedCategorie, setCheckedCategorie] = useState({Categorie:'Independent'});
@@ -1128,16 +1133,16 @@ function Form5({ ActvateAnimation }) {
 
   useEffect(() => {
     setCheckedCategorie((prev) => ({
-        ...prev, Categorie:incomingData.Categorie|| 'Independent'
+        ...prev, Categorie:dataCollection.Categorie|| 'Independent'
     }))
     
-    setCheckedType((prev) =>({Type: incomingData.Type||[]}))
+    setCheckedType((prev) =>({Type: dataCollection.Type||[]}))
   }, []);
 
   // update data in the context
   useEffect(() => {
     if (checkedCategorie.Categorie !== '' && checkedType.Type.length > 0) {
-      setIncomingData((incomingData) => ({ ...incomingData, ...checkedCategorie, ...checkedType }));
+      setDataCollection((dataCollection) => ({ ...dataCollection, ...checkedCategorie, ...checkedType }));
       setIsFormFilled((isFormFilled) => (isFormFilled = true));
     } else {
       setIsFormFilled((isFormFilled) => (isFormFilled = false));
@@ -1268,9 +1273,9 @@ function Form5({ ActvateAnimation }) {
 
 export default function OverallFrom() {
   let { currentStep, setCurrentStep, stepsNumber } = useContext(realTimeStep);
-  const [incomingData, setIncomingData] = useState({});
+  const [dataCollection, setDataCollection] = useState({});
   const [isFormFilled, setIsFormFilled] = useState(false);
-  let value = { incomingData, setIncomingData, isFormFilled, setIsFormFilled };
+  let value = { dataCollection, setDataCollection, isFormFilled, setIsFormFilled };
 
   // this function take a direction as parameter
   // and decide the direction the form will take
