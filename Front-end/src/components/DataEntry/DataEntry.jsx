@@ -13,12 +13,12 @@ export default function DataEntry() {
   return (
     <>
       <Header page='Secteur Education' />
-      {/* <div className='section grid'>
+      <div className='section grid'>
         <realTimeStep.Provider value={value}>
           <ProgressForm /> 
           <OverallFrom />
         </realTimeStep.Provider>
-      </div> */}
+      </div>
     </>
   );
 }
