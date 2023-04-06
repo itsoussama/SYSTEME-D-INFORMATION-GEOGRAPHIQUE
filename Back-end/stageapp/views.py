@@ -14,6 +14,6 @@ def csrf(request):
 @ensure_csrf_cookie
 @csrf_exempt
 def O_K(request):
-    rep = request.post['user']
+    rep = request.POST.get('user')
     # rep = 'Hamza'
     return HttpResponse(f'Hello {rep}')

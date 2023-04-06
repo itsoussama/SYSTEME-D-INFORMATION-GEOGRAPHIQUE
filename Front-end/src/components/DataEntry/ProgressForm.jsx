@@ -5,8 +5,10 @@ import "./DataEntry.css";
 import { realTimeStep } from "./DataEntry";
 
 export default function ProgressForm() {
+
   let {currentStep, stepsNumber, setStepsNumber} = useContext(realTimeStep)
-  // const [updateStep, setUpdateStep] = (currStep);
+
+  // an object that define steps
   const [steps, setSteps] = useState([
     { step: 1, label: "Localiser l’etablissement", formFilled: false },
     {
@@ -16,7 +18,7 @@ export default function ProgressForm() {
     },
     {
       step: 3,
-      label: "Choisir le secteur et nature d’etablissement",
+      label: "Choisir les service d’etablissement",
       formFilled: false,
     },
     {
@@ -26,25 +28,28 @@ export default function ProgressForm() {
     },
     {
       step: 5,
-      label: "Les information du responsable administratif ",
+      label: "Choisir le catégorie et Type d’etablissement",
       formFilled: false,
     },
   ]);
 
-  
+  // check if the current form for a specifique step is all filled
+// and if back to previous step update it to not filled
   useEffect(() => {
+    // asign updated state to a variable
           const stepUpdate = steps.map((prevStep) => {
             if (prevStep.step <= currentStep) {
               return { ...prevStep, formFilled: true };
             } else {
                 return { ...prevStep, formFilled: false };
             }
-            return prevStep;
           });
-          // setSteps(stepUpdate);
+          
     setSteps(stepUpdate);
+    // update numbers of steps that existes in the form in context hook
     setStepsNumber(stepsNumber => stepsNumber = steps.length)
-    }, [currentStep])
+  }, [currentStep])
+  
   return (
     <>
 
@@ -55,7 +60,7 @@ export default function ProgressForm() {
             <div className='flex w-min flex-col gap-2'>
               {steps.map((step, i) => (
                 <>
-                  <div className='flex w-full items-center gap-4'>
+                  <div id={crypto.randomUUID()} key={i} className='flex w-full items-center gap-4'>
                     <div
                       className={`h-6 w-6 flex items-center justify-center ${
                         i <= currentStep
@@ -78,9 +83,10 @@ export default function ProgressForm() {
                       {step.label}
                     </span>
                   </div>
+                  {/* remove the last line for the step for the UI */}
                   {i < steps.length - 1 ? (
                     <>
-                      <div className='relative h-full translate-x-2.5'>
+                      <div key={crypto.randomUUID()} className='relative h-full translate-x-2.5'>
                         <div className='h-full w-1 rounded-md bg-fieldDrab-200'></div>
                         <div
                           className={`absolute top-0 h-full w-1 origin-top rounded-md bg-fieldDrab-500 ${
