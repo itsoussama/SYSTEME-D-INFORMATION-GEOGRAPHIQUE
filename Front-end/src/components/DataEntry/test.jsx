@@ -1,18 +1,31 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
-export default function test() {
+export default function Test() {
   const [formData, setFormData] = useState({
     Region: "",
   });
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/", {
-      method: "GET",
-    });
-  });
+    let GetData = async () => {
+      let response = await fetch("http://127.0.0.1:8000/api/secteurs/", {
+        method: "GET",
+        headers: {
+          'content-type': 'application/json'
+        }
+      })
+
+      const data = await response.json()
+      console.log(data);
+    };
+
+    GetData()
+  },[]);
 
   return (
-    <input
+    <>
+    <label htmlFor="Region">Region</label><br />
+      <input
+        className="border border-black"
       type='text'
       name='Region'
       value={formData.Region}
@@ -24,5 +37,6 @@ export default function test() {
         }))
       }
     />
+    </>
   );
 }
