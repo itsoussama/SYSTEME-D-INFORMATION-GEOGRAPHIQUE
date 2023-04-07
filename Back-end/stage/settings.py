@@ -136,7 +136,7 @@ WSGI_APPLICATION = 'stage.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.contrib.gis.db.backends.postgresql',
+        'ENGINE': 'django.contrib.gis.db.backends.postgis',
         'NAME': 'test',
         'USER': 'postgres',
         'PASSWORD': 'Ou@iss@2002',
@@ -184,12 +184,12 @@ STATIC_URL = 'static/'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field
-CORS_ALLOWED_ORIGINS = ['http://localhost:5173']
-CORS_ORIGIN_WHITELIST = ['http://localhost:5173']
+CORS_ALLOWED_ORIGINS = ['http://127.0.0.1:5173']
+CORS_ORIGIN_WHITELIST = ['http://127.0.0.1:5173']
 CORS_ALLOW_CREDENTIALS = True
 # CORS_ORIGIN_ALLOW_ALL = True
-CSRF_TRUSTED_ORIGINS = ['http://localhost:5173']
+CSRF_TRUSTED_ORIGINS = ['http://127.0.0.1:5173']
 CORS_ALLOW_HEADERS = ['*']
 CORS_ALLOW_METHODS = ['*']
-CSRF_COOKIE_DOMAIN = 'localhost:5173'
+CSRF_COOKIE_DOMAIN = '127.0.0.1:5173'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
