@@ -70,7 +70,8 @@ export function AuthProvider({children}) {
         user,
         loginUser,
         logoutUser,
-        error
+        error,
+        authTokens
     }
     useEffect(() => {
         let updateAuthInterval = setInterval(() => {

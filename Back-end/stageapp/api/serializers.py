@@ -31,6 +31,7 @@ from ..models import (
     Etab_education_test,
     Region_V2,
     TestRgion,
+    edu_changes,
 )
 
 
@@ -65,6 +66,12 @@ class CategorieEtabEduSerializers(ModelSerializer):
 class TypeEtabEduSerializers(ModelSerializer):
     class Meta:
         model = Type_etab_edu
+        fields = '__all__'
+
+
+class deleteEtabEduSerializers(ModelSerializer):
+    class Meta:
+        model = edu_changes
         fields = '__all__'
 
 

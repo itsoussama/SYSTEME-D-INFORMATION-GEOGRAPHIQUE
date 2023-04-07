@@ -11,7 +11,7 @@ class Region(models.Model):
 
     @property
     def Region_fr(self):
-        return self.place.Region_fr
+        return self.place
 
     def __str__(self):
         return self.Region_fr
@@ -165,6 +165,29 @@ class Etab_education_test(models.Model):
     # Geom              = models.GeometryField()
 
 
+class edu_changes(models.Model):
+    id = models.BigAutoField(
+        primary_key=True, auto_created=True, serialize=False, verbose_name="ID")
+    Code_etab_edu = models.CharField(max_length=20)
+    Code_gresa = models.CharField(max_length=10)
+    secteur = models.CharField(max_length=100)
+    Etablissement_fr = models.CharField(max_length=100)
+    Etablissement_ar = models.CharField(max_length=100)
+    Secteur_etab = models.CharField(max_length=100)
+    Nature_etab = models.CharField(max_length=100)
+    Categorie_etab = models.CharField(max_length=100)
+    Type_etab = models.CharField(max_length=100)
+    Fonctionne = models.CharField(max_length=3)
+    Nbr_enseignant_h = models.IntegerField()
+    Nbr_enseignant_f = models.IntegerField()
+    Nbr_inscrit_g = models.IntegerField()
+    Nbr_inscrit_f = models.IntegerField()
+    moved_at = models.DateTimeField(auto_created=True, auto_now=True)
+
+    def __str__(self):
+        return self.Etablissement_fr
+
+
 class Etab_education(models.Model):
     Code_etab_edu = models.CharField(max_length=20, primary_key=True)
     Code_gresa = models.CharField(max_length=10, unique=True)
@@ -192,8 +215,6 @@ class Etab_education(models.Model):
     Longitude = models.TextField()
     Latitude = models.TextField()
     # Geom              = models.GeometryField()
-
-# Test
 
 
 class Service_etab_edu(models.Model):

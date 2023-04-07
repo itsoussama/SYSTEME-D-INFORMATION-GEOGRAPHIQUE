@@ -9,6 +9,8 @@ import ListEducation from './components/Education.jsx/ListEducation';
 import AddEducation from './components/Education.jsx/Education_action/addEducation';
 import Map from './components/Map/Map';
 import UpdateEdu from './components/Education.jsx/Education_action/updateEducation';
+import Form4 from './components/DataEntry/form4';
+import AdminRoute from './utils/AdminRoute';
 
 function App() {
   let { user } = useContext(AuthContext)
@@ -22,9 +24,10 @@ function App() {
               <Route path='/' element={<PrivateRoute user={user}><Secteur /></PrivateRoute>} />
               <Route path='/login' element={<Login />} />
               <Route path='/list-education' element={<PrivateRoute user={user}><ListEducation /></PrivateRoute>} />
-              <Route path='/list-education/add' element={<PrivateRoute user={user}><AddEducation /></PrivateRoute>} />
-              <Route path='/list-education/:id/update' element={<PrivateRoute user={user}><UpdateEdu /></PrivateRoute>} />
+              <Route path='/list-education/add' element={<PrivateRoute user={user}><AdminRoute user={user}><AddEducation /></AdminRoute></PrivateRoute>} />
+              <Route path='/list-education/:id/update' element={<PrivateRoute user={user}><AdminRoute user={user}><UpdateEdu /></AdminRoute></PrivateRoute>} />
               <Route path='/map' element={<Map />} />
+              <Route path='/form' element={<Form4 />} />
           </Routes>
           
       </AuthProvider>

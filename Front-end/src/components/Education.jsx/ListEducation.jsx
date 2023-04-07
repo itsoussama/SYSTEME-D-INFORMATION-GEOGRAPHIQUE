@@ -7,7 +7,7 @@ import { faEdit, faMinus, faPen, faPlus, faSearch, faSliders } from "@fortawesom
 import { Link } from "react-router-dom";
 
 function ListEducation() {
-    const {user} = useContext(AuthContext)
+    const {user,authTokens} = useContext(AuthContext)
     const [Edus, setEdus] = useState(null)
     const [isClickSetting, setIsClickSetting] = useState(false)
     const [isChecked, setIsChecked] = useState([])
@@ -27,6 +27,7 @@ function ListEducation() {
 
         if (checked) {
             setIsChecked([...isChecked, value])
+            console.log([...isChecked]);
         }else {
             setIsChecked(isChecked.filter((e) => e !== value))
         }
@@ -37,15 +38,46 @@ function ListEducation() {
         let response = await fetch(`http://127.0.0.1:8000/api/edu/`, {
             method: 'GET',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens.access)
             }
         }) 
         let data = await response.json()
         if (response.status === 200) {
             setEdus(data)
             setIsChecked([])
+            let checkboxs = document.getElementsByClassName('action')
+            for (let i = 0; i < checkboxs.length; i++ ) {
+                checkboxs.item(i).checked = false
+            }
         }else {
             setEdus([])
+        }
+    }
+    async function getPage(url) {
+        let response = await fetch(url, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens.access)
+            }
+        }) 
+        let data = await response.json()
+        if (response.status === 200) {
+            setEdus(data)
+        }
+    }
+    async function goToPage(page) {
+        let response = await fetch(`http://127.0.0.1:8000/api/edu/?page=${page}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens.access)
+            }
+        }) 
+        let data = await response.json()
+        if (response.status === 200) {
+            setEdus(data)
         }
     }
     async function DeleteChecked() {
@@ -55,12 +87,14 @@ function ListEducation() {
                 let response = await fetch('http://127.0.0.1:8000/api/edu/deleteedus/', {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + String(authTokens.access)
                     },
                     body: JSON.stringify(isChecked)
                 })
                 if (response.status === 200) {
                     getEdu()
+                    setIsChecked([])
                 }
             }
         }else {
@@ -73,31 +107,36 @@ function ListEducation() {
             fetch(`http://127.0.0.1:8000/api/secteurs/`, {
             method: 'GET',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens.access)
             },
             }),
             fetch(`http://127.0.0.1:8000/api/nature/`, {
             method: 'GET',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens.access)
             },
             }),
             fetch(`http://127.0.0.1:8000/api/secetub/`, {
                 method: 'GET',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + String(authTokens.access)
                 },
             }),
             fetch(`http://127.0.0.1:8000/api/categorie/`, {
             method: 'GET',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens.access)
             },
             }),
             fetch(`http://127.0.0.1:8000/api/type/`, {
             method: 'GET',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens.access)
             },
             })
         ])
@@ -110,23 +149,27 @@ function ListEducation() {
             setSecetub(datasecetub);
             setCategorie(datacategorie);
             setType(datatype);
+            setIsChecked([])
         })
-        
         // SecteurData()
     }, [])
     useEffect(() => {
         fetch(`http://127.0.0.1:8000/api/edu/?Etablissement_fr=${Search.Etb_fr}&Fonctionne=${Search.fonc}&Nbr_Inscrit_G=${Search.inscG}`, {
             method: 'GET',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens.access)
             },
             
         }).then((res) => res.json())
-        .then((data) => setEdus(data))
+        .then((data) => {
+            setEdus(data)
+            setIsChecked([])
+        })
     }, [Search.Etb_fr, Search.fonc, Search.inscG])
     const searchBar = (e) => {
         setSearch((prev) => ({...prev, [e.target.name]: e.target.value}))
-    } 
+    }
     return ( 
         <>
             <div className="container mx-auto px-7 md:px-14 py-8">
@@ -142,6 +185,7 @@ function ListEducation() {
             <div className="list-content rounded-t-lg pt-14 my-14 border-2 border-blue-300 overflow-hidden">
                 <div className="flex justify-between items-center px-2">
                     {isChecked.length !== 0 ? <div>Select {isChecked.length}</div> : <div></div>}
+                    {user.isAdmin ?
                     <div className="actions flex gap-2 mb-2">
                         <div className="searchbar hidden lg:block bg-blue-200 px-2 py-1 rounded-md">
                             <FontAwesomeIcon icon={faSearch} className='text-blue-500 mr-3 text-lg ' />
@@ -176,6 +220,7 @@ function ListEducation() {
                         </div>
                         
                     </div>
+                     :<></>}
                 </div>
                 <div className="flex flex-col">
                     <div className="table-content overflow-x-auto sm:-mx-6 lg:-mx-8">
@@ -214,11 +259,11 @@ function ListEducation() {
                                 <td><input type="text" name="fonc" onChange={searchBar} className="border border-sky-400" /></td>
                                 <td>T</td>
                                 <td>T</td>
-                                <td><input type="number" min='0' name="inscG" onChange={searchBar} className="border border-sky-400" /></td>
+                                <td><input type="number" min='0' defaultValue={0} name="inscG" onChange={searchBar} className="border border-sky-400" /></td>
                             </tr>
-                            {Edus?.map((edu, i) => (
+                            {Edus?.results?.map((edu, i) => (
                                 <tr key={i} className={`border-b ${i%2 === 0 ? 'bg-white' : 'bg-blue-50'} `}>
-                                    <td className="text-center"><input type="checkbox" name="action" id="" onChange={handlerCheck} className="w-4 h-4 accent-[#d17453]" value={edu.Code_etab_edu} /></td>
+                                    <td className="text-center"><input type="checkbox" name="action" id="" onChange={handlerCheck} className="action w-4 h-4 accent-[#d17453]" value={edu.Code_etab_edu} /></td>
                                     <td className="whitespace-nowrap px-6 py-4 font-medium">{edu.Code_etab_edu}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{edu.Code_gresa}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{edu.Etablissement_fr}</td>
@@ -238,6 +283,9 @@ function ListEducation() {
                             ))}
                         </tbody>
                         </table>
+                        {Edus?.previous && <button className="border border-sky-200 px-8 py-2 my-5 mx-10" onClick={() => getPage(Edus.previous)}>previous</button>}
+                        {Edus?.count && Array.from(Array(Math.ceil(Edus.count / 3)), (e, i) => <button key={i} className="border border-sky-200 px-2 py-1 mx-1 my-5" onClick={() => goToPage(i + 1)}>{i + 1}</button> )}
+                        {Edus?.next && <button className="border border-sky-200 px-8 py-2 my-5 mx-10" onClick={() => getPage(Edus.next)}>Next</button>}
                     </div>
                 </div>
             </div>

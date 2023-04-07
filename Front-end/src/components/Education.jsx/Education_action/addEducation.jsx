@@ -4,7 +4,7 @@ import userImg from './../../../assets/user.png';
 import { useNavigate } from "react-router-dom";
 
 function AddEducation() {
-    const {user} = useContext(AuthContext)
+    const {authTokens, user} = useContext(AuthContext)
     const [etabEdu, setEtabEdu] = useState(null)
     const [getEdu, setGetEdu] = useState(null)
     const [secteurs, setSecteurs] = useState(null)
@@ -26,31 +26,36 @@ function AddEducation() {
             fetch(`http://127.0.0.1:8000/api/secteurs/`, {
             method: 'GET',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens.access)
             },
             }),
             fetch(`http://127.0.0.1:8000/api/nature/`, {
             method: 'GET',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens.access)
             },
             }),
             fetch(`http://127.0.0.1:8000/api/secetub/`, {
                 method: 'GET',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + String(authTokens.access)
                 },
             }),
             fetch(`http://127.0.0.1:8000/api/categorie/`, {
             method: 'GET',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens.access)
             },
             }),
             fetch(`http://127.0.0.1:8000/api/type/`, {
             method: 'GET',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens.access)
             },
             })
         ])
@@ -74,7 +79,8 @@ function AddEducation() {
         let response = await fetch(`http://127.0.0.1:8000/api/edu/create/`, {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens.access)
             },
             body: JSON.stringify(etabEdu)
         });

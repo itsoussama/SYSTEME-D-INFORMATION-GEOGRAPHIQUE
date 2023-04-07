@@ -1,6 +1,6 @@
 from rest_framework.response import Response
-from rest_framework.decorators import api_view
-from rest_framework import viewsets
+from rest_framework.decorators import api_view, permission_classes, authentication_classes
+from rest_framework.authentication import BasicAuthentication
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.views import TokenObtainPairView
 from ..models import (
@@ -38,6 +38,8 @@ from ..models import (
 )
 from .serializers import CategorieEtabEduSerializers, EtabEduSerializers, SecteurSerializers, NatureEtabEduSerializers, SecteurEduSerializers, TypeEtabEduSerializers
 from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.permissions import IsAuthenticated, IsAdminUser
+from rest_framework.pagination import PageNumberPagination
 
 
 class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
@@ -71,6 +73,7 @@ def getRoute(request):
 
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def getSecteurs(request):
     secteurs = Secteurs.objects.all()
     secteurSerializers = SecteurSerializers(secteurs, many=True)
@@ -78,6 +81,7 @@ def getSecteurs(request):
 
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def getNature(request):
     nature = Nature_etab_edu.objects.all()
     natureSerializers = NatureEtabEduSerializers(nature, many=True)
@@ -85,6 +89,7 @@ def getNature(request):
 
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def getSecEtub(request):
     secEtub = Secteur_etab_edu.objects.all()
     secEtubSerializers = SecteurEduSerializers(secEtub, many=True)
@@ -92,6 +97,7 @@ def getSecEtub(request):
 
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def getCategorie(request):
     categorie = Categorie_etab_edu.objects.all()
     categorieSerializers = CategorieEtabEduSerializers(categorie, many=True)
@@ -99,6 +105,7 @@ def getCategorie(request):
 
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def getType(request):
     type = Type_etab_edu.objects.all()
     typeSerializers = TypeEtabEduSerializers(type, many=True)
@@ -106,22 +113,29 @@ def getType(request):
 
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def getEdus(request):
     # filter_bachends = [DjangoFilterBackend]
     # filterset_fields = ('Etablissement_fr', 'Code_etab_edu')
-    edu = Etab_education_test.objects.all()
+    pg = PageNumberPagination()
+    pg.page_size = 3
+    edu = Etab_education_test.objects.all().order_by('-Code_etab_edu')
+    result_page = pg.paginate_queryset(edu, request)
     Etablissement_fr = request.query_params.get('Etablissement_fr')
     Fonctionne = request.query_params.get('Fonctionne')
     Nbr_Inscrit_G = request.query_params.get('Nbr_Inscrit_G')
     if Etablissement_fr is not None and Fonctionne is not None and Nbr_Inscrit_G is not None:
         edu = Etab_education_test.objects.filter(
             Etablissement_fr__istartswith=Etablissement_fr, Fonctionne__istartswith=Fonctionne,
-            Nbr_inscrit_g__gte=Nbr_Inscrit_G)
-    eduSerializers = EtabEduSerializers(edu, many=True)
-    return Response(eduSerializers.data)
+            Nbr_inscrit_g__gte=Nbr_Inscrit_G or str(0))
+        result_page = pg.paginate_queryset(edu, request)
+    eduSerializers = EtabEduSerializers(result_page, many=True)
+    return pg.get_paginated_response(eduSerializers.data)
+    # return Response(eduSerializers.data)
 
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def getEdu(request, code):
     edu = Etab_education_test.objects.get(Code_etab_edu=code)
     eduSerializers = EtabEduSerializers(edu, many=False)
@@ -129,6 +143,7 @@ def getEdu(request, code):
 
 
 @api_view(['POST'])
+@permission_classes([IsAdminUser, IsAuthenticated])
 def setEdus(request):
     serializer = EtabEduSerializers(data=request.data)
     serializer.is_valid(raise_exception=True)
@@ -138,6 +153,7 @@ def setEdus(request):
 
 
 @api_view(['PUT'])
+@permission_classes([IsAdminUser, IsAuthenticated])
 def updateEdu(request, code):
     edu = Etab_education_test.objects.get(Code_etab_edu=code)
     serializer = EtabEduSerializers(
@@ -149,6 +165,7 @@ def updateEdu(request, code):
 
 
 @api_view(['POST'])
+@permission_classes([IsAdminUser, IsAuthenticated])
 def deleteEdus(request):
     ids_edu = request.data
     for id_etab in ids_edu:
