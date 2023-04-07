@@ -3,6 +3,7 @@ import Header from "../Layout/Header";
 import "./DataEntry.css";
 import ProgressForm from "./ProgressForm";
 import OverallFrom from "./FormSteps";
+import Test from "./test";
 
 export const realTimeStep = createContext({ currentStep: 0, stepsNumber: 0, setCurrentStep:()=>{}, setStepsNumber:()=>{}})
 export default function DataEntry() {
@@ -19,6 +20,7 @@ export default function DataEntry() {
           <OverallFrom />
         </realTimeStep.Provider>
       </div>
+      {/* <Test /> */}
     </>
   );
 }
