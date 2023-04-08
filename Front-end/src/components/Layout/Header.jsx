@@ -33,8 +33,8 @@ export default function Header({page}) {
           />
           {isShow && user && (
             <div className='profile-setting flex flex-col w-36 gap-3 bg-white'>
-              <span className="text-slate-500 text-sm">profile</span>
-              <span className="text-slate-500 text-sm">setting</span>
+              <span className="text-slate-500 text-sm">Profile</span>
+              <span className="text-slate-500 text-sm">Setting</span>
               <hr />
               <span
                 className='cursor-pointer text-red-500 text-sm'
