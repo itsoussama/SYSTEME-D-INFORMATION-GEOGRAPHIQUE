@@ -1,15 +1,15 @@
 from .api.serializers import deleteEtabEduSerializers
 from django.db.models.signals import post_delete, pre_delete, pre_save, post_save
-from .models import Etab_education_test, edu_changes
+from .models import Etab_education, edu_changes
 from django.dispatch import receiver
 
 
-@receiver(pre_delete, sender=Etab_education_test)
+@receiver(pre_delete, sender=Etab_education)
 def pre_delete_edu(sender, **kwargs):
     print('You will delete an education etab')
 
 
-@receiver(post_delete, sender=Etab_education_test)
+@receiver(post_delete, sender=Etab_education)
 def delete_edu(sender, **kwargs):
     print('Save to delete ' + str(kwargs['origin'].Code_secteur))
     edu_changes.objects.create(

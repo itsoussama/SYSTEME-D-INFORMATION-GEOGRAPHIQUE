@@ -11,6 +11,7 @@ urlpatterns = [
     path('nature/', views.getNature, name='nature'),
     path('secetub/', views.getSecEtub, name='secetub'),
     path('categorie/', views.getCategorie, name='categorie'),
+    path('commune/', views.getCommune, name='commune'),
     path('type/', views.getType, name='type'),
     path('edu/', views.getEdus, name='edu'),
     path('edu/<str:code>/update/', views.updateEdu, name='update_edu'),

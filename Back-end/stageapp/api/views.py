@@ -20,7 +20,6 @@ from ..models import (
     Etab_sante,
     Nature_etab_edu,
     Categorie_etab_edu,
-    TestRgion,
     Type_etab_edu,
     Etab_education,
     Voirie,
@@ -32,11 +31,8 @@ from ..models import (
     Douar,
     Reseau_hydro,
     TypeEtabSante,
-    Etab_education_test,
-    Region_V2,
-    TestRgi,
 )
-from .serializers import CategorieEtabEduSerializers, EtabEduSerializers, SecteurSerializers, NatureEtabEduSerializers, SecteurEduSerializers, TypeEtabEduSerializers
+from .serializers import CategorieEtabEduSerializers, CommuneSerializers, EtabEduSerializers, SecteurSerializers, NatureEtabEduSerializers, SecteurEduSerializers, TypeEtabEduSerializers
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from rest_framework.pagination import PageNumberPagination
@@ -114,18 +110,26 @@ def getType(request):
 
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
+def getCommune(request):
+    type = Bdt_commune.objects.all()
+    typeSerializers = CommuneSerializers(type, many=True)
+    return Response(typeSerializers.data)
+
+
+@api_view(['GET'])
+@permission_classes([IsAdminUser, IsAuthenticated])
 def getEdus(request):
     # filter_bachends = [DjangoFilterBackend]
     # filterset_fields = ('Etablissement_fr', 'Code_etab_edu')
     pg = PageNumberPagination()
     pg.page_size = 3
-    edu = Etab_education_test.objects.all().order_by('-Code_etab_edu')
+    edu = Etab_education.objects.all().order_by('-Code_etab_edu')
     result_page = pg.paginate_queryset(edu, request)
     Etablissement_fr = request.query_params.get('Etablissement_fr')
     Fonctionne = request.query_params.get('Fonctionne')
     Nbr_Inscrit_G = request.query_params.get('Nbr_Inscrit_G')
     if Etablissement_fr is not None and Fonctionne is not None and Nbr_Inscrit_G is not None:
-        edu = Etab_education_test.objects.filter(
+        edu = Etab_education.objects.filter(
             Etablissement_fr__istartswith=Etablissement_fr, Fonctionne__istartswith=Fonctionne,
             Nbr_inscrit_g__gte=Nbr_Inscrit_G or str(0)).order_by('-Code_etab_edu')
         result_page = pg.paginate_queryset(edu, request)
@@ -137,7 +141,7 @@ def getEdus(request):
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def getEdu(request, code):
-    edu = Etab_education_test.objects.get(Code_etab_edu=code)
+    edu = Etab_education.objects.get(Code_etab_edu=code)
     eduSerializers = EtabEduSerializers(edu, many=False)
     return Response(eduSerializers.data)
 
@@ -155,7 +159,7 @@ def setEdus(request):
 @api_view(['PUT'])
 @permission_classes([IsAdminUser, IsAuthenticated])
 def updateEdu(request, code):
-    edu = Etab_education_test.objects.get(Code_etab_edu=code)
+    edu = Etab_education.objects.get(Code_etab_edu=code)
     serializer = EtabEduSerializers(
         instance=edu, data=request.data)
     serializer.is_valid(raise_exception=True)
@@ -169,6 +173,6 @@ def updateEdu(request, code):
 def deleteEdus(request):
     ids_edu = request.data
     for id_etab in ids_edu:
-        Etab_education_test.objects.get(Code_etab_edu=id_etab).delete()
+        Etab_education.objects.get(Code_etab_edu=id_etab).delete()
 
     return Response('Deleted')

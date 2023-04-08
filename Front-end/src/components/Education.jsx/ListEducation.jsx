@@ -16,6 +16,7 @@ function ListEducation() {
     const [secetub, setSecetub] = useState(null)
     const [categorie, setCategorie] = useState(null)
     const [type, setType] = useState(null)
+    const [commune, setCommune] = useState(null)
     const [Search, setSearch] = useState({
         Etb_fr: '',
         fonc: '',
@@ -138,6 +139,13 @@ function ListEducation() {
                 'Authorization': 'Bearer ' + String(authTokens.access)
             },
             }),
+            fetch(`http://127.0.0.1:8000/api/commune/`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens.access)
+            },
+            }),
             fetch(`http://127.0.0.1:8000/api/secetub/`, {
                 method: 'GET',
                 headers: {
@@ -158,14 +166,16 @@ function ListEducation() {
                 'Content-Type': 'application/json',
                 'Authorization': 'Bearer ' + String(authTokens.access)
             },
-            })
+            }),
+            
         ])
-        .then(([ datasecteurs, datanature, datasecetub, datacategorie, datatype]) => {
-            return Promise.all([ datasecteurs.json(), datanature.json(), datasecetub.json(), datacategorie.json(), datatype.json()])
+        .then(([ datasecteurs, datanature, datacommune, datasecetub, datacategorie, datatype]) => {
+            return Promise.all([ datasecteurs.json(), datanature.json(), datacommune.json(), datasecetub.json(), datacategorie.json(), datatype.json()])
         })
-        .then(([ datasecteurs, datanature, datasecetub, datacategorie, datatype]) => {
+        .then(([ datasecteurs, datanature, datacommune, datasecetub, datacategorie, datatype]) => {
             setSecteurs(datasecteurs);
             setNature(datanature);
+            setCommune(datacommune)
             setSecetub(datasecetub);
             setCategorie(datacategorie);
             setType(datatype);
@@ -217,7 +227,7 @@ function ListEducation() {
                             <button disabled={isChecked.length === 0 ? true : false} onClick={DeleteChecked} className={`bg-sky-200 flex justify-center items-center px-3 text-blue-500 rounded-md duration-200 border border-blue-400`}>
                                 <FontAwesomeIcon icon={faMinus} className=' text-xl' />
                             </button>
-                            <Link to={'add'} className="bg-sky-200 flex justify-center items-center px-3 rounded-md border border-blue-400">
+                            <Link to={'/add/secteur/education'} className="bg-sky-200 flex justify-center items-center px-3 rounded-md border border-blue-400">
                                 <FontAwesomeIcon icon={faPlus} className='text-blue-500 text-xl' />
                             </Link>
                             <button disabled={isChecked.length !== 1 ? true : false} className="bg-sky-200 duration-200 flex justify-center text-blue-500 items-center px-3 rounded-md mr-3 border border-blue-400">
@@ -255,6 +265,7 @@ function ListEducation() {
                                     <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[50px]">#</th>
                                     <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Code Etab Edu</th>
                                     <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Code Gresa</th>
+                                    <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Commune</th>
                                     <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Etablissement Fr</th>
                                     <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Etablissement Ar</th>
                                     <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Fonctionne</th>
@@ -267,25 +278,33 @@ function ListEducation() {
                                     <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Nature Etab</th>
                                     <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Categorie Etab</th>
                                     <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Type Etab</th>
+                                    <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Internat G</th>
+                                    <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Internat F</th>
+                                    <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Hebergement G</th>
+                                    <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Hebergement F</th>
+                                    <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Transport G</th>
+                                    <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Transport F</th>
                                     </tr>
                                 </thead>
                         <tbody>
                             <tr>
-                                <td></td>
-                                <td>T</td>
-                                <td>T</td>
-                                <td><input type="text" name="Etb_fr" onChange={searchBar} className="border border-sky-400" /></td>
-                                <td>T</td>
-                                <td><input type="text" name="fonc" onChange={searchBar} className="border border-sky-400" /></td>
-                                <td>T</td>
-                                <td>T</td>
-                                <td><input type="number" min='0' defaultValue={0} name="inscG" onChange={searchBar} className="border border-sky-400" /></td>
+                                <td className="text-center"></td>
+                                <td className="text-center">T</td>
+                                <td className="text-center">T</td>
+                                <td className="text-center">T</td>
+                                <td className="text-center"><input type="text" name="Etb_fr" placeholder="Etab Fr" onChange={searchBar} className="border border-sky-400" /></td>
+                                <td className="text-center">T</td>
+                                <td className="text-center"><input type="text" name="fonc" onChange={searchBar} className="border border-sky-400" /></td>
+                                <td className="text-center">T</td>
+                                <td className="text-center">T</td>
+                                <td className="text-center"><input type="number" min='0' defaultValue={0} name="inscG" onChange={searchBar} className="border border-sky-400" /></td>
                             </tr>
                             {Edus?.results?.map((edu, i) => (
                                 <tr key={i} className={`border-b ${i%2 === 0 ? 'bg-white' : 'bg-blue-50'} `}>
                                     <td className="text-center"><input type="checkbox" name="action" id="" onChange={handlerCheck} className="action w-4 h-4 accent-[#d17453]" value={edu.Code_etab_edu} /></td>
                                     <td className="whitespace-nowrap px-6 py-4 font-medium">{edu.Code_etab_edu}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{edu.Code_gresa}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{commune && commune?.find(e => e.id === edu.Code_commune)?.Commune_fr}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{edu.Etablissement_fr}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{edu.Etablissement_ar}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{edu.Fonctionne}</td>
@@ -299,6 +318,12 @@ function ListEducation() {
                                     <td className="whitespace-nowrap px-6 py-4">{nature && nature.find(e => e.id === edu.Nature_etab)?.Nature_etab}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{categorie && categorie.find(e => e.id === edu.Categorie_etab)?.Categorie_etab}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{type && type.find(e => e.id === edu.Type_etab)?.Type_etab}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{edu.Internat_g}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{edu.Internat_f}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{edu.Hebergement_g}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{edu.Hebergement_f}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{edu.Transport_g}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{edu.Transport_f}</td>
                                 </tr>
                             ))}
                         </tbody>

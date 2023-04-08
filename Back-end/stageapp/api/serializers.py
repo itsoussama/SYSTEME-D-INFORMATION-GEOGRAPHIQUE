@@ -28,11 +28,15 @@ from ..models import (
     Douar,
     Reseau_hydro,
     TypeEtabSante,
-    Etab_education_test,
-    Region_V2,
-    TestRgion,
     edu_changes,
 )
+
+
+class CommuneSerializers(ModelSerializer):
+
+    class Meta:
+        model = Bdt_commune
+        fields = '__all__'
 
 
 class SecteurEduSerializers(ModelSerializer):
@@ -88,5 +92,5 @@ class EtabEduSerializers(serializers.ModelSerializer):
     # Type_etab = TypeEtabEduSerializers()
 
     class Meta:
-        model = Etab_education_test
+        model = Etab_education
         fields = '__all__'

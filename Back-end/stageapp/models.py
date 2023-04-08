@@ -1,10 +1,11 @@
+import time
 from django.db import models
 
 # Create your models here.
 
 
 class Region(models.Model):
-    Code_region = models.CharField(max_length=20, primary_key=True)
+    Code_region = models.CharField(max_length=20, unique=True)
     Region_fr = models.CharField(max_length=50)
     Region_ar = models.CharField(max_length=50)
     # Geom        = models.GeometryField()
@@ -17,61 +18,38 @@ class Region(models.Model):
         return self.Region_fr
 
 
-class Region_V2(models.Model):
-    Code_region = models.CharField(max_length=20, primary_key=True)
-    Region_fr = models.CharField(max_length=50)
-    Region_ar = models.CharField(max_length=50)
-
-    @property
-    def Region_fr(self):
-        return self.place
-
-    def __str__(self):
-        return self.Region_fr
-
-
-class TestRgion(models.Model):
-    name = models.CharField(max_length=150)
-    place = models.ForeignKey(
-        Region_V2, related_name='places', related_query_name='place', on_delete=models.CASCADE)
-
-    # @property
-    # def Region_ar(self):
-    #     return self.place.Region_fr
-
-
-class TestRgi(models.Model):
-    name = models.CharField(max_length=150)
-    place = models.ForeignKey(Region_V2, on_delete=models.CASCADE)
-
-    @property
-    def Region_ar(self):
-        return self.place.Region_ar
-
-
 class Province(models.Model):
-    Code_province = models.CharField(max_length=20, primary_key=True)
+    Code_province = models.CharField(max_length=20, unique=True)
     Code_region = models.ForeignKey(Region, on_delete=models.CASCADE)
     Province_fr = models.CharField("nom de province", max_length=50)
     Province_ar = models.CharField("nom de province en arabe", max_length=50)
     # Geom          = models.GeometryField()
 
+    def __str__(self):
+        return self.Province_fr
+
 
 class Cercle(models.Model):
-    Code_cercle = models.CharField(max_length=20, primary_key=True)
+    Code_cercle = models.CharField(max_length=20, unique=True)
     Code_province = models.ForeignKey(Province, on_delete=models.CASCADE)
     Cercle_fr = models.CharField("nom de cercle", max_length=50)
     Cercle_ar = models.CharField("nom de cercle en arabe", max_length=50)
     # Geom          = models.GeometryField()
 
+    def __str__(self):
+        return self.Cercle_fr
+
 
 class Bdt_commune(models.Model):
-    Code_commune = models.CharField(max_length=15, primary_key=True)
+    Code_commune = models.CharField(max_length=15, unique=True)
     Code_cercle = models.ForeignKey(Cercle, on_delete=models.CASCADE)
     Commune_fr = models.CharField("nom de commune", max_length=50)
     Commune_ar = models.CharField("nom de commune en arabe", max_length=50)
     Milieu = models.CharField("milieu commune", max_length=20)
     # Geom          = models.GeometryField()
+
+    def __str__(self):
+        return self.Commune_fr
 
 
 class Bdt_caidat(models.Model):
@@ -80,6 +58,9 @@ class Bdt_caidat(models.Model):
     Caidat_fr = models.CharField("nom de caidat", max_length=50)
     Caidat_ar = models.CharField("nom de caidat en arabe", max_length=50)
     # Limite          = models.GeometryField()
+
+    def __str__(self):
+        return self.Caidat_fr
 
 
 class Batiments_administratif(models.Model):
@@ -91,6 +72,9 @@ class Batiments_administratif(models.Model):
     Lieu_siege_statut = models.CharField(max_length=100)
     Latitude = models.TextField()
     Longitude = models.TextField()
+
+    def __str__(self):
+        return self.Type_batiment
 
 
 class Bdt_centre(models.Model):
@@ -104,7 +88,7 @@ class Bdt_centre(models.Model):
 
 
 class Secteurs(models.Model):
-    Code_secteur = models.CharField(max_length=15, primary_key=True)
+    Code_secteur = models.CharField(max_length=15, unique=True)
     Secteur = models.CharField(max_length=30)
     Code_secteur_parent = models.ForeignKey('self', on_delete=models.CASCADE)
 
@@ -142,32 +126,7 @@ class Type_etab_edu(models.Model):
         return self.Type_etab
 
 
-class Etab_education_test(models.Model):
-    Code_etab_edu = models.CharField(max_length=20, primary_key=True)
-    Code_gresa = models.CharField(max_length=10, unique=True)
-    Code_secteur = models.ForeignKey(
-        Secteurs, on_delete=models.CASCADE)
-    Etablissement_fr = models.CharField(max_length=100)
-    Etablissement_ar = models.CharField(max_length=100)
-    Secteur_etab = models.ForeignKey(
-        Secteur_etab_edu, related_name='SecteurEdu', on_delete=models.CASCADE)
-    Nature_etab = models.ForeignKey(
-        Nature_etab_edu, related_name='NatureEtab', on_delete=models.CASCADE)
-    Categorie_etab = models.ForeignKey(
-        Categorie_etab_edu, related_name='CategorieEtab', on_delete=models.CASCADE)
-    Type_etab = models.ForeignKey(
-        Type_etab_edu, related_name='TypeEtab', on_delete=models.CASCADE)
-    Fonctionne = models.CharField(max_length=3)
-    Nbr_enseignant_h = models.IntegerField()
-    Nbr_enseignant_f = models.IntegerField()
-    Nbr_inscrit_g = models.IntegerField()
-    Nbr_inscrit_f = models.IntegerField()
-    # Geom              = models.GeometryField()
-
-
 class edu_changes(models.Model):
-    id = models.BigAutoField(
-        primary_key=True, auto_created=True, serialize=False, verbose_name="ID")
     Code_etab_edu = models.CharField(max_length=20)
     Code_gresa = models.CharField(max_length=10)
     secteur = models.CharField(max_length=100)
@@ -189,7 +148,8 @@ class edu_changes(models.Model):
 
 
 class Etab_education(models.Model):
-    Code_etab_edu = models.CharField(max_length=20, primary_key=True)
+    Code_etab_edu = models.CharField(
+        max_length=20, unique=True)
     Code_gresa = models.CharField(max_length=10, unique=True)
     Code_secteur = models.ForeignKey(Secteurs, on_delete=models.CASCADE)
     Code_commune = models.ForeignKey(Bdt_commune, on_delete=models.CASCADE)
@@ -216,10 +176,16 @@ class Etab_education(models.Model):
     Latitude = models.TextField()
     # Geom              = models.GeometryField()
 
+    def __str__(self):
+        return self.Etablissement_fr
+
 
 class Service_etab_edu(models.Model):
-    Id_service_edu = models.CharField(max_length=10, primary_key=True)
+    Id_service_edu = models.CharField(max_length=10, unique=True)
     Service_education = models.CharField(max_length=50)
+
+    def __str__(self):
+        return self.Service_education
 
 
 class Service_exist_edu(models.Model):
@@ -233,21 +199,33 @@ class Service_exist_edu(models.Model):
 class TypeVoirie(models.Model):
     Type_voirie = models.CharField(max_length=50)
 
+    def __str__(self):
+        return self.Type_voirie
+
 
 class MilieuVoirie(models.Model):
     Milieu_voirie = models.CharField(max_length=20)
+
+    def __str__(self):
+        return self.Milieu_voirie
 
 
 class EtatVoirie(models.Model):
     Etat_voirie = models.CharField(max_length=20)
 
+    def __str__(self):
+        return self.Etat_voirie
+
 
 class NiveauVoirie(models.Model):
     Niveau_voirie = models.CharField(max_length=20)
 
+    def __str__(self):
+        return self.Niveau_voirie
+
 
 class Voirie(models.Model):
-    Gid_voirie = models.IntegerField(primary_key=True)
+    Gid_voirie = models.IntegerField(unique=True)
     Code_secteur = models.ForeignKey(Secteurs, on_delete=models.CASCADE)
     Code_commune = models.ForeignKey(Bdt_commune, on_delete=models.CASCADE)
     Nom_voirie = models.CharField(max_length=30)
@@ -258,22 +236,28 @@ class Voirie(models.Model):
     Niveau = models.ForeignKey(NiveauVoirie, on_delete=models.CASCADE)
     # Geom            = models.GeometryField()
 
+    def __str__(self):
+        return self.Nom_voirie
+
 
 # voie ferree
 class Voie_ferree(models.Model):
-    Gid_voie_ferree = models.IntegerField(primary_key=True)
+    Gid_voie_ferree = models.IntegerField(unique=True)
     Code_secteur = models.ForeignKey(Secteurs, on_delete=models.CASCADE)
     Code_commune = models.ForeignKey(Bdt_commune, on_delete=models.CASCADE)
     Nom_voie = models.CharField(max_length=50)
     Type_voie = models.CharField(max_length=20)
     # Geom                = models.GeometryField()
 
+    def __str__(self):
+        return self.Nom_voie
+
 # Douar et sous douar
 
 
 class Douar(models.Model):
     Code_commune = models.ForeignKey(Bdt_commune, on_delete=models.CASCADE)
-    Code_douar = models.CharField(max_length=20, primary_key=True)
+    Code_douar = models.CharField(max_length=20, unique=True)
     Code_douar_mere = models.ForeignKey(
         'self', on_delete=models.CASCADE, blank=True)
     Nom_douar_fr = models.CharField(max_length=100)
@@ -292,11 +276,14 @@ class Douar(models.Model):
     Latitude = models.TextField()
     # Geom                  = models.GeometryField()
 
+    def __str__(self):
+        return self.Nom_douar_fr
+
 # Reseau_hydro
 
 
 class Reseau_hydro(models.Model):
-    Gid_reseau_hydro = models.IntegerField(primary_key=True)
+    Gid_reseau_hydro = models.IntegerField(unique=True)
     Code_secteur = models.ForeignKey(Secteurs, on_delete=models.CASCADE)
     Code_commune = models.ForeignKey(Bdt_commune, on_delete=models.CASCADE)
     Nom_reseau_hydro = models.CharField(max_length=50)
@@ -304,17 +291,23 @@ class Reseau_hydro(models.Model):
     Type_reseau_hydro = models.CharField(max_length=50)
     classe = models.IntegerField()
 
+    def __str__(self):
+        return self.Nom_reseau_hydro
+
 
 # Etab sante
 
 class TypeEtabSante(models.Model):
     Type_etab_sante = models.CharField(max_length=10)
 
+    def __str__(self):
+        return self.Type_etab_sante
+
 
 class Etab_sante(models.Model):
     Code_secteur = models.ForeignKey(Secteurs, on_delete=models.CASCADE)
     Code_commune = models.ForeignKey(Bdt_commune, on_delete=models.CASCADE)
-    Code_etab_sante = models.CharField(max_length=20, primary_key=True)
+    Code_etab_sante = models.CharField(max_length=20, unique=True)
     Etab_fr = models.CharField("nom etablissement", max_length=100)
     Etab_ar = models.CharField("nom etablissement arabe", max_length=100)
     Circonscription_sanitaire = models.CharField(max_length=50)
@@ -327,9 +320,15 @@ class Etab_sante(models.Model):
     Latitude = models.TextField()
     # Geom                  = models.GeometryField()
 
+    def __str__(self):
+        return self.Etab_fr
+
 
 class Service_etab_sante(models.Model):
     Service_sante = models.CharField(max_length=50)
+
+    def __str__(self):
+        return self.Service_sante
 
 
 class Service_exist_sante(models.Model):
