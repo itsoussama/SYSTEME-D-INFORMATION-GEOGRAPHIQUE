@@ -59,7 +59,7 @@ export default function ProgressForm() {
                       <div className='w-5 h-5 bg-fieldDrab-200 rounded-full'></div> */}
             <div className='flex w-min flex-col gap-2'>
               {steps.map((step, i) => (
-                <>
+                <React.Fragment key={i}>
                   <div id={crypto.randomUUID()} key={i} className='flex w-full items-center gap-4'>
                     <div
                       className={`h-6 w-6 flex items-center justify-center ${
@@ -98,7 +98,7 @@ export default function ProgressForm() {
                       </div>
                     </>
                   ) : null}
-                </>
+                </React.Fragment>
               ))}
             </div>
           </div>

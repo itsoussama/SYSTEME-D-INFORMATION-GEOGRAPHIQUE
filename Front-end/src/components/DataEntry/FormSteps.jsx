@@ -160,7 +160,7 @@ function Form1({ ActvateAnimation }) {
               className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
               onChange={handelChange}
             >
-              <option value='' selected disabled>
+              <option value='' disabled>
                 Selectionner un choix
               </option>
               <option value='Asni'>Asni</option>
@@ -239,7 +239,7 @@ function Form1({ ActvateAnimation }) {
                 className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
                 onChange={handelChange}
               >
-                <option value='' selected disabled>
+                <option value='' disabled>
                   Selectionner un choix
                 </option>
                 <option value='Asni'>Asni</option>
@@ -258,7 +258,7 @@ function Form1({ ActvateAnimation }) {
                   className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
                   onChange={handelChange}
                 >
-                  <option value='' selected disabled>
+                  <option value='' disabled>
                     Selectionner un choix
                   </option>
                   <option value='Asni'>Asni</option>
@@ -276,7 +276,7 @@ function Form1({ ActvateAnimation }) {
                   className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
                   onChange={handelChange}
                 >
-                  <option value='' selected disabled>
+                  <option value='' disabled>
                     Selectionner un choix
                   </option>
                   <option value='Asni'>Asni</option>
@@ -1044,32 +1044,32 @@ function Form4({ ActvateAnimation }) {
           <div className='secteur mt-5 grid w-full grid-cols-[repeat(auto-fit,_300px)] gap-6'>
           {/* <div className="secteur flex flex-wrap gap-6 mt-5"> */}
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Public' name='Secteur_etab' value='Public' class="hidden peer" checked={checkedSecteurEtab.Secteur_etab === 'Public'&& true} onChange={handelChangeSecteur} />
-              <label htmlFor='Public' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="radio" id='Public' name='Secteur_etab' value='Public' className="hidden peer" checked={checkedSecteurEtab?.Secteur_etab === 'Public'&& true} onChange={handelChangeSecteur} />
+              <label htmlFor='Public' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Public
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Prive' name='Secteur_etab' value='Privé' class="hidden peer" checked={checkedSecteurEtab.Secteur_etab === 'Privé'&& true} onChange={handelChangeSecteur} />
-              <label htmlFor='Prive' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="radio" id='Prive' name='Secteur_etab' value='Privé' className="hidden peer" checked={checkedSecteurEtab?.Secteur_etab === 'Privé'&& true} onChange={handelChangeSecteur} />
+              <label htmlFor='Prive' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Privé
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Traditionnel' name='Secteur_etab' value='Traditionnel' class="hidden peer" checked={checkedSecteurEtab.Secteur_etab === 'Traditionnel'&& true} onChange={handelChangeSecteur} />
-              <label htmlFor='Traditionnel' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="radio" id='Traditionnel' name='Secteur_etab' value='Traditionnel' className="hidden peer" checked={checkedSecteurEtab?.Secteur_etab === 'Traditionnel'&& true} onChange={handelChangeSecteur} />
+              <label htmlFor='Traditionnel' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Traditionnel
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Autonome' name='Secteur_etab' value='Autonome' class="hidden peer" checked={checkedSecteurEtab.Secteur_etab === 'Autonome'&& true} onChange={handelChangeSecteur} />
-              <label htmlFor='Autonome' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="radio" id='Autonome' name='Secteur_etab' value='Autonome' className="hidden peer" checked={checkedSecteurEtab?.Secteur_etab === 'Autonome'&& true} onChange={handelChangeSecteur} />
+              <label htmlFor='Autonome' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Autonome
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Communautaire' name='Secteur_etab' value='Communautaire' class="hidden peer" checked={checkedSecteurEtab.Secteur_etab === 'Communautaire'&& true} onChange={handelChangeSecteur} />
-              <label htmlFor='Communautaire' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="radio" id='Communautaire' name='Secteur_etab' value='Communautaire' className="hidden peer" checked={checkedSecteurEtab?.Secteur_etab === 'Communautaire'&& true} onChange={handelChangeSecteur} />
+              <label htmlFor='Communautaire' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Communautaire
               </label>
           </span>
@@ -1083,32 +1083,32 @@ function Form4({ ActvateAnimation }) {
         <div className='nature mt-5 grid w-full grid-cols-[repeat(auto-fit,_300px)] gap-6'>
           
           <span className="input-group flex justify-center items-center">
-            <input type="checkbox" id='Creche' name='NiveauEduToArray' value='La crèche' class="hidden peer" checked={checkedNiveauEdu.NiveauEduToArray.find((value) => value === 'La crèche')&& true} onChange={handelChangeNature} />
-              <label htmlFor='Creche' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+            <input type="checkbox" id='Creche' name='NiveauEduToArray' value='La crèche' className="hidden peer" checked={checkedNiveauEdu?.NiveauEduToArray?.find((value) => value === 'La crèche')&& true || false} onChange={handelChangeNature} />
+              <label htmlFor='Creche' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     La crèche
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="checkbox" id='Pre-scolaire' name='NiveauEduToArray' value='Pré Scolaire' class="hidden peer" checked={checkedNiveauEdu.NiveauEduToArray.find((value) => value === 'Pré Scolaire')&& true} onChange={handelChangeNature} />
-              <label htmlFor='Pre-scolaire' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="checkbox" id='Pre-scolaire' name='NiveauEduToArray' value='Pré Scolaire' className="hidden peer" checked={checkedNiveauEdu?.NiveauEduToArray?.find((value) => value === 'Pré Scolaire')&& true || false} onChange={handelChangeNature} />
+              <label htmlFor='Pre-scolaire' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Pré Scolaire
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="checkbox" id='Primaire' name='NiveauEduToArray' value='Primaire' class="hidden peer" checked={checkedNiveauEdu.NiveauEduToArray.find((value) => value === 'Primaire')&& true} onChange={handelChangeNature} />
-              <label htmlFor='Primaire' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="checkbox" id='Primaire' name='NiveauEduToArray' value='Primaire' className="hidden peer" checked={checkedNiveauEdu?.NiveauEduToArray?.find((value) => value === 'Primaire')&& true || false} onChange={handelChangeNature} />
+              <label htmlFor='Primaire' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Primaire
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="checkbox" id='College' name='NiveauEduToArray' value='Collége' class="hidden peer" checked={checkedNiveauEdu.NiveauEduToArray.find((value) => value === 'Collége')&& true} onChange={handelChangeNature} />
-              <label htmlFor='College' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="checkbox" id='College' name='NiveauEduToArray' value='Collége' className="hidden peer" checked={checkedNiveauEdu?.NiveauEduToArray?.find((value) => value === 'Collége')&& true || false} onChange={handelChangeNature} />
+              <label htmlFor='College' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Collége
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="checkbox" id='Lycee' name='NiveauEduToArray' value='Lycée' class="hidden peer" checked={checkedNiveauEdu.NiveauEduToArray.find((value) => value === 'Lycée')&& true} onChange={handelChangeNature} />
-              <label htmlFor='Lycee' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="checkbox" id='Lycee' name='NiveauEduToArray' value='Lycée' className="hidden peer" checked={checkedNiveauEdu?.NiveauEduToArray?.find((value) => value === 'Lycée')&& true || false} onChange={handelChangeNature} />
+              <label htmlFor='Lycee' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Lycée
               </label>
           </span>
@@ -1202,38 +1202,38 @@ function Form5({ ActvateAnimation }) {
           <div className='secteur mt-5 grid w-full grid-cols-[repeat(auto-fit,_300px)] gap-6'>
           {/* <div className="secteur flex flex-wrap gap-6 mt-5"> */}
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Independent' name='Type_attachement' value='Independent' class="hidden peer" checked={checkedTypeAttachement.Type_attachement === 'Independent'&& true} onChange={handelChangeCategorie} />
-              <label htmlFor='Independent' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="radio" id='Independent' name='Type_attachement' value='Independent' className="hidden peer" checked={checkedTypeAttachement.Type_attachement === 'Independent'&& true} onChange={handelChangeCategorie} />
+              <label htmlFor='Independent' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Independent 
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Ecole_mere' name='Type_attachement' value='Ecole mere' class="hidden peer" checked={checkedTypeAttachement.Type_attachement === 'Ecole mere'&& true} onChange={handelChangeCategorie} />
-              <label htmlFor='Ecole_mere' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="radio" id='Ecole_mere' name='Type_attachement' value='Ecole mere' className="hidden peer" checked={checkedTypeAttachement.Type_attachement === 'Ecole mere'&& true} onChange={handelChangeCategorie} />
+              <label htmlFor='Ecole_mere' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Ecole mere
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='EcoleSatellite' name='Type_attachement' value='Ecole Satellite ' class="hidden peer" checked={checkedTypeAttachement.Type_attachement === 'Ecole Satellite '&& true} onChange={handelChangeCategorie} />
-              <label htmlFor='EcoleSatellite' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="radio" id='EcoleSatellite' name='Type_attachement' value='Ecole Satellite ' className="hidden peer" checked={checkedTypeAttachement.Type_attachement === 'Ecole Satellite '&& true} onChange={handelChangeCategorie} />
+              <label htmlFor='EcoleSatellite' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Ecole Satellite 
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Principale' name='Type_attachement' value='Principale' class="hidden peer" checked={checkedTypeAttachement.Type_attachement === 'Principale'&& true} onChange={handelChangeCategorie} />
-              <label htmlFor='Principale' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="radio" id='Principale' name='Type_attachement' value='Principale' className="hidden peer" checked={checkedTypeAttachement.Type_attachement === 'Principale'&& true} onChange={handelChangeCategorie} />
+              <label htmlFor='Principale' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Principale
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Annexe' name='Type_attachement' value='Annexe' class="hidden peer" checked={checkedTypeAttachement.Type_attachement === 'Annexe'&& true} onChange={handelChangeCategorie} />
-              <label htmlFor='Annexe' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="radio" id='Annexe' name='Type_attachement' value='Annexe' className="hidden peer" checked={checkedTypeAttachement.Type_attachement === 'Annexe'&& true} onChange={handelChangeCategorie} />
+              <label htmlFor='Annexe' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Annexe
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='RattacheMosque' name='Type_attachement' value='Rattaché a une mosque' class="hidden peer" checked={checkedTypeAttachement.Type_attachement === 'Rattaché a une mosque'&& true} onChange={handelChangeCategorie} />
-              <label htmlFor='RattacheMosque' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="radio" id='RattacheMosque' name='Type_attachement' value='Rattaché a une mosque' className="hidden peer" checked={checkedTypeAttachement.Type_attachement === 'Rattaché a une mosque'&& true} onChange={handelChangeCategorie} />
+              <label htmlFor='RattacheMosque' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Rattaché a une mosque
               </label>
           </span>
@@ -1247,32 +1247,32 @@ function Form5({ ActvateAnimation }) {
         <div className='nature mt-5 grid w-full grid-cols-[repeat(auto-fit,_300px)] gap-6'>
           
           <span className="input-group flex justify-center items-center">
-            <input type="checkbox" id='General' name='TypeEnsToArray' value='General' class="hidden peer" checked={checkedTypeEnseignement.TypeEnsToArray.find((value) => value === 'General')&& true} onChange={handelChangeType} />
-              <label htmlFor='General' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+            <input type="checkbox" id='General' name='TypeEnsToArray' value='General' className="hidden peer" checked={checkedTypeEnseignement.TypeEnsToArray.find((value) => value === 'General')&& true} onChange={handelChangeType} />
+              <label htmlFor='General' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     General
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="checkbox" id='Technique' name='TypeEnsToArray' value='Technique' class="hidden peer" checked={checkedTypeEnseignement.TypeEnsToArray.find((value) => value === 'Technique')&& true} onChange={handelChangeType} />
-              <label htmlFor='Technique' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="checkbox" id='Technique' name='TypeEnsToArray' value='Technique' className="hidden peer" checked={checkedTypeEnseignement.TypeEnsToArray.find((value) => value === 'Technique')&& true} onChange={handelChangeType} />
+              <label htmlFor='Technique' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Technique
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="checkbox" id='Agriculture' name='TypeEnsToArray' value='Agriculture' class="hidden peer" checked={checkedTypeEnseignement.TypeEnsToArray.find((value) => value === 'Agriculture')&& true} onChange={handelChangeType} />
-              <label htmlFor='Agriculture' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="checkbox" id='Agriculture' name='TypeEnsToArray' value='Agriculture' className="hidden peer" checked={checkedTypeEnseignement.TypeEnsToArray.find((value) => value === 'Agriculture')&& true} onChange={handelChangeType} />
+              <label htmlFor='Agriculture' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Agriculture
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="checkbox" id='Assil' name='TypeEnsToArray' value='Assil' class="hidden peer" checked={checkedTypeEnseignement.TypeEnsToArray.find((value) => value === 'Assil')&& true} onChange={handelChangeType} />
-              <label htmlFor='Assil' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="checkbox" id='Assil' name='TypeEnsToArray' value='Assil' className="hidden peer" checked={checkedTypeEnseignement.TypeEnsToArray.find((value) => value === 'Assil')&& true} onChange={handelChangeType} />
+              <label htmlFor='Assil' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Assil
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="checkbox" id='Attik' name='TypeEnsToArray' value='Attik' class="hidden peer" checked={checkedTypeEnseignement.TypeEnsToArray.find((value) => value === 'Attik')&& true} onChange={handelChangeType} />
-              <label htmlFor='Attik' class="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+              <input type="checkbox" id='Attik' name='TypeEnsToArray' value='Attik' className="hidden peer" checked={checkedTypeEnseignement.TypeEnsToArray.find((value) => value === 'Attik')&& true} onChange={handelChangeType} />
+              <label htmlFor='Attik' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Attik
               </label>
           </span>
