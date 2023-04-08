@@ -127,7 +127,7 @@ def getEdus(request):
     if Etablissement_fr is not None and Fonctionne is not None and Nbr_Inscrit_G is not None:
         edu = Etab_education_test.objects.filter(
             Etablissement_fr__istartswith=Etablissement_fr, Fonctionne__istartswith=Fonctionne,
-            Nbr_inscrit_g__gte=Nbr_Inscrit_G or str(0))
+            Nbr_inscrit_g__gte=Nbr_Inscrit_G or str(0)).order_by('-Code_etab_edu')
         result_page = pg.paginate_queryset(edu, request)
     eduSerializers = EtabEduSerializers(result_page, many=True)
     return pg.get_paginated_response(eduSerializers.data)

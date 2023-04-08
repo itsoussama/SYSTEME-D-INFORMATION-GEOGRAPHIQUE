@@ -7,7 +7,7 @@ import { faEdit, faMinus, faPen, faPlus, faSearch, faSliders } from "@fortawesom
 import { Link } from "react-router-dom";
 
 function ListEducation() {
-    const {user,authTokens} = useContext(AuthContext)
+    const {user,authTokens,logoutUser} = useContext(AuthContext)
     const [Edus, setEdus] = useState(null)
     const [isClickSetting, setIsClickSetting] = useState(false)
     const [isChecked, setIsChecked] = useState([])
@@ -50,7 +50,11 @@ function ListEducation() {
             for (let i = 0; i < checkboxs.length; i++ ) {
                 checkboxs.item(i).checked = false
             }
-        }else {
+        }
+        else if (response.status === 401) {
+            logoutUser()
+        }
+        else { 
             setEdus([])
         }
     }
@@ -65,6 +69,13 @@ function ListEducation() {
         let data = await response.json()
         if (response.status === 200) {
             setEdus(data)
+            setIsChecked([])
+            let checkboxs = document.getElementsByClassName('action')
+            for (let i = 0; i < checkboxs.length; i++ ) {
+                checkboxs.item(i).checked = false
+            }
+        }else if (response.status === 401) {
+            logoutUser()
         }
     }
     async function goToPage(page) {
@@ -77,7 +88,14 @@ function ListEducation() {
         }) 
         let data = await response.json()
         if (response.status === 200) {
+            setIsChecked([])
             setEdus(data)
+            let checkboxs = document.getElementsByClassName('action')
+            for (let i = 0; i < checkboxs.length; i++ ) {
+                checkboxs.item(i).checked = false
+            }
+        }else if (response.status === 401) {
+            logoutUser()
         }
     }
     async function DeleteChecked() {
@@ -95,6 +113,8 @@ function ListEducation() {
                 if (response.status === 200) {
                     getEdu()
                     setIsChecked([])
+                }else if (response.status === 401) {
+                    logoutUser()
                 }
             }
         }else {
@@ -150,7 +170,7 @@ function ListEducation() {
             setCategorie(datacategorie);
             setType(datatype);
             setIsChecked([])
-        })
+        }).catch(() => logoutUser())
         // SecteurData()
     }, [])
     useEffect(() => {
@@ -283,9 +303,14 @@ function ListEducation() {
                             ))}
                         </tbody>
                         </table>
-                        {Edus?.previous && <button className="border border-sky-200 px-8 py-2 my-5 mx-10" onClick={() => getPage(Edus.previous)}>previous</button>}
-                        {Edus?.count && Array.from(Array(Math.ceil(Edus.count / 3)), (e, i) => <button key={i} className="border border-sky-200 px-2 py-1 mx-1 my-5" onClick={() => goToPage(i + 1)}>{i + 1}</button> )}
-                        {Edus?.next && <button className="border border-sky-200 px-8 py-2 my-5 mx-10" onClick={() => getPage(Edus.next)}>Next</button>}
+                        {Math.ceil(Edus?.count / 3) !== 1 ?
+                            <>{Edus?.previous && <button className="border border-sky-200 px-8 py-2 my-5 mx-10" onClick={() => getPage(Edus.previous)}>previous</button>}
+                            {Edus?.count && Array.from(Array(Math.ceil(Edus.count / 3)), (e, i) => <button key={i} className="border border-sky-200 px-2 py-1 mx-1 my-5" onClick={() => goToPage(i + 1)}>{i + 1}</button> )}
+                            {Edus?.next && <button className="border border-sky-200 px-8 py-2 my-5 mx-10" onClick={() => getPage(Edus.next)}>Next</button>}
+                            </>
+                            :
+                            <></>
+                        }
                     </div>
                 </div>
             </div>
