@@ -351,7 +351,6 @@ function Form2({ ActvateAnimation }) {
     // Code_secteur: "education",
     Fonctionnel: "oui",
   });
-
   let countEmptyField = 0;
 
   useEffect(() => {
