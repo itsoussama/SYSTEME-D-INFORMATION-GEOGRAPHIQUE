@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import { realTimeStep } from "./DataEntry";
 import AuthContext from "../../context/AuthContext";
+import {useNavigate} from 'react-router-dom';
 
 // we will use context here as a temporary database
 // it will use the function to update data in the object from each form step
@@ -349,7 +350,7 @@ function Form2({ ActvateAnimation }) {
     Fax: "",
     Email: "",
     // Code_secteur: "education",
-    Fonctionnel: "oui",
+    Fonctionne: "oui",
   });
   let countEmptyField = 0;
 
@@ -385,8 +386,8 @@ function Form2({ ActvateAnimation }) {
       Telephone: dataCollection.Telephone || "",
       Fax: dataCollection.Fax || "",
       Email: dataCollection.Email || "",
-      Code_secteur: "education",
-      Fonctionnel: dataCollection.Fonctionnel || "oui",
+      Code_secteur: 1,
+      Fonctionne: dataCollection.Fonctionne || "oui",
     });
   }, []);
 
@@ -506,8 +507,8 @@ function Form2({ ActvateAnimation }) {
         </div>
         {/* input group for the transporation */}
         <div className='input-group flex flex-col'>
-          <label htmlFor='fonctionnel' className='mb-1 text-sm'>
-            Fonctionnel
+          <label htmlFor='Fonctionne' className='mb-1 text-sm'>
+            Fonctionne
           </label>
           <div className='flex gap-3'>
             <div className='h-10 w-full rounded border-2 border-fieldDrab-200 px-4'>
@@ -519,8 +520,8 @@ function Form2({ ActvateAnimation }) {
                   id='oui'
                   type='radio'
                   value={"oui"}
-                  checked={formData.Fonctionnel === "oui" && true}
-                  name='Fonctionnel'
+                  checked={formData.Fonctionne === "oui" && true}
+                  name='Fonctionne'
                   className='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                   onChange={handelChange}
                   // onClick={() =>
@@ -540,8 +541,8 @@ function Form2({ ActvateAnimation }) {
                   id='non'
                   type='radio'
                   value={"non"}
-                  checked={formData.Fonctionnel === "non" && true}
-                  name='Fonctionnel'
+                  checked={formData.Fonctionne === "non" && true}
+                  name='Fonctionne'
                   className='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                   onChange={handelChange}
                   // onClick={() =>
@@ -1158,7 +1159,7 @@ function Form5({ ActvateAnimation }) {
   const { dataCollection, setDataCollection, setIsFormFilled, isFormFilled } = useContext(Data);
 
   const [animation, setAnimation] = useState(false);
-  const [checkedTypeAttachement, setCheckedTypeAttachement] = useState({Type_attachement: 1});
+  const [checkedTypeAttachement, setCheckedTypeAttachement] = useState({Categorie_etab: 1});
   const [checkedTypeEnseignement, setCheckedTypeEnseignement] = useState({ Type_etab: '' });
 
   let newState;
@@ -1173,7 +1174,7 @@ function Form5({ ActvateAnimation }) {
 
   useEffect(() => {
     setCheckedTypeAttachement((prev) => ({
-        ...prev, Type_attachement:dataCollection.Type_attachement|| 1
+        ...prev, Categorie_etab:dataCollection.Categorie_etab|| 1
     }))
     setCheckedTypeEnseignement((prev) => ({
         ...prev, Type_etab:dataCollection.Type_etab|| ''
@@ -1186,7 +1187,7 @@ function Form5({ ActvateAnimation }) {
   // update data in the context
   useEffect(() => {
 
-    if (checkedTypeAttachement.Type_attachement !== '' && checkedTypeEnseignement.Type_etab !== '') {
+    if (checkedTypeAttachement.Categorie_etab !== '' && checkedTypeEnseignement.Type_etab !== '') {
       // setParseType((parse) => ({Type:checkedTypeEnseignement.Type_etab.toString()}))
       setDataCollection((dataCollection) => ({ ...dataCollection, ...checkedTypeAttachement, ...checkedTypeEnseignement}));
       setIsFormFilled((isFormFilled) => (isFormFilled =true));
@@ -1194,7 +1195,7 @@ function Form5({ ActvateAnimation }) {
       setIsFormFilled((isFormFilled) => (isFormFilled = false));
     }
     
-    // console.log(Public.current.id == checkedTypeAttachement.Type_attachement);
+    // console.log(Public.current.id == checkedTypeAttachement.Categorie_etab);
   }, [checkedTypeAttachement, checkedTypeEnseignement]);
 
   // const handelChangeType = (e) => {
@@ -1238,37 +1239,37 @@ function Form5({ ActvateAnimation }) {
           <div className='secteur mt-5 grid w-full grid-cols-[repeat(auto-fit,_300px)] gap-6'>
           {/* <div className="secteur flex flex-wrap gap-6 mt-5"> */}
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Independent' name='Type_attachement' value={1} className="hidden peer" checked={checkedTypeAttachement?.Type_attachement === 1 && true || false} onChange={handelChangeCategorie} />
+              <input type="radio" id='Independent' name='Categorie_etab' value={1} className="hidden peer" checked={checkedTypeAttachement?.Categorie_etab === 1 && true || false} onChange={handelChangeCategorie} />
               <label htmlFor='Independent' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Independent 
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Ecole_mere' name='Type_attachement' value={2} className="hidden peer" checked={checkedTypeAttachement?.Type_attachement === 2 && true || false} onChange={handelChangeCategorie} />
+              <input type="radio" id='Ecole_mere' name='Categorie_etab' value={2} className="hidden peer" checked={checkedTypeAttachement?.Categorie_etab === 2 && true || false} onChange={handelChangeCategorie} />
               <label htmlFor='Ecole_mere' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Ecole mere
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='EcoleSatellite' name='Type_attachement' value={3} className="hidden peer" checked={checkedTypeAttachement?.Type_attachement === 3 && true || false} onChange={handelChangeCategorie} />
+              <input type="radio" id='EcoleSatellite' name='Categorie_etab' value={3} className="hidden peer" checked={checkedTypeAttachement?.Categorie_etab === 3 && true || false} onChange={handelChangeCategorie} />
               <label htmlFor='EcoleSatellite' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Ecole Satellite 
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Principale' name='Type_attachement' value={4} className="hidden peer" checked={checkedTypeAttachement?.Type_attachement === 4 && true || false} onChange={handelChangeCategorie} />
+              <input type="radio" id='Principale' name='Categorie_etab' value={4} className="hidden peer" checked={checkedTypeAttachement?.Categorie_etab === 4 && true || false} onChange={handelChangeCategorie} />
               <label htmlFor='Principale' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Principale
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-            <input type="radio" id='Annexe' name='Type_attachement' value={5} className="hidden peer" checked={checkedTypeAttachement?.Type_attachement === 5 && true || false} onChange={handelChangeCategorie} />
+            <input type="radio" id='Annexe' name='Categorie_etab' value={5} className="hidden peer" checked={checkedTypeAttachement?.Categorie_etab === 5 && true || false} onChange={handelChangeCategorie} />
               <label htmlFor='Annexe' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Annexe
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-              <input type="radio" id='RattacheMosque' name='Type_attachement' value={6} className="hidden peer" checked={checkedTypeAttachement?.Type_attachement === 6 && true || false} onChange={handelChangeCategorie} />
+              <input type="radio" id='RattacheMosque' name='Categorie_etab' value={6} className="hidden peer" checked={checkedTypeAttachement?.Categorie_etab === 6 && true || false} onChange={handelChangeCategorie} />
               <label htmlFor='RattacheMosque' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                     Rattaché a une mosque
               </label>
@@ -1325,6 +1326,7 @@ export default function OverallFrom() {
   const [dataCollection, setDataCollection] = useState({});
   const [isFormFilled, setIsFormFilled] = useState(false);
   let value = { dataCollection, setDataCollection, isFormFilled, setIsFormFilled };
+  const navigate = useNavigate()
 
   // this function take a direction as parameter
   // and decide the direction the form will take
