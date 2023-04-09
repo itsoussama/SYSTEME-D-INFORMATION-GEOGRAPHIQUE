@@ -8,7 +8,7 @@ import React, {
 } from "react";
 import { realTimeStep } from "./DataEntry";
 import AuthContext from "../../context/AuthContext";
-import {useNavigate} from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
 
 // we will use context here as a temporary database
 // it will use the function to update data in the object from each form step
@@ -34,7 +34,6 @@ function Form1({ ActvateAnimation }) {
 
   const [animation, setAnimation] = useState(true);
   const [formData, setFormData] = useState({
-    Code_etab_edu: 1,
     Code_secteur: 1,
     Code_commune: 0,
     Adresse: "",
@@ -76,7 +75,6 @@ function Form1({ ActvateAnimation }) {
       Douar: dataCollection.Douar || "",
       Longitude: dataCollection.Longitude || "",
       Latitude: dataCollection.Latitude || "",
-      Code_etab_edu: 1,
       Code_secteur: 1
     });
   }, []);
@@ -344,6 +342,7 @@ function Form2({ ActvateAnimation }) {
   const [animation, setAnimation] = useState(false);
   const [formData, setFormData] = useState({
     Code_gresa: "",
+    Code_etab_edu: "",
     Etablissement_fr: "",
     Etablissement_ar: "",
     Telephone: "",
@@ -380,6 +379,7 @@ function Form2({ ActvateAnimation }) {
 
   useEffect(() => {
     setFormData({
+      Code_etab_edu: dataCollection.Code_etab_edu || "",
       Code_gresa: dataCollection.Code_gresa || "",
       Etablissement_fr: dataCollection.Etablissement_fr || "",
       Etablissement_ar: dataCollection.Etablissement_ar || "",
@@ -427,6 +427,19 @@ function Form2({ ActvateAnimation }) {
       </div>
 
       <div className='fieldset grid max-w-2xl grid-cols-[repeat(auto-fit,_300px)] gap-y-8 gap-x-5'>
+        <div className='input-group flex flex-col'>
+          <label htmlFor='Code_etab_edu' className='mb-1 text-sm'>
+            Code Etablisment
+          </label>
+          <input
+            type='text'
+            name='Code_etab_edu'
+            id='Code_etab_edu'
+            value={formData.Code_etab_edu}
+            className='box-borderpx-3 box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+            onChange={handelChange}
+          />
+        </div>
         <div className='input-group flex flex-col'>
           <label htmlFor='Code_gresa' className='mb-1 text-sm'>
             Code GRESA
