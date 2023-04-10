@@ -4,6 +4,7 @@ from django.http import JsonResponse, HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.csrf import ensure_csrf_cookie
 
+
 def home(request):
     return HttpResponse(f'This is Home page {get_token(request)}')
 
@@ -14,6 +15,6 @@ def csrf(request):
 @ensure_csrf_cookie
 @csrf_exempt
 def O_K(request):
-    rep = request.POST.get('user')
+    rep = request.POST['user']
     # rep = 'Hamza'
     return HttpResponse(f'Hello {rep}')

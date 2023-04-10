@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react';
 import AuthContext  from '../../context/AuthContext';
-import userImg from './../../assets/user.png'
+import userImg from './../../assets/user.png';
 import { useNavigate } from 'react-router-dom';
 function Header({logoutUser, user}) {
  

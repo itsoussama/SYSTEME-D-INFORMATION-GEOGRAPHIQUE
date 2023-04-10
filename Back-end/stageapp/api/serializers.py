@@ -15,22 +15,28 @@ from ..models import (
     Service_exist_edu,
     Service_exist_sante,
     Etab_sante,
-    Niveau_edu,
-    Type_attachement,
-    Type_enseignement,
+    Nature_etab_edu,
+    Categorie_etab_edu,
+    Type_etab_edu,
     Etab_education,
     Voirie,
     Voie_ferree,
     TypeVoirie,
+    MilieuVoirie,
     EtatVoirie,
     NiveauVoirie,
     Douar,
     Reseau_hydro,
     TypeEtabSante,
-    # Etab_education_test,
-    # Region_V2,
-    # TestRgion,
+    edu_changes,
 )
+
+
+class CommuneSerializers(ModelSerializer):
+
+    class Meta:
+        model = Bdt_commune
+        fields = '__all__'
 
 
 class SecteurEduSerializers(ModelSerializer):
@@ -40,10 +46,10 @@ class SecteurEduSerializers(ModelSerializer):
         fields = '__all__'
 
 
-class NiveauEduSerializers(ModelSerializer):
+class NatureEtabEduSerializers(ModelSerializer):
 
     class Meta:
-        model = Niveau_edu
+        model = Nature_etab_edu
         fields = '__all__'
 
 
@@ -55,20 +61,27 @@ class SecteurSerializers(serializers.ModelSerializer):
         fields = '__all__'
 
 
-class TypeAttachementSerializers(ModelSerializer):
+class CategorieEtabEduSerializers(ModelSerializer):
     class Meta:
-        model = Type_attachement,
+        model = Categorie_etab_edu
         fields = '__all__'
 
 
-class TypeEnseignementSerializers(ModelSerializer):
+class TypeEtabEduSerializers(ModelSerializer):
     class Meta:
-        model = Type_enseignement
+        model = Type_etab_edu
+        fields = '__all__'
+
+
+class deleteEtabEduSerializers(ModelSerializer):
+    class Meta:
+        model = edu_changes
         fields = '__all__'
 
 
 class EtabEduSerializers(serializers.ModelSerializer):
     # Code_secteur = SecteurSerializers()
+    # Code_secteur = serializers.StringRelatedField(read_only=True)
     # Code_secteur = serializers.PrimaryKeyRelatedField(read_only=True)
     # Code_secteur = serializers.RelatedField(source='secteur', read_only=True)
 

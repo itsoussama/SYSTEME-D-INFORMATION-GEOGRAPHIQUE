@@ -50,8 +50,7 @@ ChartJS.register(
   RadialLinearScale
 );
 
-// use when you need to display data in a doughnut graph
-function IndicatorTypeA({ title, gridTemplate, data, options }) {
+function IndicatorTypeA({ title, gridTemplate }) {
   return (
     <div
       className={`flex h-full w-full flex-col flex-wrap items-center gap-5 rounded-md bg-white p-6 sm:p-16 ${gridTemplate}`}
@@ -78,64 +77,52 @@ function IndicatorTypeE({ title, gridTemplate, data, options }) {
   );
 }
 
-// use when you need to display data in a list
-function IndicatorTypeB({ title, gridTemplate, data, options }) {
+function IndicatorTypeB({ gridTemplate }) {
   return (
     <div
       className={`h-full w-full space-y-6 rounded-md bg-white p-6 sm:p-16 ${gridTemplate}`}
     >
       <div className='flex flex-col items-start justify-between gap-x-14 gap-y-4 sm:flex-row lg:flex-col 2xl:flex-row'>
-        <span className='w-full text-lg font-semibold sm:text-xl'>{title}</span>
+        <span className='w-full text-lg font-semibold sm:text-xl'>
+          Province par region
+        </span>
         <span className='self-end text-sm'>
-          {/* <div className='flex items-center gap-3'>
+          <div className='flex items-center gap-3'>
             <label className='text-slate-500' htmlFor='region'>
               Region
             </label>
-            <select
-              className='rounded-lg px-2 py-2 text-xs'
-              name='region'
-              id='region'
-            >
+            <select className='rounded-lg px-2 py-2 text-xs' name='region' id='region'>
               <option>Marrakech-Safi</option>
               <option>Souss-Massa</option>
               <option>Settat-Casablanca</option>
               <option>Beni Mellal-Khénifra</option>
             </select>
-          </div> */}
+          </div>
         </span>
       </div>
       <table className='w-full'>
-        <thead>
-          <tr>
-            <th className='text-start text-slate-600'>Commune</th>
-            <th className='text-start text-slate-600'>Nom Etablissement</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr className='h-12'>
-            <td className='text-sm text-slate-500'>Ahdil</td>
-            <td className='text-sm text-slate-500'>Houggat</td>
-          </tr>
-          <tr className='h-12 border-t-2'>
-            <td className='text-sm text-slate-500'>Ait Hadi</td>
-            <td className='text-sm text-slate-500'>Ait Hadi</td>
-          </tr>
-          <tr className='h-12 border-t-2'>
-            <td className='text-sm text-slate-500'>Lamzoudia</td>
-            <td className='text-sm text-slate-500'>Sidi Amara</td>
-          </tr>
-          <tr className='h-12 border-t-2'>
-            <td className='text-sm text-slate-500'>Oulad Moumna</td>
-            <td className='text-sm text-slate-500'>Oulad Moumna</td>
-          </tr>
-        </tbody>
+        <tr className='h-12'>
+          <td className='text-sm text-slate-500'>Marrakech</td>
+          <td className='text-sm text-slate-500'>25 Communes</td>
+        </tr>
+        <tr className='h-12 border-t-2'>
+          <td className='text-sm text-slate-500'>Chichaoua</td>
+          <td className='text-sm text-slate-500'>12 Communes</td>
+        </tr>
+        <tr className='h-12 border-t-2'>
+          <td className='text-sm text-slate-500'>Al Haouz</td>
+          <td className='text-sm text-slate-500'>8 Communes</td>
+        </tr>
+        <tr className='h-12 border-t-2'>
+          <td className='text-sm text-slate-500'>El Kelâa des Sraghna</td>
+          <td className='text-sm text-slate-500'>5 Communes</td>
+        </tr>
       </table>
     </div>
   );
 }
 
-// use when you need to display data in a bar graph
-function IndicatorTypeC({ title, gridTemplate, data, options, deviceType }) {
+function IndicatorTypeC({ gridTemplate }) {
   return (
     <div
       className={`flex h-full w-full flex-col flex-wrap items-center gap-5 rounded-md bg-white p-6 sm:p-16 ${gridTemplate}`}
@@ -157,7 +144,6 @@ function IndicatorTypeC({ title, gridTemplate, data, options, deviceType }) {
   );
 }
 
-// use when you need to display data in a form of numbers
 function IndicatorTypeD({ title, value, icon }) {
   return (
     <div className='flex flex-col  h-full w-full justify-between gap-5 rounded-md bg-white p-9'>
@@ -295,6 +281,7 @@ export default function Dashboard() {
               value={30}
               icon={faSchool}
             />
+            <IndicatorTypeD title={"Nombre de voirie"} value={30} icon={faRoad} />
           </div>
           <IndicatorTypeE
             title={"Nomber établissements santé par type"}
