@@ -58,8 +58,8 @@ export function AuthProvider({children}) {
         
         let data = await response.json()
         if (response.status === 200) {
-            setUser(jwt_decode(data.access))
             setAuthTokens(data)
+            setUser(jwt_decode(data.access))
             localStorage.setItem('authtoken', JSON.stringify(data))
             setError(false)
         }else {
@@ -67,22 +67,22 @@ export function AuthProvider({children}) {
         }
     }
     const dataContext = {
+        authTokens,
         user,
         loginUser,
         logoutUser,
         error,
-        authTokens
     }
     useEffect(() => {
         let updateAuthInterval = setInterval(() => {
             if (authTokens) {
                 updateAuthToken()
             }
-        }, 1000 * 60 * 19)
+        }, 1000 * 60 * 4)
         return () => {
             clearInterval(updateAuthInterval)
         }
-    }, [authTokens])
+    }, [authTokens?.access])
     return (
         <AuthContext.Provider value={dataContext}>
             {children }

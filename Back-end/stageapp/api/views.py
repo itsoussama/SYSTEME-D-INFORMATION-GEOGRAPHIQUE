@@ -119,19 +119,31 @@ def getCommune(request):
 @api_view(['GET'])
 @permission_classes([IsAdminUser, IsAuthenticated])
 def getEdus(request):
+    search_query = {
+        'Etablissement_fr': request.query_params.get('Etablissement_fr'),
+        'Etablissement_ar': request.query_params.get('Etablissement_ar'),
+        'Code_gresa': request.query_params.get('Code_gresa'),
+        'Fonctionne': request.query_params.get('Fonctionne'),
+        'Nbr_Inscrit_G': request.query_params.get('Nbr_Inscrit_G'),
+        'Nbr_Inscrit_F': request.query_params.get('Nbr_Inscrit_F')
+    }
     # filter_bachends = [DjangoFilterBackend]
     # filterset_fields = ('Etablissement_fr', 'Code_etab_edu')
     pg = PageNumberPagination()
-    pg.page_size = 3
+    pg.page_size = 5
     edu = Etab_education.objects.all().order_by('-Code_etab_edu')
     result_page = pg.paginate_queryset(edu, request)
-    Etablissement_fr = request.query_params.get('Etablissement_fr')
-    Fonctionne = request.query_params.get('Fonctionne')
-    Nbr_Inscrit_G = request.query_params.get('Nbr_Inscrit_G')
-    if Etablissement_fr is not None and Fonctionne is not None and Nbr_Inscrit_G is not None:
+
+    if None not in search_query.values():
+        # if search_query['Etablissement_fr'] is not None and search_query['Fonctionne'] is not None and search_query['Nbr_Inscrit_G'] is not None:
         edu = Etab_education.objects.filter(
-            Etablissement_fr__istartswith=Etablissement_fr, Fonctionne__istartswith=Fonctionne,
-            Nbr_inscrit_g__gte=Nbr_Inscrit_G or str(0)).order_by('-Code_etab_edu')
+            Etablissement_fr__istartswith=search_query[
+                'Etablissement_fr'],
+            Fonctionne__istartswith=search_query['Fonctionne'],
+            Nbr_inscrit_g__gte=search_query['Nbr_Inscrit_G'] or str(0),
+            Nbr_inscrit_f__gte=search_query['Nbr_Inscrit_F'] or str(0),
+            Code_gresa__istartswith=search_query['Code_gresa'],
+        ).order_by('id')
         result_page = pg.paginate_queryset(edu, request)
     eduSerializers = EtabEduSerializers(result_page, many=True)
     return pg.get_paginated_response(eduSerializers.data)

@@ -19,7 +19,6 @@ module.exports = {
         "fieldDrab-800": '#403618',
         "fieldDrab-900": '#2b2410',
         "mainColorHover": '#6c5a27',
-        "mainColorHover": '#6c5a27',
 
       }
     },
