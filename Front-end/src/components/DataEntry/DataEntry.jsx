@@ -13,7 +13,7 @@ export default function DataEntry() {
   let value = { currentStep, setCurrentStep, stepsNumber, setStepsNumber };
   return (
     <>
-      <Header page='Secteur Education' />
+      <Header page='Secteur Education / Ajoute' />
       <div className='section grid'>
         <realTimeStep.Provider value={value}>
           <ProgressForm /> 

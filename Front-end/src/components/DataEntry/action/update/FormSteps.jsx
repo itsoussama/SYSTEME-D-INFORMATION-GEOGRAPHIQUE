@@ -4,11 +4,13 @@ import React, {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
+  useRef,
   useState
 } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import AuthContext from "../../../../context/AuthContext";
 import { realTimeStep } from "./DataEntry";
-import AuthContext from "../../context/AuthContext";
-import { useNavigate } from "react-router-dom";
 
 // we will use context here as a temporary database
 // it will use the function to update data in the object from each form step
@@ -42,6 +44,7 @@ function Form1({ ActvateAnimation }) {
     Longitude: "",
     Latitude: "",
   });
+  const isDataLoaded = useRef(false)
 
   const [typeDouar, setTypeDouar] = useState(1);
   let countEmptyField = 0;
@@ -65,6 +68,12 @@ function Form1({ ActvateAnimation }) {
     // console.log(isFinite(e.target.value));
   };
 
+  // setTimeout(() => {
+  //   isDataLoaded.current = !isDataLoaded.current
+  //   console.log(isDataLoaded.current );
+
+  // }, 5000);
+
   useEffect(() => {
     setFormData({
       Code_commune: dataCollection.Code_commune || "",
@@ -76,7 +85,7 @@ function Form1({ ActvateAnimation }) {
       Latitude: dataCollection.Latitude || "",
       Code_secteur: 1
     });
-  }, []);
+  },[dataCollection?.Code_commune]);
 
   useEffect(() => {
     Object.entries(formData).map((data, i) => {
@@ -161,14 +170,14 @@ function Form1({ ActvateAnimation }) {
             <select
               name='Code_commune'
               id='Code_commune'
-              value={formData.Code_commune || ""}
+              value={formData?.Code_commune}
               className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
               onChange={handelChange}
             >
               <option value='' disabled>
                 Selectionner un choix
               </option>
-              <option value='9'>Gmassa</option>
+              <option value='1'>Gmassa</option>
             </select>
           </div>
           <div className='input-group flex flex-col'>
@@ -646,6 +655,9 @@ function Form3({ ActvateAnimation }) {
       if (i > i - 1) {
         if (data[1] === 'non') {
           countEmptyField -= 2
+        }
+        if (data[1] === 'oui' && (Object.entries(formData)[i +1][1] === 0 || Object.entries(formData)[i +2][1] === 0)) {
+          countEmptyField -= 1
         }
         if (data[1] === 0) {
           countEmptyField += 1;
@@ -1332,12 +1344,13 @@ function Form5({ ActvateAnimation }) {
   );
 }
 
-export default function OverallFrom() {
+export default function EduUpdate() {
   let { currentStep, setCurrentStep, stepsNumber } = useContext(realTimeStep);
   const {user,authTokens,logoutUser} = useContext(AuthContext)
   const [dataCollection, setDataCollection] = useState({});
   const [isFormFilled, setIsFormFilled] = useState(false);
-  
+  const {id} = useParams()
+
   let value = { dataCollection, setDataCollection, isFormFilled, setIsFormFilled };
   const navigate = useNavigate()
 
@@ -1407,7 +1420,7 @@ export default function OverallFrom() {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + String(authTokens?.access)
+                // 'Authorization': 'Bearer ' + String(authTokens?.access)
             },
             body: JSON.stringify(dataCollection)
         });
@@ -1418,8 +1431,55 @@ export default function OverallFrom() {
   }
 
   useEffect(() => {
-
-    
+    Promise.all([
+      fetch(`http://127.0.0.1:8000/api/edu/${id}/`, {
+          method: 'GET',
+          headers: {
+              'Content-Type': 'application/json',
+              // 'Authorization': 'Bearer ' + String(authTokens.access)
+          },
+      }),
+      fetch(`http://127.0.0.1:8000/api/secteurs/`, {
+      method: 'GET',
+      headers: {
+          'Content-Type': 'application/json',
+          // 'Authorization': 'Bearer ' + String(authTokens.access)
+      },
+      }),
+      fetch(`http://127.0.0.1:8000/api/nature/`, {
+      method: 'GET',
+      headers: {
+          'Content-Type': 'application/json',
+          // 'Authorization': 'Bearer ' + String(authTokens.access)
+      },
+      }),
+      fetch(`http://127.0.0.1:8000/api/secetub/`, {
+          method: 'GET',
+          headers: {
+              'Content-Type': 'application/json',
+              // 'Authorization': 'Bearer ' + String(authTokens.access)
+          },
+      }),
+      fetch(`http://127.0.0.1:8000/api/categorie/`, {
+      method: 'GET',
+      headers: {
+          'Content-Type': 'application/json',
+          // 'Authorization': 'Bearer ' + String(authTokens.access)
+      },
+      }),
+      fetch(`http://127.0.0.1:8000/api/type/`, {
+      method: 'GET',
+      headers: {
+          'Content-Type': 'application/json',
+          // 'Authorization': 'Bearer ' + String(authTokens.access)
+      },
+      })
+  ])
+  .then(([dataEdu, datasecteurs, datanature, datasecetub, datacategorie, datatype]) => {
+      return Promise.all([dataEdu.json(), datasecteurs.json(), datanature.json(), datasecetub.json(), datacategorie.json(), datatype.json()])
+  }).then(([dataEdu, datasecteurs, datanature, datasecetub, datacategorie, datatype]) => {
+    setDataCollection(({...dataEdu, ...datasecteurs, ...datanature, ...datasecetub, ...datacategorie, ...datatype}))
+  }).catch(error => console.log('Your error: '+error))
 
   },[])
 

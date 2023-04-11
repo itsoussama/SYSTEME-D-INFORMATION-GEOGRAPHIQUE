@@ -247,7 +247,7 @@ function Form1({ ActvateAnimation }) {
                 <option value='' disabled>
                   Selectionner un choix
                 </option>
-                <option value='9'>Gmassa</option>
+                <option value='1'>Gmassa</option>
               </select>
             </div>
           ) : (
@@ -266,7 +266,7 @@ function Form1({ ActvateAnimation }) {
                   <option value='' disabled>
                     Selectionner un choix
                   </option>
-                  <option value='9'>Gmassa</option>
+                  <option value='1'>Gmassa</option>
                 </select>
               </div>
               <div className='input-group flex flex-col'>
@@ -284,7 +284,7 @@ function Form1({ ActvateAnimation }) {
                   <option value='' disabled>
                     Selectionner un choix
                   </option>
-                  <option value='9'>Gmassa</option>
+                  <option value='1'>Gmassa</option>
                 </select>
               </div>
             </>
@@ -445,6 +445,7 @@ function Form2({ ActvateAnimation }) {
           </label>
           <input
             type='text'
+            maxLength={10}
             name='Code_gresa'
             id='Code_gresa'
             value={formData.Code_gresa}
@@ -646,6 +647,9 @@ function Form3({ ActvateAnimation }) {
       if (i > i - 1) {
         if (data[1] === 'non') {
           countEmptyField -= 2
+        }
+        if (data[1] === 'oui' && (Object.entries(formData)[i +1][1] === 0 || Object.entries(formData)[i +2][1] === 0)) {
+          countEmptyField -= 1
         }
         if (data[1] === 0) {
           countEmptyField += 1;
@@ -1142,8 +1146,8 @@ function Form4({ ActvateAnimation }) {
               </label>
           </span>
           <span className="input-group flex justify-center items-center">
-            <input type="checkbox" id='Préscolaire' name='Nature_etab' value={2} className="hidden peer" checked={checkedNiveauEdu?.Nature_etab === 2 && true || false} onChange={handelChangeNature} />
-              <label htmlFor='Préscolaire' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
+            <input type="checkbox" id='Prescolaire' name='Nature_etab' value={2} className="hidden peer" checked={checkedNiveauEdu?.Nature_etab === 2 && true || false} onChange={handelChangeNature} />
+              <label htmlFor='Prescolaire' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
                 Préscolaire
               </label>
           </span>
@@ -1406,7 +1410,7 @@ export default function OverallFrom() {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + String(authTokens?.access)
+                // 'Authorization': 'Bearer ' + String(authTokens?.access)
             },
             body: JSON.stringify(dataCollection)
         });

@@ -1,9 +1,8 @@
 import React, { createContext, useState } from "react";
-import Header from "../Layout/Header";
+import Header from "../../../Layout/Header";
 import "./DataEntry.css";
+import EduUpdate from "./FormSteps";
 import ProgressForm from "./ProgressForm";
-import OverallFrom from "./FormSteps";
-import Test from "./test";
 
 export const realTimeStep = createContext({ currentStep: 0, stepsNumber: 0, setCurrentStep:()=>{}, setStepsNumber:()=>{}})
 export default function DataEntry() {
@@ -13,11 +12,11 @@ export default function DataEntry() {
   let value = { currentStep, setCurrentStep, stepsNumber, setStepsNumber };
   return (
     <>
-      <Header page='Secteur Education' />
+      <Header page='Secteur Education / mise à jour' />
       <div className='section grid'>
         <realTimeStep.Provider value={value}>
           <ProgressForm /> 
-          <OverallFrom />
+          <EduUpdate />
         </realTimeStep.Provider>
       </div>
       {/* <Test /> */}
