@@ -35,7 +35,7 @@ function Form1({ ActvateAnimation }) {
     Douar_mere: "",
     Douar: "",
     Longitude: "",
-    Latitude: "",
+    Latitude: 0.1,
   });
 
   const [typeDouar, setTypeDouar] = useState(1);
@@ -49,10 +49,7 @@ function Form1({ ActvateAnimation }) {
     if (e.target.type !== "radio") {
       setFormData((formData) => ({
         ...formData,
-        [e.target.id]:
-          isFinite(e.target.value) && e.target.value !== ""
-            ? parseInt(e.target.value)
-            : e.target.value,
+        [e.target.id]: e.target.value,
       }));
     } else {
       setFormData((formData) => ({
@@ -303,7 +300,7 @@ function Form1({ ActvateAnimation }) {
                 Longitude
               </label>
               <input
-                type='text'
+                type='number'
                 name='long'
                 id='Longitude'
                 value={formData.Longitude || ""}
@@ -313,14 +310,14 @@ function Form1({ ActvateAnimation }) {
             </div>
             <div className='input-group flex flex-col'>
               <label htmlFor='Latitude' className='mb-1'>
-                Latitude
+              Latitude
               </label>
               <input
-                type='text'
+                type='number'
                 name='Latitude'
                 id='Latitude'
                 value={formData.Latitude || ""}
-                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                className='Latitude box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
                 onChange={handelChange}
               />
             </div>

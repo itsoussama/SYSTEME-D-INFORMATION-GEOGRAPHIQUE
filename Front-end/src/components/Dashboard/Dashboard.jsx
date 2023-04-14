@@ -42,7 +42,7 @@ import Breadcrumbs from '@mui/material/Breadcrumbs';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import SideBar from "../Layout/SideBar";
-import DataHistoryTable from "./OperationOnDataHistory";
+import DataHistoryTable from "./DataHistory";
 import { Link } from "react-router-dom";
 import {Button, Typography} from "@mui/material"
 
@@ -260,19 +260,19 @@ export default function Dashboard() {
             title={"Pourcentage des différents types d'établissements santé"}
             data={etabSanteType}
             options={etabSanteTypeOptions}
-            gridTemplate='col-start-1 col-end-3 md:col-start-1 md:col-end-2 lg:col-start-1 lg:col-end-2'
+            gridTemplate='col-start-1 col-end-3 lg:col-start-1 lg:col-end-2'
           />
           <IndicatorTypeA
             title={"Nombre de kilomètres de voiries par type"}
             data={typeVoirie}
             options={typeVoirieOptions}
-            gridTemplate='col-start-1 col-end-3 md:col-start-1 md:col-end-2 lg:col-start-2 lg:col-end-3'
+            gridTemplate='col-start-1 col-end-3 lg:col-start-2 lg:col-end-3'
           />
           <IndicatorTypeE
             title={"Nomber d'établissements d'education par secteur"}
             data={etabEduSecteur}
             options={etabEduSecteurOptions}
-            gridTemplate='col-start-1 col-end-3 md:col-start-1 md:col-end-2 lg:col-start-3 lg:col-end-4'
+            gridTemplate='col-start-1 col-end-3 lg:col-start-3 lg:col-end-4'
           />
           {/* <IndicatorTypeA
               title={"Nombre de kilomètres de voiries par type"}

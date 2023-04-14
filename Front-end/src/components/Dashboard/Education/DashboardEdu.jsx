@@ -264,19 +264,19 @@ export default function DashboardEdu() {
             title={"Percentage d'etablissement par categories"}
             data={etabSanteType}
             options={etabSanteTypeOptions}
-            gridTemplate='col-start-1 col-end-3 md:col-start-1 md:col-end-2 lg:col-start-1 lg:col-end-2'
+            gridTemplate='col-start-1 col-end-3 lg:col-start-1 lg:col-end-2'
           />
           <IndicatorTypeA
             title={"Percentage d'etablissement par type"}
             data={typeVoirie}
             options={typeVoirieOptions}
-            gridTemplate='col-start-1 col-end-3 md:col-start-1 md:col-end-2 lg:col-start-2 lg:col-end-3'
+            gridTemplate='col-start-1 col-end-3 lg:col-start-2 lg:col-end-3'
           />
           <IndicatorTypeE
             title={"Percentage d'etablissement par nature"}
             data={etabEduSecteur}
             options={etabEduSecteurOptions}
-            gridTemplate='col-start-1 col-end-3 md:col-start-1 md:col-end-2 lg:col-start-3 lg:col-end-4'
+            gridTemplate='col-start-1 col-end-3 lg:col-start-3 lg:col-end-4'
           />
           <ListEducation />
         </div>

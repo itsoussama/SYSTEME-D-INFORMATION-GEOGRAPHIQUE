@@ -1,18 +1,17 @@
-import { faLocationDot } from "@fortawesome/free-solid-svg-icons";
+import { faCircleExclamation, faLocationDot } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from "@mui/material";
 import React, {
   createContext,
   useContext,
   useEffect,
-  useLayoutEffect,
   useRef,
-  useState,
+  useState
 } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import AuthContext from './../../../../context/AuthContext';
 import { realTimeStep } from "./DataUpdate";
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Typography } from "@mui/material";
-
+import '../../DataEntry.css'
 // we will use context here as a temporary database
 // it will use the function to update data in the object from each form step
 const Data = createContext({
@@ -1837,21 +1836,18 @@ export default function EduUpdate() {
           // onClose={handelSubmit}
           aria-labelledby="alert-dialog-title"
           aria-describedby="alert-dialog-description"
+          className="Dialog"
         >
-          <DialogTitle id="alert-dialog-title">
-            {"Use Google's location service?"}
-          </DialogTitle>
           <DialogContent>
-            <DialogContentText id="alert-dialog-description">
-              Let Google help apps determine location. This means sending anonymous
-              location data to Google, even when no apps are running.
+            <DialogContentText className="w-full max-w-xs" id="alert-dialog-description">
+                Êtes-vous sûr de vouloir mettre à jour cette donnée ?
             </DialogContentText>
           </DialogContent>
           <DialogActions>
-            <Button onClick={() => handelValidation('revert')}>Disagree</Button>
-            <Button onClick={() => handelValidation('submit')} autoFocus>
-              Agree
+            <Button className="ButtonSubmit" onClick={() => handelValidation('submit')} autoFocus>
+              OK
             </Button>
+            <Button className="ButtonRevert" onClick={() => handelValidation('revert')}>Annuler</Button>
           </DialogActions>
         </Dialog>
       </div>

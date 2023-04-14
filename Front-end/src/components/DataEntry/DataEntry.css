@@ -15,3 +15,24 @@
 /* .form-container .fieldset{
     grid-template-columns: ;
 } */
+.Dialog > div > div{
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.MuiButton-root.ButtonSubmit{
+    background-color: #806B2F;
+    color: white;
+}
+.MuiButton-root.ButtonSubmit:hover{
+    background-color: #6b5927;
+}
+
+.MuiButton-root.ButtonRevert{
+    color: #806B2F;
+    background-color: #e1d4ad;
+}
+.MuiButton-root.ButtonRevert:hover{
+    color: white;
+    background-color: #d2be84;
+}
