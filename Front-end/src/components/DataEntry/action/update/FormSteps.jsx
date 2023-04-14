@@ -6,32 +6,33 @@ import React, {
   useEffect,
   useLayoutEffect,
   useRef,
-  useState
+  useState,
 } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import AuthContext from "../../../../context/AuthContext";
-import { realTimeStep } from "./DataEntry";
+import AuthContext from './../../../../context/AuthContext';
+import { realTimeStep } from "./DataUpdate";
+import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Typography } from "@mui/material";
 
 // we will use context here as a temporary database
 // it will use the function to update data in the object from each form step
 const Data = createContext({
   dataCollection: {},
   isFormFilled: false,
-  setIsFormFilled: () => {},
-  setDataCollection: () => {},
+  setIsFormFilled: () => { },
+  setDataCollection: () => { },
 });
 
 //* Todo: first step of the form
 function Form1({ ActvateAnimation }) {
   const { dataCollection, setDataCollection, setIsFormFilled, isFormFilled } =
     useContext(Data);
-  
-//   useEffect(() => {
-//     fetch('http://127.0.0.1:8000/', {
-//       method: 'POST',
-      
-//     })
-// })
+
+  //   useEffect(() => {
+  //     fetch('http://127.0.0.1:8000/', {
+  //       method: 'POST',
+
+  //     })
+  // })
 
   const [animation, setAnimation] = useState(true);
   const [formData, setFormData] = useState({
@@ -44,7 +45,7 @@ function Form1({ ActvateAnimation }) {
     Longitude: "",
     Latitude: "",
   });
-  const isDataLoaded = useRef(false)
+  const isDataLoaded = useRef(false);
 
   const [typeDouar, setTypeDouar] = useState(1);
   let countEmptyField = 0;
@@ -57,7 +58,10 @@ function Form1({ ActvateAnimation }) {
     if (e.target.type !== "radio") {
       setFormData((formData) => ({
         ...formData,
-        [e.target.id]:isFinite(e.target.value) && e.target.value !== ''? parseInt(e.target.value) : e.target.value,
+        [e.target.id]:
+          isFinite(e.target.value) && e.target.value !== ""
+            ? parseInt(e.target.value)
+            : e.target.value,
       }));
     } else {
       setFormData((formData) => ({
@@ -83,9 +87,9 @@ function Form1({ ActvateAnimation }) {
       Douar: dataCollection.Douar || "",
       Longitude: dataCollection.Longitude || "",
       Latitude: dataCollection.Latitude || "",
-      Code_secteur: 1
+      Code_secteur: 1,
     });
-  },[dataCollection?.Code_commune]);
+  }, [dataCollection?.Code_commune]);
 
   useEffect(() => {
     Object.entries(formData).map((data, i) => {
@@ -103,7 +107,10 @@ function Form1({ ActvateAnimation }) {
     });
     console.log(countEmptyField);
     if (countEmptyField == 0) {
-      setDataCollection((dataCollection) => ({ ...dataCollection, ...formData }));
+      setDataCollection((dataCollection) => ({
+        ...dataCollection,
+        ...formData,
+      }));
       setIsFormFilled((isFormFilled) => (isFormFilled = true));
     } else {
       setIsFormFilled((isFormFilled) => (isFormFilled = false));
@@ -123,9 +130,8 @@ function Form1({ ActvateAnimation }) {
 
   return (
     <div
-      className={`${
-        animation ? "opacity-100" : "opacity-0"
-      } space-y-6 opacity-0 transition-all duration-500 ease-in`}
+      className={`${animation ? "opacity-100" : "opacity-0"
+        } space-y-6 opacity-0 transition-all duration-500 ease-in`}
     >
       <div className='space-y-2'>
         <h1 className='text-4xl font-semibold'>Localiser l’etablissement</h1>
@@ -146,7 +152,7 @@ function Form1({ ActvateAnimation }) {
               value={"Marrakech"}
               disabled
               className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300 disabled:border-fieldDrab-400 disabled:text-gray-500'
-              // onChange={handelChange}
+            // onChange={handelChange}
             ></input>
           </div>
           <div className='input-group flex flex-col'>
@@ -160,7 +166,7 @@ function Form1({ ActvateAnimation }) {
               value={"Chichaoua"}
               disabled
               className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300 disabled:border-fieldDrab-400 disabled:text-gray-500'
-              // onChange={handelChange}
+            // onChange={handelChange}
             ></input>
           </div>
           <div className='input-group flex flex-col'>
@@ -311,7 +317,8 @@ function Form1({ ActvateAnimation }) {
                 Longitude
               </label>
               <input
-                type='text'
+                type='number'
+                inputMode="decimal"
                 name='long'
                 id='Longitude'
                 value={formData.Longitude || ""}
@@ -324,7 +331,8 @@ function Form1({ ActvateAnimation }) {
                 Latitude
               </label>
               <input
-                type='text'
+                type='number'
+                inputMode="decimal"
                 name='Latitude'
                 id='Latitude'
                 value={formData.Latitude || ""}
@@ -382,7 +390,6 @@ function Form2({ ActvateAnimation }) {
         [e.target.name]: e.target.value,
       }));
     }
-
   };
 
   useEffect(() => {
@@ -412,7 +419,10 @@ function Form2({ ActvateAnimation }) {
     });
     // console.log(countEmptyField);
     if (countEmptyField == 0) {
-      setDataCollection((dataCollection) => ({ ...dataCollection, ...formData }));
+      setDataCollection((dataCollection) => ({
+        ...dataCollection,
+        ...formData,
+      }));
       setIsFormFilled((isFormFilled) => (isFormFilled = true));
     } else {
       setIsFormFilled((isFormFilled) => (isFormFilled = false));
@@ -421,9 +431,8 @@ function Form2({ ActvateAnimation }) {
 
   return (
     <div
-      className={`${
-        animation ? "opacity-100" : "opacity-0"
-      } space-y-6 opacity-0 transition-all duration-500 ease-in`}
+      className={`${animation ? "opacity-100" : "opacity-0"
+        } space-y-6 opacity-0 transition-all duration-500 ease-in`}
     >
       <div className='space-y-2'>
         <h1 className='text-4xl font-semibold'>
@@ -436,8 +445,8 @@ function Form2({ ActvateAnimation }) {
 
       <div className='fieldset grid max-w-2xl grid-cols-[repeat(auto-fit,_300px)] gap-y-8 gap-x-5'>
         <div className='input-group flex flex-col'>
-          <label htmlFor='Code_etab_edu' className='mb-1 text-sm'>
-            Code Etablisment
+          <label htmlFor='Code_etab_edu' className='CodeEtablissement mb-1 text-sm'>
+            Code Etablissement
           </label>
           <input
             type='text'
@@ -545,10 +554,10 @@ function Form2({ ActvateAnimation }) {
                   name='Fonctionne'
                   className='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                   onChange={handelChange}
-                  // onClick={() =>
-                  //   (transportExists.current.transport =
-                  //     !transportExists.current.transport)
-                  // }
+                // onClick={() =>
+                //   (transportExists.current.transport =
+                //     !transportExists.current.transport)
+                // }
                 />
                 Oui
               </label>
@@ -566,10 +575,10 @@ function Form2({ ActvateAnimation }) {
                   name='Fonctionne'
                   className='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                   onChange={handelChange}
-                  // onClick={() =>
-                  //   (transportExists.current.transport =
-                  //     !transportExists.current.transport)
-                  // }
+                // onClick={() =>
+                //   (transportExists.current.transport =
+                //     !transportExists.current.transport)
+                // }
                 />
                 Non
               </label>
@@ -583,7 +592,8 @@ function Form2({ ActvateAnimation }) {
 
 //* Todo: third step of the form
 function Form3({ ActvateAnimation }) {
-  const { dataCollection, setDataCollection, setIsFormFilled, isFormFilled } = useContext(Data);
+  const { dataCollection, setDataCollection, setIsFormFilled, isFormFilled } =
+    useContext(Data);
 
   const [animation, setAnimation] = useState(false);
   const [formData, setFormData] = useState({
@@ -591,13 +601,13 @@ function Form3({ ActvateAnimation }) {
     Nbr_enseignant_f: "",
     Nbr_inscrit_g: "",
     Nbr_inscrit_f: "",
-    Existe_transport:"oui",
+    Existe_transport: "oui",
     Transport_g: "",
     Transport_f: "",
-    Existe_internat:"oui",
+    Existe_internat: "oui",
     Internat_g: "",
     Internat_f: "",
-    Existe_hebergement:"oui",
+    Existe_hebergement: "oui",
     Hebergement_g: "",
     Hebergement_f: "",
   });
@@ -616,7 +626,8 @@ function Form3({ ActvateAnimation }) {
       // if (e.target.type === "number") {
       setFormData((formData) => ({
         ...formData,
-        [e.target.id]: e.target.type === 'number'? e.target.valueAsNumber : e.target.value,
+        [e.target.id]:
+          e.target.type === "number" ? e.target.valueAsNumber : e.target.value,
       }));
     } else {
       setFormData((formData) => ({
@@ -628,24 +639,23 @@ function Form3({ ActvateAnimation }) {
     // check if the boolean property of the useRef that is selected in the input is false
     // intialise all property to a default value
     // update the state with the recent updated object
-
   };
 
   useEffect(() => {
     setFormData({
-  Nbr_enseignant_h: dataCollection.Nbr_enseignant_h||0,
-  Nbr_enseignant_f: dataCollection.Nbr_enseignant_f||0,
-  Nbr_inscrit_g: dataCollection.Nbr_inscrit_g||0,
-  Nbr_inscrit_f: dataCollection.Nbr_inscrit_f||0,
-  Existe_transport:dataCollection.Existe_transport||"oui",
-  Transport_g: dataCollection.Transport_g||0,
-  Transport_f: dataCollection.Transport_f||0,
-  Existe_internat:dataCollection.Existe_internat||"oui",
-  Internat_g: dataCollection.Internat_g||0,
-  Internat_f: dataCollection.Internat_f||0,
-  Existe_hebergement:dataCollection.Existe_hebergement||"oui",
-  Hebergement_g: dataCollection.Hebergement_g||0,
-  Hebergement_f: dataCollection.Hebergement_f||0,
+      Nbr_enseignant_h: dataCollection.Nbr_enseignant_h || 0,
+      Nbr_enseignant_f: dataCollection.Nbr_enseignant_f || 0,
+      Nbr_inscrit_g: dataCollection.Nbr_inscrit_g || 0,
+      Nbr_inscrit_f: dataCollection.Nbr_inscrit_f || 0,
+      Existe_transport: dataCollection.Existe_transport || "oui",
+      Transport_g: dataCollection.Transport_g || 0,
+      Transport_f: dataCollection.Transport_f || 0,
+      Existe_internat: dataCollection.Existe_internat || "oui",
+      Internat_g: dataCollection.Internat_g || 0,
+      Internat_f: dataCollection.Internat_f || 0,
+      Existe_hebergement: dataCollection.Existe_hebergement || "oui",
+      Hebergement_g: dataCollection.Hebergement_g || 0,
+      Hebergement_f: dataCollection.Hebergement_f || 0,
     });
   }, []);
 
@@ -653,11 +663,15 @@ function Form3({ ActvateAnimation }) {
   useEffect(() => {
     Object.entries(formData).map((data, i) => {
       if (i > i - 1) {
-        if (data[1] === 'non') {
-          countEmptyField -= 2
+        if (data[1] === "non") {
+          countEmptyField -= 2;
         }
-        if (data[1] === 'oui' && (Object.entries(formData)[i +1][1] === 0 || Object.entries(formData)[i +2][1] === 0)) {
-          countEmptyField -= 1
+        if (
+          data[1] === "oui" &&
+          (Object.entries(formData)[i + 1][1] === 0 ||
+            Object.entries(formData)[i + 2][1] === 0)
+        ) {
+          countEmptyField -= 1;
         }
         if (data[1] === 0) {
           countEmptyField += 1;
@@ -668,7 +682,10 @@ function Form3({ ActvateAnimation }) {
     });
     // console.log(countEmptyField);
     if (countEmptyField == 0) {
-      setDataCollection((dataCollection) => ({ ...dataCollection, ...formData }));
+      setDataCollection((dataCollection) => ({
+        ...dataCollection,
+        ...formData,
+      }));
       setIsFormFilled((isFormFilled) => (isFormFilled = true));
     } else {
       setIsFormFilled((isFormFilled) => (isFormFilled = false));
@@ -676,23 +693,30 @@ function Form3({ ActvateAnimation }) {
   }, [formData]);
 
   useEffect(() => {
-
-        setFormData((formData) => (
-          formData.Existe_transport === 'non'?{...formData,Transport_g: 0, Transport_f: 0}: {...formData}
-        ))
-        setFormData((formData) => (
-          formData.Existe_internat === 'non'?{...formData,Internat_g: 0, Internat_f: 0}: {...formData}
-        ))
-        setFormData((formData) => (
-          formData.Existe_hebergement === 'non'?{...formData,Hebergement_g: 0, Hebergement_f: 0}: {...formData}
-        ))
-
-  },[formData.Existe_transport, formData.Existe_internat, formData.Existe_hebergement])
+    setFormData((formData) =>
+      formData.Existe_transport === "non"
+        ? { ...formData, Transport_g: 0, Transport_f: 0 }
+        : { ...formData }
+    );
+    setFormData((formData) =>
+      formData.Existe_internat === "non"
+        ? { ...formData, Internat_g: 0, Internat_f: 0 }
+        : { ...formData }
+    );
+    setFormData((formData) =>
+      formData.Existe_hebergement === "non"
+        ? { ...formData, Hebergement_g: 0, Hebergement_f: 0 }
+        : { ...formData }
+    );
+  }, [
+    formData.Existe_transport,
+    formData.Existe_internat,
+    formData.Existe_hebergement,
+  ]);
   return (
     <div
-      className={`${
-        animation ? "opacity-100" : "opacity-0"
-      } space-y-6 opacity-0 transition-all duration-500 ease-in`}
+      className={`${animation ? "opacity-100" : "opacity-0"
+        } space-y-6 opacity-0 transition-all duration-500 ease-in`}
     >
       <div className='space-y-2'>
         <h1 className='text-4xl font-semibold'>Localiser l’etablissement</h1>
@@ -779,7 +803,7 @@ function Form3({ ActvateAnimation }) {
                     id='transport1'
                     type='radio'
                     value='oui'
-                    checked={formData.Existe_transport === 'oui'&&true}
+                    checked={formData.Existe_transport === "oui" && true}
                     name='Existe_transport'
                     className='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                     onChange={handelChange}
@@ -797,7 +821,7 @@ function Form3({ ActvateAnimation }) {
                     name='Existe_transport'
                     type='radio'
                     value='non'
-                    checked={formData.Existe_transport === 'non'&&true}
+                    checked={formData.Existe_transport === "non" && true}
                     className='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                     onChange={handelChange}
                   />
@@ -816,7 +840,7 @@ function Form3({ ActvateAnimation }) {
               name='Transport_g'
               id='Transport_g'
               value={formData.Transport_g}
-              disabled={formData.Existe_transport !== 'oui' && true}
+              disabled={formData.Existe_transport !== "oui" && true}
               className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300 disabled:border-fieldDrab-400 disabled:text-gray-500'
               onChange={handelChange}
             />
@@ -831,7 +855,7 @@ function Form3({ ActvateAnimation }) {
               name='Transport_f'
               id='Transport_f'
               value={formData.Transport_f}
-              disabled={formData.Existe_transport !== 'oui' && true}
+              disabled={formData.Existe_transport !== "oui" && true}
               className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300 disabled:border-fieldDrab-400 disabled:text-gray-500'
               onChange={handelChange}
             />
@@ -854,7 +878,7 @@ function Form3({ ActvateAnimation }) {
                     id='internat1'
                     type='radio'
                     value='oui'
-                    checked={formData.Existe_internat === 'oui'&&true}
+                    checked={formData.Existe_internat === "oui" && true}
                     name='Existe_internat'
                     className='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                     onChange={handelChange}
@@ -871,7 +895,7 @@ function Form3({ ActvateAnimation }) {
                     id='internat2'
                     type='radio'
                     value='non'
-                    checked={formData.Existe_internat === 'non'&&true}
+                    checked={formData.Existe_internat === "non" && true}
                     name='Existe_internat'
                     className='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                     onChange={handelChange}
@@ -891,7 +915,7 @@ function Form3({ ActvateAnimation }) {
               name='Internat_g'
               id='Internat_g'
               value={formData.Internat_g}
-              disabled={formData.Existe_internat !== 'oui' && true}
+              disabled={formData.Existe_internat !== "oui" && true}
               className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300 disabled:border-fieldDrab-400 disabled:text-gray-500'
               onChange={handelChange}
             />
@@ -906,7 +930,7 @@ function Form3({ ActvateAnimation }) {
               name='Internat_f'
               id='Internat_f'
               value={formData.Internat_f}
-              disabled={formData.Existe_internat !== 'oui' && true}
+              disabled={formData.Existe_internat !== "oui" && true}
               className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300 disabled:border-fieldDrab-400 disabled:text-gray-500'
               onChange={handelChange}
             />
@@ -929,7 +953,7 @@ function Form3({ ActvateAnimation }) {
                     id='hebergement1'
                     type='radio'
                     value='oui'
-                    checked={formData.Existe_hebergement === 'oui'&&true}
+                    checked={formData.Existe_hebergement === "oui" && true}
                     name='Existe_hebergement'
                     className='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                     onChange={handelChange}
@@ -946,7 +970,7 @@ function Form3({ ActvateAnimation }) {
                     id='hebergement2'
                     type='radio'
                     value='non'
-                    checked={formData.Existe_hebergement === 'non'&&true}
+                    checked={formData.Existe_hebergement === "non" && true}
                     name='Existe_hebergement'
                     className='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
                     onChange={handelChange}
@@ -966,7 +990,7 @@ function Form3({ ActvateAnimation }) {
               name='Hebergement_g'
               id='Hebergement_g'
               value={formData.Hebergement_g}
-              disabled={formData.Existe_hebergement !== 'oui' && true}
+              disabled={formData.Existe_hebergement !== "oui" && true}
               className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300 disabled:border-fieldDrab-400 disabled:text-gray-500'
               onChange={handelChange}
             />
@@ -981,7 +1005,7 @@ function Form3({ ActvateAnimation }) {
               name='Hebergement_f'
               id='Hebergement_f'
               value={formData.Hebergement_f}
-              disabled={formData.Existe_hebergement !== 'oui' && true}
+              disabled={formData.Existe_hebergement !== "oui" && true}
               className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300 disabled:border-fieldDrab-400 disabled:text-gray-500'
               onChange={handelChange}
             />
@@ -994,10 +1018,13 @@ function Form3({ ActvateAnimation }) {
 
 //* Todo: forth step of the form
 function Form4({ ActvateAnimation }) {
-  const { dataCollection, setDataCollection, setIsFormFilled, isFormFilled } = useContext(Data);
+  const { dataCollection, setDataCollection, setIsFormFilled, isFormFilled } =
+    useContext(Data);
 
   const [animation, setAnimation] = useState(false);
-  const [checkedSecteurEtab, setCheckedSecteurEtab] = useState({Secteur_etab: 0});
+  const [checkedSecteurEtab, setCheckedSecteurEtab] = useState({
+    Secteur_etab: 0,
+  });
   // const [checkedNiveauEdu, setCheckedNiveauEdu] = useState({ Nature_etab: [] });
   const [checkedNiveauEdu, setCheckedNiveauEdu] = useState({ Nature_etab: 0 });
 
@@ -1007,33 +1034,41 @@ function Form4({ ActvateAnimation }) {
     setAnimation("true");
   }, [ActvateAnimation]);
 
-    // check if the boolean property of the useRef that is selected in the input is false
-    // intialise all property to a default value
-    // update the state with the recent updated object
+  // check if the boolean property of the useRef that is selected in the input is false
+  // intialise all property to a default value
+  // update the state with the recent updated object
 
   useEffect(() => {
     setCheckedSecteurEtab((prev) => ({
-        ...prev, Secteur_etab:dataCollection.Secteur_etab|| ''
-    }))
+      ...prev,
+      Secteur_etab: dataCollection.Secteur_etab || "",
+    }));
 
     setCheckedNiveauEdu((prev) => ({
-        ...prev, Nature_etab:dataCollection.Nature_etab|| ''
-    }))
-    
-    // setCheckedNiveauEdu((prev) => ({ Nature_etab: dataCollection?.Nature_etab?.split(',') || [] }))
+      ...prev,
+      Nature_etab: dataCollection.Nature_etab || "",
+    }));
 
+    // setCheckedNiveauEdu((prev) => ({ Nature_etab: dataCollection?.Nature_etab?.split(',') || [] }))
   }, []);
 
   // update data in the context
   useEffect(() => {
-    if (checkedSecteurEtab.Secteur_etab !== '' && checkedNiveauEdu.Nature_etab !== '') {
-      setDataCollection((dataCollection) => ({ ...dataCollection, ...checkedSecteurEtab, ...checkedNiveauEdu }));
+    if (
+      checkedSecteurEtab.Secteur_etab !== "" &&
+      checkedNiveauEdu.Nature_etab !== ""
+    ) {
+      setDataCollection((dataCollection) => ({
+        ...dataCollection,
+        ...checkedSecteurEtab,
+        ...checkedNiveauEdu,
+      }));
       setIsFormFilled((isFormFilled) => (isFormFilled = true));
     } else {
       setIsFormFilled((isFormFilled) => (isFormFilled = false));
     }
     // console.log(checkedNiveauEdu.Nature_etab[0] !== undefined);
-    
+
     // console.log(Public.current.id == checkedSecteurEtab.Secteur_etab);
   }, [checkedSecteurEtab, checkedNiveauEdu]);
 
@@ -1051,72 +1086,136 @@ function Form4({ ActvateAnimation }) {
   // }
 
   const handelChangeSecteur = (e) => {
-    setCheckedSecteurEtab(({ [e.target.name]: parseInt(e.target.value) }))
-  }
+    setCheckedSecteurEtab({ [e.target.name]: parseInt(e.target.value) });
+  };
   const handelChangeNature = (e) => {
-    setCheckedNiveauEdu(({ [e.target.name]: parseInt(e.target.value) }))
-  }
+    setCheckedNiveauEdu({ [e.target.name]: parseInt(e.target.value) });
+  };
 
   return (
     <div
-      className={`${
-        animation ? "opacity-100" : "opacity-0"
-      } space-y-6 opacity-0 transition-all duration-500 ease-in`}
+      className={`${animation ? "opacity-100" : "opacity-0"
+        } space-y-6 opacity-0 transition-all duration-500 ease-in`}
     >
       {/* {console.log(CheckForSelectedSecteur())} */}
 
       <div className='space-y-2'>
-        <h1 className='text-4xl font-semibold'>Choisir le secteur et nature d'etablissement</h1>
+        <h1 className='text-4xl font-semibold'>
+          Choisir le secteur et nature d'etablissement
+        </h1>
         <h3 className='text-base'>
           veuillez saisir tout les information sous-dessous
         </h3>
       </div>
-        {/* grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 */}
-        <div>
-          <p className='my-6 w-full max-w-xs text-lg'>
-            Sélectionner le secteur d’etablissement
-          </p>
-          <div className='secteur mt-5 grid w-full grid-cols-[repeat(auto-fit,_300px)] gap-6'>
+      {/* grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 */}
+      <div>
+        <p className='my-6 w-full max-w-xs text-lg'>
+          Sélectionner le secteur d’etablissement
+        </p>
+        <div className='secteur mt-5 grid w-full grid-cols-[repeat(auto-fit,_300px)] gap-6'>
           {/* <div className="secteur flex flex-wrap gap-6 mt-5"> */}
-          <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Public' name='Secteur_etab' value={1} className="hidden peer" checked={checkedSecteurEtab?.Secteur_etab === 1 && true || false} onChange={handelChangeSecteur} />
-              <label htmlFor='Public' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    Public
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='radio'
+              id='Public'
+              name='Secteur_etab'
+              value={1}
+              className='peer hidden'
+              checked={
+                (checkedSecteurEtab?.Secteur_etab === 1 && true) || false
+              }
+              onChange={handelChangeSecteur}
+            />
+            <label
+              htmlFor='Public'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Public
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-            <input type="radio" id='Prive' name='Secteur_etab' value={2} className="hidden peer" checked={checkedSecteurEtab?.Secteur_etab === 2 && true || false} onChange={handelChangeSecteur} />
-              <label htmlFor='Prive' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    Privé
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='radio'
+              id='Prive'
+              name='Secteur_etab'
+              value={2}
+              className='peer hidden'
+              checked={
+                (checkedSecteurEtab?.Secteur_etab === 2 && true) || false
+              }
+              onChange={handelChangeSecteur}
+            />
+            <label
+              htmlFor='Prive'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Privé
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-            <input type="radio" id='Traditionnel' name='Secteur_etab' value={3} className="hidden peer" checked={checkedSecteurEtab?.Secteur_etab === 3 && true || false} onChange={handelChangeSecteur} />
-              <label htmlFor='Traditionnel' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    Traditionnel
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='radio'
+              id='Traditionnel'
+              name='Secteur_etab'
+              value={3}
+              className='peer hidden'
+              checked={
+                (checkedSecteurEtab?.Secteur_etab === 3 && true) || false
+              }
+              onChange={handelChangeSecteur}
+            />
+            <label
+              htmlFor='Traditionnel'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Traditionnel
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Autonome' name='Secteur_etab' value={4} className="hidden peer" checked={checkedSecteurEtab?.Secteur_etab === 4 && true || false} onChange={handelChangeSecteur} />
-              <label htmlFor='Autonome' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    Autonome
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='radio'
+              id='Autonome'
+              name='Secteur_etab'
+              value={4}
+              className='peer hidden'
+              checked={
+                (checkedSecteurEtab?.Secteur_etab === 4 && true) || false
+              }
+              onChange={handelChangeSecteur}
+            />
+            <label
+              htmlFor='Autonome'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Autonome
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Communautaire' name='Secteur_etab' value={5} className="hidden peer" checked={checkedSecteurEtab?.Secteur_etab === 5 && true || false} onChange={handelChangeSecteur} />
-              <label htmlFor='Communautaire' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    Communautaire
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='radio'
+              id='Communautaire'
+              name='Secteur_etab'
+              value={5}
+              className='peer hidden'
+              checked={
+                (checkedSecteurEtab?.Secteur_etab === 5 && true) || false
+              }
+              onChange={handelChangeSecteur}
+            />
+            <label
+              htmlFor='Communautaire'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Communautaire
+            </label>
           </span>
-            
-          </div>
         </div>
-        <div>
-          <p className='my-6 w-full max-w-xs text-lg'>
-            Sélectionner le niveau d’education
-          </p>
+      </div>
+      <div>
+        <p className='my-6 w-full max-w-xs text-lg'>
+          Sélectionner le niveau d’education
+        </p>
         <div className='nature mt-5 grid w-full grid-cols-[repeat(auto-fit,_300px)] gap-6'>
-          
           {/* <span className="input-group flex justify-center items-center">
             <input type="checkbox" id='Creche' name='Nature_etab' value='La crèche' className="hidden peer" checked={checkedNiveauEdu?.Nature_etab?.find((value) => value === 'La crèche')&& true || false} onChange={handelChangeNature} />
               <label htmlFor='Creche' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
@@ -1147,44 +1246,92 @@ function Form4({ ActvateAnimation }) {
                     Lycée
               </label>
           </span> */}
-          <span className="input-group flex justify-center items-center">
-            <input type="checkbox" id='Creche' name='Nature_etab' value={1} className="hidden peer" checked={checkedNiveauEdu?.Nature_etab === 1 && true || false} onChange={handelChangeNature} />
-              <label htmlFor='Creche' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    La crèche
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='checkbox'
+              id='Creche'
+              name='Nature_etab'
+              value={1}
+              className='peer hidden'
+              checked={(checkedNiveauEdu?.Nature_etab === 1 && true) || false}
+              onChange={handelChangeNature}
+            />
+            <label
+              htmlFor='Creche'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              La crèche
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-            <input type="checkbox" id='Préscolaire' name='Nature_etab' value={2} className="hidden peer" checked={checkedNiveauEdu?.Nature_etab === 2 && true || false} onChange={handelChangeNature} />
-              <label htmlFor='Préscolaire' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                Préscolaire
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='checkbox'
+              id='Préscolaire'
+              name='Nature_etab'
+              value={2}
+              className='peer hidden'
+              checked={(checkedNiveauEdu?.Nature_etab === 2 && true) || false}
+              onChange={handelChangeNature}
+            />
+            <label
+              htmlFor='Préscolaire'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Préscolaire
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-            <input type="checkbox" id='sec_collegial' name='Nature_etab' value={3} className="hidden peer" checked={checkedNiveauEdu?.Nature_etab === 3 && true || false} onChange={handelChangeNature} />
-              <label htmlFor='sec_collegial' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                Secondaire collégial
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='checkbox'
+              id='sec_collegial'
+              name='Nature_etab'
+              value={3}
+              className='peer hidden'
+              checked={(checkedNiveauEdu?.Nature_etab === 3 && true) || false}
+              onChange={handelChangeNature}
+            />
+            <label
+              htmlFor='sec_collegial'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Secondaire collégial
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-            <input type="checkbox" id='sec_qualifiant' name='Nature_etab' value={4} className="hidden peer" checked={checkedNiveauEdu?.Nature_etab === 4 && true || false} onChange={handelChangeNature} />
-              <label htmlFor='sec_qualifiant' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                Secondaire qualifiant
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='checkbox'
+              id='sec_qualifiant'
+              name='Nature_etab'
+              value={4}
+              className='peer hidden'
+              checked={(checkedNiveauEdu?.Nature_etab === 4 && true) || false}
+              onChange={handelChangeNature}
+            />
+            <label
+              htmlFor='sec_qualifiant'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Secondaire qualifiant
+            </label>
           </span>
-            </div>
         </div>
-      
+      </div>
     </div>
   );
 }
 
 //* Todo: fifth step of the form
 function Form5({ ActvateAnimation }) {
-  const { dataCollection, setDataCollection, setIsFormFilled, isFormFilled } = useContext(Data);
+  const { dataCollection, setDataCollection, setIsFormFilled, isFormFilled } =
+    useContext(Data);
 
   const [animation, setAnimation] = useState(false);
-  const [checkedTypeAttachement, setCheckedTypeAttachement] = useState({Categorie_etab: 1});
-  const [checkedTypeEnseignement, setCheckedTypeEnseignement] = useState({ Type_etab: '' });
+  const [checkedTypeAttachement, setCheckedTypeAttachement] = useState({
+    Categorie_etab: 1,
+  });
+  const [checkedTypeEnseignement, setCheckedTypeEnseignement] = useState({
+    Type_etab: "",
+  });
 
   let newState;
 
@@ -1192,33 +1339,40 @@ function Form5({ ActvateAnimation }) {
     setAnimation("true");
   }, [ActvateAnimation]);
 
-    // check if the boolean property of the useRef that is selected in the input is false
-    // intialise all property to a default value
-    // update the state with the recent updated object
+  // check if the boolean property of the useRef that is selected in the input is false
+  // intialise all property to a default value
+  // update the state with the recent updated object
 
   useEffect(() => {
     setCheckedTypeAttachement((prev) => ({
-        ...prev, Categorie_etab:dataCollection.Categorie_etab|| 1
-    }))
+      ...prev,
+      Categorie_etab: dataCollection.Categorie_etab || 1,
+    }));
     setCheckedTypeEnseignement((prev) => ({
-        ...prev, Type_etab:dataCollection.Type_etab|| ''
-    }))
+      ...prev,
+      Type_etab: dataCollection.Type_etab || "",
+    }));
 
     // setCheckedTypeEnseignement((prev) =>({Type_etab: dataCollection?.Type_etab?.split(',')||[]}))
   }, []);
 
-
   // update data in the context
   useEffect(() => {
-
-    if (checkedTypeAttachement.Categorie_etab !== '' && checkedTypeEnseignement.Type_etab !== '') {
+    if (
+      checkedTypeAttachement.Categorie_etab !== "" &&
+      checkedTypeEnseignement.Type_etab !== ""
+    ) {
       // setParseType((parse) => ({Type:checkedTypeEnseignement.Type_etab.toString()}))
-      setDataCollection((dataCollection) => ({ ...dataCollection, ...checkedTypeAttachement, ...checkedTypeEnseignement}));
-      setIsFormFilled((isFormFilled) => (isFormFilled =true));
+      setDataCollection((dataCollection) => ({
+        ...dataCollection,
+        ...checkedTypeAttachement,
+        ...checkedTypeEnseignement,
+      }));
+      setIsFormFilled((isFormFilled) => (isFormFilled = true));
     } else {
       setIsFormFilled((isFormFilled) => (isFormFilled = false));
     }
-    
+
     // console.log(Public.current.id == checkedTypeAttachement.Categorie_etab);
   }, [checkedTypeAttachement, checkedTypeEnseignement]);
 
@@ -1235,124 +1389,271 @@ function Form5({ ActvateAnimation }) {
   // }
 
   const handelChangeCategorie = (e) => {
-    setCheckedTypeAttachement(({ [e.target.name]: parseInt(e.target.value) }))
-  }
+    setCheckedTypeAttachement({ [e.target.name]: parseInt(e.target.value) });
+  };
   const handelChangeType = (e) => {
-    setCheckedTypeEnseignement(({ [e.target.name]: parseInt(e.target.value) }))
-  }
+    setCheckedTypeEnseignement({ [e.target.name]: parseInt(e.target.value) });
+  };
 
   return (
     <div
-      className={`${
-        animation ? "opacity-100" : "opacity-0"
-      } space-y-6 opacity-0 transition-all duration-500 ease-in`}
+      className={`${animation ? "opacity-100" : "opacity-0"
+        } space-y-6 opacity-0 transition-all duration-500 ease-in`}
     >
       {/* {console.log(CheckForSelectedSecteur())} */}
 
       <div className='space-y-2'>
-        <h1 className='text-4xl font-semibold'>Choisir le catégorie et le type d'attachement d’etablissement</h1>
+        <h1 className='text-4xl font-semibold'>
+          Choisir le catégorie et le type d'attachement d’etablissement
+        </h1>
         <h3 className='text-base'>
           veuillez saisir tout les information sous-dessous
         </h3>
       </div>
-        {/* grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 */}
-        <div>
-          <p className='my-6 w-full max-w-xs text-lg'>
+      {/* grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 */}
+      <div>
+        <p className='my-6 w-full max-w-xs text-lg'>
           Sélectionner le type d'attachement d’etablissement
-          </p>
-          <div className='secteur mt-5 grid w-full grid-cols-[repeat(auto-fit,_300px)] gap-6'>
+        </p>
+        <div className='secteur mt-5 grid w-full grid-cols-[repeat(auto-fit,_300px)] gap-6'>
           {/* <div className="secteur flex flex-wrap gap-6 mt-5"> */}
-          <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Independent' name='Categorie_etab' value={1} className="hidden peer" checked={checkedTypeAttachement?.Categorie_etab === 1 && true || false} onChange={handelChangeCategorie} />
-              <label htmlFor='Independent' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    Independent 
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='radio'
+              id='Independent'
+              name='Categorie_etab'
+              value={1}
+              className='peer hidden'
+              checked={
+                (checkedTypeAttachement?.Categorie_etab === 1 && true) || false
+              }
+              onChange={handelChangeCategorie}
+            />
+            <label
+              htmlFor='Independent'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Independent
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Ecole_mere' name='Categorie_etab' value={2} className="hidden peer" checked={checkedTypeAttachement?.Categorie_etab === 2 && true || false} onChange={handelChangeCategorie} />
-              <label htmlFor='Ecole_mere' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    Ecole mere
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='radio'
+              id='Ecole_mere'
+              name='Categorie_etab'
+              value={2}
+              className='peer hidden'
+              checked={
+                (checkedTypeAttachement?.Categorie_etab === 2 && true) || false
+              }
+              onChange={handelChangeCategorie}
+            />
+            <label
+              htmlFor='Ecole_mere'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Ecole mere
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-              <input type="radio" id='EcoleSatellite' name='Categorie_etab' value={3} className="hidden peer" checked={checkedTypeAttachement?.Categorie_etab === 3 && true || false} onChange={handelChangeCategorie} />
-              <label htmlFor='EcoleSatellite' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    Ecole Satellite 
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='radio'
+              id='EcoleSatellite'
+              name='Categorie_etab'
+              value={3}
+              className='peer hidden'
+              checked={
+                (checkedTypeAttachement?.Categorie_etab === 3 && true) || false
+              }
+              onChange={handelChangeCategorie}
+            />
+            <label
+              htmlFor='EcoleSatellite'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Ecole Satellite
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-              <input type="radio" id='Principale' name='Categorie_etab' value={4} className="hidden peer" checked={checkedTypeAttachement?.Categorie_etab === 4 && true || false} onChange={handelChangeCategorie} />
-              <label htmlFor='Principale' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    Principale
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='radio'
+              id='Principale'
+              name='Categorie_etab'
+              value={4}
+              className='peer hidden'
+              checked={
+                (checkedTypeAttachement?.Categorie_etab === 4 && true) || false
+              }
+              onChange={handelChangeCategorie}
+            />
+            <label
+              htmlFor='Principale'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Principale
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-            <input type="radio" id='Annexe' name='Categorie_etab' value={5} className="hidden peer" checked={checkedTypeAttachement?.Categorie_etab === 5 && true || false} onChange={handelChangeCategorie} />
-              <label htmlFor='Annexe' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    Annexe
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='radio'
+              id='Annexe'
+              name='Categorie_etab'
+              value={5}
+              className='peer hidden'
+              checked={
+                (checkedTypeAttachement?.Categorie_etab === 5 && true) || false
+              }
+              onChange={handelChangeCategorie}
+            />
+            <label
+              htmlFor='Annexe'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Annexe
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-              <input type="radio" id='RattacheMosque' name='Categorie_etab' value={6} className="hidden peer" checked={checkedTypeAttachement?.Categorie_etab === 6 && true || false} onChange={handelChangeCategorie} />
-              <label htmlFor='RattacheMosque' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    Rattaché a une mosque
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='radio'
+              id='RattacheMosque'
+              name='Categorie_etab'
+              value={6}
+              className='peer hidden'
+              checked={
+                (checkedTypeAttachement?.Categorie_etab === 6 && true) || false
+              }
+              onChange={handelChangeCategorie}
+            />
+            <label
+              htmlFor='RattacheMosque'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Rattaché a une mosque
+            </label>
           </span>
-            
-          </div>
         </div>
-        <div>
-          <p className='my-6 w-full max-w-xs text-lg'>
+      </div>
+      <div>
+        <p className='my-6 w-full max-w-xs text-lg'>
           Sélectionner le type d'enseignement d’etablissement
-          </p>
+        </p>
         <div className='nature mt-5 grid w-full grid-cols-[repeat(auto-fit,_300px)] gap-6'>
-          
-          <span className="input-group flex justify-center items-center">
-            <input type="checkbox" id='General' name='Type_etab' value={1} className="hidden peer" checked={checkedTypeEnseignement?.Type_etab === 1 && true || false} onChange={handelChangeType} />
-              <label htmlFor='General' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    General
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='checkbox'
+              id='General'
+              name='Type_etab'
+              value={1}
+              className='peer hidden'
+              checked={
+                (checkedTypeEnseignement?.Type_etab === 1 && true) || false
+              }
+              onChange={handelChangeType}
+            />
+            <label
+              htmlFor='General'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              General
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-              <input type="checkbox" id='Technique' name='Type_etab' value={2} className="hidden peer" checked={checkedTypeEnseignement?.Type_etab === 2 && true || false} onChange={handelChangeType} />
-              <label htmlFor='Technique' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    Technique
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='checkbox'
+              id='Technique'
+              name='Type_etab'
+              value={2}
+              className='peer hidden'
+              checked={
+                (checkedTypeEnseignement?.Type_etab === 2 && true) || false
+              }
+              onChange={handelChangeType}
+            />
+            <label
+              htmlFor='Technique'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Technique
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-              <input type="checkbox" id='Agriculture' name='Type_etab' value={3} className="hidden peer" checked={checkedTypeEnseignement?.Type_etab === 3 && true || false} onChange={handelChangeType} />
-              <label htmlFor='Agriculture' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    Agriculture
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='checkbox'
+              id='Agriculture'
+              name='Type_etab'
+              value={3}
+              className='peer hidden'
+              checked={
+                (checkedTypeEnseignement?.Type_etab === 3 && true) || false
+              }
+              onChange={handelChangeType}
+            />
+            <label
+              htmlFor='Agriculture'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Agriculture
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-              <input type="checkbox" id='Assil' name='Type_etab' value={4} className="hidden peer" checked={checkedTypeEnseignement?.Type_etab === 4 && true || false} onChange={handelChangeType} />
-              <label htmlFor='Assil' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    Assil
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='checkbox'
+              id='Assil'
+              name='Type_etab'
+              value={4}
+              className='peer hidden'
+              checked={
+                (checkedTypeEnseignement?.Type_etab === 4 && true) || false
+              }
+              onChange={handelChangeType}
+            />
+            <label
+              htmlFor='Assil'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Assil
+            </label>
           </span>
-          <span className="input-group flex justify-center items-center">
-              <input type="checkbox" id='Attik' name='Type_etab' value={5} className="hidden peer" checked={checkedTypeEnseignement?.Type_etab === 5 && true || false} onChange={handelChangeType} />
-              <label htmlFor='Attik' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">                           
-                    Attik
-              </label>
+          <span className='input-group flex items-center justify-center'>
+            <input
+              type='checkbox'
+              id='Attik'
+              name='Type_etab'
+              value={5}
+              className='peer hidden'
+              checked={
+                (checkedTypeEnseignement?.Type_etab === 5 && true) || false
+              }
+              onChange={handelChangeType}
+            />
+            <label
+              htmlFor='Attik'
+              className='inline-flex h-full w-full items-center justify-center rounded-md bg-[#F9F0D6] px-12 py-3 text-center text-black peer-checked:bg-fieldDrab-500 peer-checked:text-white'
+            >
+              Attik
+            </label>
           </span>
-            </div>
         </div>
-      
+      </div>
     </div>
   );
 }
 
 export default function EduUpdate() {
   let { currentStep, setCurrentStep, stepsNumber } = useContext(realTimeStep);
-  const {user,authTokens,logoutUser} = useContext(AuthContext)
+  const { user, authTokens, logoutUser } = useContext(AuthContext);
   const [dataCollection, setDataCollection] = useState({});
   const [isFormFilled, setIsFormFilled] = useState(false);
-  const {id} = useParams()
+  const [validatePopup, setValidatePopup] = useState(false)
+  const { id } = useParams();
 
-  let value = { dataCollection, setDataCollection, isFormFilled, setIsFormFilled };
-  const navigate = useNavigate()
+  let value = {
+    dataCollection,
+    setDataCollection,
+    isFormFilled,
+    setIsFormFilled,
+  };
+  const navigate = useNavigate();
 
   // this function take a direction as parameter
   // and decide the direction the form will take
@@ -1364,12 +1665,13 @@ export default function EduUpdate() {
           ? currentStep + 1
           : currentStep
         : currentStep > 0
-        ? currentStep - 1
-        : currentStep
+          ? currentStep - 1
+          : currentStep
     );
     // back to top when step change
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
 
   useEffect(() => {
     window.onbeforeunload = function () {
@@ -1378,7 +1680,7 @@ export default function EduUpdate() {
   }, []);
 
   // check for the step and display the proper form step
-  
+
   const showForm = () => {
     switch (currentStep) {
       case 0:
@@ -1414,96 +1716,163 @@ export default function EduUpdate() {
     }
   };
 
-  const handelSubmit = async (e) => {
-    e.preventDefault();
-        let response = await fetch(`http://127.0.0.1:8000/api/edu/create/`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                // 'Authorization': 'Bearer ' + String(authTokens?.access)
-            },
-            body: JSON.stringify(dataCollection)
-        });
-        if (response.status === 200) {
-            navigate('/list-education')
-            console.log(dataCollection);
-        }
+  const handelValidation = (action) => {
+    if (action === 'submit') {
+      handelSubmit()
+    } else {
+      setValidatePopup(false)
+      formSwitchBehavior("backward")
+    }
   }
+
+  const handelSubmit = async () => {
+      let response = await fetch(`http://127.0.0.1:8000/api/edu/${id}/update/`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          'Authorization': 'Bearer ' + String(authTokens?.access)
+        },
+        body: JSON.stringify(dataCollection),
+      });
+      if (response.status === 200) {
+        navigate("/education");
+        // console.log(dataCollection);
+      }
+
+  };
+
+
 
   useEffect(() => {
     Promise.all([
       fetch(`http://127.0.0.1:8000/api/edu/${id}/`, {
-          method: 'GET',
-          headers: {
-              'Content-Type': 'application/json',
-              // 'Authorization': 'Bearer ' + String(authTokens.access)
-          },
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          'Authorization': 'Bearer ' + String(authTokens.access)
+        },
       }),
       fetch(`http://127.0.0.1:8000/api/secteurs/`, {
-      method: 'GET',
-      headers: {
-          'Content-Type': 'application/json',
-          // 'Authorization': 'Bearer ' + String(authTokens.access)
-      },
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          'Authorization': 'Bearer ' + String(authTokens.access)
+        },
       }),
       fetch(`http://127.0.0.1:8000/api/nature/`, {
-      method: 'GET',
-      headers: {
-          'Content-Type': 'application/json',
-          // 'Authorization': 'Bearer ' + String(authTokens.access)
-      },
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          'Authorization': 'Bearer ' + String(authTokens.access)
+        },
       }),
       fetch(`http://127.0.0.1:8000/api/secetub/`, {
-          method: 'GET',
-          headers: {
-              'Content-Type': 'application/json',
-              // 'Authorization': 'Bearer ' + String(authTokens.access)
-          },
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          'Authorization': 'Bearer ' + String(authTokens.access)
+        },
       }),
       fetch(`http://127.0.0.1:8000/api/categorie/`, {
-      method: 'GET',
-      headers: {
-          'Content-Type': 'application/json',
-          // 'Authorization': 'Bearer ' + String(authTokens.access)
-      },
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          'Authorization': 'Bearer ' + String(authTokens.access)
+        },
       }),
       fetch(`http://127.0.0.1:8000/api/type/`, {
-      method: 'GET',
-      headers: {
-          'Content-Type': 'application/json',
-          // 'Authorization': 'Bearer ' + String(authTokens.access)
-      },
-      })
-  ])
-  .then(([dataEdu, datasecteurs, datanature, datasecetub, datacategorie, datatype]) => {
-      return Promise.all([dataEdu.json(), datasecteurs.json(), datanature.json(), datasecetub.json(), datacategorie.json(), datatype.json()])
-  }).then(([dataEdu, datasecteurs, datanature, datasecetub, datacategorie, datatype]) => {
-    setDataCollection(({...dataEdu, ...datasecteurs, ...datanature, ...datasecetub, ...datacategorie, ...datatype}))
-  }).catch(error => console.log('Your error: '+error))
-
-  },[])
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          'Authorization': 'Bearer ' + String(authTokens.access)
+        },
+      }),
+    ])
+      .then(
+        ([
+          dataEdu,
+          datasecteurs,
+          datanature,
+          datasecetub,
+          datacategorie,
+          datatype,
+        ]) => {
+          return Promise.all([
+            dataEdu.json(),
+            datasecteurs.json(),
+            datanature.json(),
+            datasecetub.json(),
+            datacategorie.json(),
+            datatype.json(),
+          ]);
+        }
+      )
+      .then(
+        ([
+          dataEdu,
+          datasecteurs,
+          datanature,
+          datasecetub,
+          datacategorie,
+          datatype,
+        ]) => {
+          setDataCollection({
+            ...dataEdu,
+            ...datasecteurs,
+            ...datanature,
+            ...datasecetub,
+            ...datacategorie,
+            ...datatype,
+          });
+        }
+      )
+      .catch((error) => console.log("Your error: " + error));
+  }, []);
 
   return (
     <>
+      <div className="fixed top-1/2 left-1/2">
+        <Dialog
+          open={validatePopup}
+          // onClose={handelSubmit}
+          aria-labelledby="alert-dialog-title"
+          aria-describedby="alert-dialog-description"
+        >
+          <DialogTitle id="alert-dialog-title">
+            {"Use Google's location service?"}
+          </DialogTitle>
+          <DialogContent>
+            <DialogContentText id="alert-dialog-description">
+              Let Google help apps determine location. This means sending anonymous
+              location data to Google, even when no apps are running.
+            </DialogContentText>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => handelValidation('revert')}>Disagree</Button>
+            <Button onClick={() => handelValidation('submit')} autoFocus>
+              Agree
+            </Button>
+          </DialogActions>
+        </Dialog>
+      </div>
       <div className='p-12'>
-        <form onSubmit={handelSubmit}>
-         
-            {showForm()}
-            {/* <Data.Provider value={value}>
+        <form onSubmit={(e) => e.preventDefault()}>
+          {showForm()}
+          {/* <Data.Provider value={value}>
               <Form5 ActvateAnimation={true} />
             </Data.Provider> */}
-     
+
           <div className='mt-10 flex flex-wrap justify-center gap-3'>
             <button
-              type={currentStep < 5 ?"button" : "submit"}
+              type={currentStep < 5 ? "button" : "submit"}
               className='w-full max-w-xs rounded-md bg-fieldDrab-500 py-2 px-6 text-white hover:bg-fieldDrab-600 active:bg-fieldDrab-700 disabled:bg-fieldDrab-50 disabled:text-fieldDrab-300'
-              onClick={() => formSwitchBehavior("forward")}
+              onClick={(e) => { formSwitchBehavior("forward"); currentStep >= 4 && setValidatePopup(true) }}
               disabled={!isFormFilled}
             >
-              {currentStep < 4 ?"Suivant" : "Submit"}
+              {currentStep < 4 ? "Suivant" : "Submit"}
             </button>
             <button
-              type="button"
+              type='button'
               className='w-full max-w-xs rounded-md bg-fieldDrab-500 py-2 px-6 text-white hover:bg-fieldDrab-600 active:bg-fieldDrab-700 disabled:bg-fieldDrab-50 disabled:text-fieldDrab-300'
               onClick={() => formSwitchBehavior("backward")}
             >

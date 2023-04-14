@@ -257,7 +257,7 @@ export const etabEduSecteur = {
   datasets: [
     {
       label: "etablissemet",
-      data: [12, 2, 5, 9, 5, 4, 2, 3, 1],
+      data: [12, 2, 5, 9, 5],
       backgroundColor: [
         "#f72585",
         "#7209b7",
@@ -272,22 +272,9 @@ export const etabEduSecteur = {
 };
 
 export const etabEduSecteurOptions = {
-  responsive: true,
-  interaction: {
-    mode: "index",
-    intersect: false,
-  },
-  scales: {
-    x: {
-      stacked: true,
-    },
-    y: {
-      stacked: true,
-    },
-  },
   plugins: {
     legend: {
-      display: false,
+      display: true,
       position: "bottom",
       labels: {
         boxWidth: 20,
@@ -302,10 +289,18 @@ export const etabEduSecteurOptions = {
         color: "gray",
       },
     },
-    // interaction: {
-    //   mode: "index",
-    //   intersect: false,
-    // },
+    interaction: {
+      mode: "index",
+      intersect: false,
+    },
+    scales: {
+      x: {
+        stacked: true,
+      },
+      y: {
+        stacked: true,
+      },
+    },
     tooltip: {
       // backgroundColor: 'rgb(255,255,255,0.7)',
       usePointStyle: true,
@@ -339,6 +334,10 @@ export const etabSanteType = {
 
 export const etabSanteTypeOptions = {
   plugins: {
+    htmlLegend: {
+      // ID of the container to put the legend in
+      containerID: 'legend-container',
+    },
     legend: {
       display: true,
       position: "bottom",

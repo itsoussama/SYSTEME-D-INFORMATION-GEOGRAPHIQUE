@@ -28,16 +28,23 @@ import CountUp from "react-countup";
 import "./Dashboard.css";
 
 import {
+  faHome,
   faHospital,
   faRoad,
   faSchool,
   faTents
 } from "@fortawesome/free-solid-svg-icons";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+// id you face any problem when importing Mui components try to add this code >>> optimizeDeps: { exclude: ['blip-ds/loader'] } <<< in vite.config
+import Breadcrumbs from '@mui/material/Breadcrumbs';
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import SideBar from "../Layout/SideBar";
+import DataHistoryTable from "./OperationOnDataHistory";
+import { Link } from "react-router-dom";
+import {Button, Typography} from "@mui/material"
 
 ChartJS.register(
   ArcElement,
@@ -50,10 +57,11 @@ ChartJS.register(
   RadialLinearScale
 );
 
-function IndicatorTypeA({ title, gridTemplate }) {
+function IndicatorTypeA({ title, gridTemplate, data, options }) {
+
   return (
     <div
-      className={`flex h-full w-full flex-col flex-wrap items-center gap-5 rounded-md bg-white p-6 sm:p-16 ${gridTemplate}`}
+      className={`flex h-full w-full flex-col flex-wrap items-start gap-5 rounded-md bg-white p-6 sm:p-16 ${gridTemplate}`}
     >
       <span className='text-lg font-semibold sm:text-xl'>{title}</span>
       <div className='flex justify-center w-full min-w-[12rem] h-fit max-h-[19rem] space-y-5'>
@@ -66,7 +74,7 @@ function IndicatorTypeA({ title, gridTemplate }) {
 function IndicatorTypeE({ title, gridTemplate, data, options }) {
   return (
     <div
-      className={`flex h-full w-full flex-col flex-wrap items-center justify-center gap-5 rounded-md bg-white p-6 sm:p-16 ${gridTemplate}`}
+      className={`flex h-full w-full flex-col flex-wrap items-start gap-5 rounded-md bg-white p-6 sm:p-16 ${gridTemplate}`}
     >
       <span className='text-lg font-semibold sm:text-xl'>{title}</span>
       <div className='flex justify-center w-full min-w-[12rem] h-fit max-h-[19rem] space-y-5'>
@@ -77,52 +85,8 @@ function IndicatorTypeE({ title, gridTemplate, data, options }) {
   );
 }
 
-function IndicatorTypeB({ gridTemplate }) {
-  return (
-    <div
-      className={`h-full w-full space-y-6 rounded-md bg-white p-6 sm:p-16 ${gridTemplate}`}
-    >
-      <div className='flex flex-col items-start justify-between gap-x-14 gap-y-4 sm:flex-row lg:flex-col 2xl:flex-row'>
-        <span className='w-full text-lg font-semibold sm:text-xl'>
-          Province par region
-        </span>
-        <span className='self-end text-sm'>
-          <div className='flex items-center gap-3'>
-            <label className='text-slate-500' htmlFor='region'>
-              Region
-            </label>
-            <select className='rounded-lg px-2 py-2 text-xs' name='region' id='region'>
-              <option>Marrakech-Safi</option>
-              <option>Souss-Massa</option>
-              <option>Settat-Casablanca</option>
-              <option>Beni Mellal-Khénifra</option>
-            </select>
-          </div>
-        </span>
-      </div>
-      <table className='w-full'>
-        <tr className='h-12'>
-          <td className='text-sm text-slate-500'>Marrakech</td>
-          <td className='text-sm text-slate-500'>25 Communes</td>
-        </tr>
-        <tr className='h-12 border-t-2'>
-          <td className='text-sm text-slate-500'>Chichaoua</td>
-          <td className='text-sm text-slate-500'>12 Communes</td>
-        </tr>
-        <tr className='h-12 border-t-2'>
-          <td className='text-sm text-slate-500'>Al Haouz</td>
-          <td className='text-sm text-slate-500'>8 Communes</td>
-        </tr>
-        <tr className='h-12 border-t-2'>
-          <td className='text-sm text-slate-500'>El Kelâa des Sraghna</td>
-          <td className='text-sm text-slate-500'>5 Communes</td>
-        </tr>
-      </table>
-    </div>
-  );
-}
 
-function IndicatorTypeC({ gridTemplate }) {
+function IndicatorTypeC({ title, gridTemplate, data, options, deviceType }) {
   return (
     <div
       className={`flex h-full w-full flex-col flex-wrap items-center gap-5 rounded-md bg-white p-6 sm:p-16 ${gridTemplate}`}
@@ -136,8 +100,8 @@ function IndicatorTypeC({ gridTemplate }) {
         <Bar
           data={data}
           options={options}
-          height={deviceType ? 150: 120}
-          // width={deviceType ? 300 : 500}
+          height={deviceType ? 150 : 120}
+        // width={deviceType ? 300 : 500}
         />
       </div>
     </div>
@@ -146,24 +110,24 @@ function IndicatorTypeC({ gridTemplate }) {
 
 function IndicatorTypeD({ title, value, icon }) {
   return (
-    <div className='flex flex-col  h-full w-full justify-between gap-5 rounded-md bg-white p-9'>
-        <span className='text-start text-lg sm:text-xl'>{title}</span>
-        <div className="flex justify-between  gap-4">
-          <div className='rounded-xl bg-fieldDrab-50 p-8'>
-            <FontAwesomeIcon size='2x' className='text-fieldDrab-500' icon={icon} />
-          </div>
-          <span className='text-8xl'>
-            <CountUp end={value} />
-          </span>
+    <div className='flex flex-col h-full w-full justify-between gap-5 rounded-md bg-white p-9'>
+      <span className='text-start text-sm sm:text-md'>{title}</span>
+      <div className="flex justify-between gap-4">
+        <div className='rounded-xl bg-fieldDrab-50 p-5'>
+          <FontAwesomeIcon size='xl' className='text-fieldDrab-500' icon={icon} />
         </div>
+        <span className='text-7xl'>
+          <CountUp end={value} />
+        </span>
       </div>
+    </div>
   );
 }
 
 export default function Dashboard() {
   const [isSelected, setIsSelected] = useState({
-    region: "",
-    province: "",
+    region: "Marrakech",
+    province: "Chichaoua",
     commune: "",
   });
 
@@ -177,89 +141,99 @@ export default function Dashboard() {
       setIsMobile(window.innerWidth <= 640 ? true : false);
     };
   }, [window.innerWidth]);
+
+  useEffect(() => {
+    const Payload = async () => {
+      const response = await fetch('URL', {
+        method: 'GET',
+        headers: {
+          'content-type': 'application/json',
+        }
+      })
+      let parseData = response.json();
+    }
+  }, [])
+
   const handelSelect = (e) => {
     setIsSelected((isSelected) =>
       !e.target.options.selectedIndex == 0
         ? {
-            ...isSelected,
-            [e.target.id]: e.target.value,
-          }
+          ...isSelected,
+          [e.target.id]: e.target.value,
+        }
         : {
-            ...isSelected,
-            [e.target.id]: "",
-          }
+          ...isSelected,
+          [e.target.id]: "",
+        }
     );
   };
   return (
     <>
-      <Header page='Dashboard'/>
+      <Header page='Dashboard' />
       <div className='relative bg-[#f8f9fb] flex'>
         <SideBar deviceRes={isMobile} />
         <div
-          className={`indicators ${
-            isMobile ? "m-0" : "ml-16"
-          } grid h-full w-full grid-cols-2 items-center gap-8 self-center p-5 md:px-16 md:py-4 lg:grid-cols-3`}
+          className={`indicators ${isMobile ? "m-0" : "ml-16"
+            } grid h-full w-full grid-cols-2 mt-6 items-center gap-8 self-center p-5 md:px-16 md:py-4 lg:grid-cols-3`}
         >
           {/* section for filtering the data below */}
-          <div className='col-span-full my-3 grid gap-x-12 gap-y-6 filter'>
-            <div className='flex items-center justify-between gap-3'>
-              <label className='text-slate-500' htmlFor='region'>
-                Region
-              </label>
-              <select
-                className='w-full max-w-[13rem] rounded-lg bg-white border-2 border-fieldDrab-500 px-2 py-3 text-xs sm:w-auto'
-                name='region'
-                id='region'
-                onChange={handelSelect}
+          <div className="col-span-full flex flex-col gap-y-6">
+            <div>
+              <Breadcrumbs aria-label="breadcrumb">
+                <Link underline="hover" color="inherit" href="/">
+                  <FontAwesomeIcon className="text-fieldDrab-500" icon={faHome}/>
+                </Link>
+                <Typography color="text.primary">Dashboard</Typography>
+              </Breadcrumbs>
+            </div>
+            <div className='grid gap-x-12 gap-y-6 filter p-6 bg-white rounded-md'>
+              <div className='flex items-center justify-between gap-3'>
+                <label className='text-slate-500' htmlFor='Region'>
+                  Region
+                </label>
+                <select
+                  className='w-full max-w-[13rem]  min-w-[8rem] rounded-lg bg-white border-2 border-fieldDrab-500 p-2 text-xs sm:w-auto'
+                  name='Region'
+                  id='Region'
+                  onChange={handelSelect}
                 // onChange={e => console.log(e.target.options.selectedIndex)}
-              >
-                <option>None</option>
-                <option>Marrakech-Safi</option>
-                <option>Souss-Massa</option>
-                <option>Settat-Casablanca</option>
-                <option>Beni Mellal-Khénifra</option>
-              </select>
-            </div>
-            <div className='flex items-center justify-between gap-3 self-end'>
-              <label className='text-slate-500' htmlFor='region'>
-                Province
-              </label>
-              <select
-                className='w-full max-w-[13rem] rounded-lg bg-white border-2 border-fieldDrab-500 px-2 py-3 text-xs sm:w-auto'
-                name='province'
-                id='province'
-                onChange={handelSelect}
-                disabled={isSelected.region ? false : true}
-              >
-                <option>None</option>
-                <option>Marrakech-Safi</option>
-                <option>Souss-Massa</option>
-                <option>Settat-Casablanca</option>
-                <option>Beni Mellal-Khénifra</option>
-              </select>
-            </div>
-            <div className='flex items-center justify-between gap-3 self-end'>
-              <label className='text-slate-500' htmlFor='region'>
-                Cercle
-              </label>
-              <select
-                className='w-full max-w-[13rem] rounded-lg bg-white border-2 border-fieldDrab-500 px-2 py-3 text-xs sm:w-auto'
-                name='cercle'
-                id='cercle'
-                onChange={handelSelect}
-                disabled={isSelected.province ? false : true}
-              >
-                <option>None</option>
-                <option>Marrakech-Safi</option>
-                <option>Souss-Massa</option>
-                <option>Settat-Casablanca</option>
-                <option>Beni Mellal-Khénifra</option>
-              </select>
+                >
+                  <option>Marrakech</option>
+                </select>
+              </div>
+              <div className='flex items-center justify-between gap-3 self-end'>
+                <label className='text-slate-500' htmlFor='Province'>
+                  Province
+                </label>
+                <select
+                  className='w-full max-w-[13rem]  min-w-[8rem] rounded-lg bg-white border-2 border-fieldDrab-500 p-2 text-xs sm:w-auto'
+                  name='Province'
+                  id='Province'
+                  onChange={handelSelect}
+                  disabled={isSelected.region ? false : true}
+                >
+                  <option>Chichaoua</option>
+                </select>
+              </div>
+              <div className='flex items-center justify-between gap-3 self-end'>
+                <label className='text-slate-500' htmlFor='Cercle'>
+                  Cercle
+                </label>
+                <select
+                  className='w-full max-w-[13rem]  min-w-[8rem] rounded-lg bg-white border-2 border-fieldDrab-500 p-2 text-xs sm:w-auto'
+                  name='Cercle'
+                  id='Cercle'
+                  onChange={handelSelect}
+                  disabled={isSelected.province ? false : true}
+                >
+                  <option>None</option>
+                </select>
+              </div>
             </div>
           </div>
           {/* Indicators for the dashbord */}
-          <div className='col-start-1 col-end-3 grid w-full h-full grid-cols-1 gap-8 text-lg font-semibold sm:grid-cols-2 lg:col-start-1 lg:col-end-3'>
-          <IndicatorTypeD
+          <div className='col-start-1 col-end-3 grid w-full h-full grid-cols-1 gap-8 text-lg font-semibold sm:grid-cols-2 xl:grid-cols-4 lg:col-start-1 lg:col-end-4'>
+            <IndicatorTypeD
               title={
                 "Nombre établissements de santé"
               }
@@ -272,36 +246,50 @@ export default function Dashboard() {
               icon={faTents}
             />
             <IndicatorTypeD
-              title={"Nombre de route non classés"}
+              title={"Nombre de kilométre de route"}
               value={15}
               icon={faRoad}
             />
             <IndicatorTypeD
-              title={"Nombre établissements d'education"}
+              title={"Nombre établissements d'éducation"}
               value={30}
               icon={faSchool}
             />
-            <IndicatorTypeD title={"Nombre de voirie"} value={30} icon={faRoad} />
           </div>
-          <IndicatorTypeE
-            title={"Nomber établissements santé par type"}
+          <IndicatorTypeA
+            title={"Pourcentage des différents types d'établissements santé"}
             data={etabSanteType}
             options={etabSanteTypeOptions}
-            gridTemplate='col-start-1 col-end-3 md:col-start-1 md:col-end-2  lg:col-start-3 lg:col-end-4'
+            gridTemplate='col-start-1 col-end-3 md:col-start-1 md:col-end-2 lg:col-start-1 lg:col-end-2'
           />
-            <IndicatorTypeA
-              title={"Nomber voiries par type"}
+          <IndicatorTypeA
+            title={"Nombre de kilomètres de voiries par type"}
+            data={typeVoirie}
+            options={typeVoirieOptions}
+            gridTemplate='col-start-1 col-end-3 md:col-start-1 md:col-end-2 lg:col-start-2 lg:col-end-3'
+          />
+          <IndicatorTypeE
+            title={"Nomber d'établissements d'education par secteur"}
+            data={etabEduSecteur}
+            options={etabEduSecteurOptions}
+            gridTemplate='col-start-1 col-end-3 md:col-start-1 md:col-end-2 lg:col-start-3 lg:col-end-4'
+          />
+          {/* <IndicatorTypeA
+              title={"Nombre de kilomètres de voiries par type"}
               data={typeVoirie}
               options={typeVoirieOptions}
               gridTemplate='col-start-1 col-end-3 md:col-start-2 md:col-end-3 lg:col-start-1 lg:col-end-2'
-            />
-          <IndicatorTypeC
-            title={"Secteur d'établissements d'education"}
+            /> */}
+          {/* <IndicatorTypeC
+            title={"Nomber d'établissements d'education par secteur"}
             data={etabEduSecteur}
             options={etabEduSecteurOptions}
             deviceType={isMobile}
             gridTemplate='col-start-1 col-end-3 lg:col-start-2 lg:col-end-4'
-          />
+          /> */}
+          <DataHistoryTable />
+          <div>
+          </div>
         </div>
       </div>
     </>

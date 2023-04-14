@@ -1,11 +1,11 @@
 import React, { createContext, useState } from "react";
-import Header from "../Layout/Header";
-import "./DataEntry.css";
+import Header from "../../../Layout/Header";
+import "./../../DataEntry.css";
 import ProgressForm from "./ProgressForm";
-import OverallFrom from "./FormSteps";
-import Test from "./test";
+import OverallFrom from './FormSteps';
+// import Test from "../../test";
 
-export const realTimeStep = createContext({ currentStep: 0, stepsNumber: 0, setCurrentStep:()=>{}, setStepsNumber:()=>{}})
+export const realTimeStep = createContext({ currentStep: 0, stepsNumber: 0, setCurrentStep: () => { }, setStepsNumber: () => { } })
 export default function DataEntry() {
 
   const [currentStep, setCurrentStep] = useState(0);
@@ -16,7 +16,7 @@ export default function DataEntry() {
       <Header page='Secteur Education / Ajoute' />
       <div className='section grid'>
         <realTimeStep.Provider value={value}>
-          <ProgressForm /> 
+          <ProgressForm />
           <OverallFrom />
         </realTimeStep.Provider>
       </div>

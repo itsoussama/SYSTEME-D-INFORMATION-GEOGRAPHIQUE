@@ -19,7 +19,7 @@ export default function Header({page}) {
 
   return (
     <header className='flex h-max w-full justify-between bg-fieldDrab-500 py-5 px-6 text-white z-50'>
-      <h1 className="text-xl">{ page }</h1>
+      <h1 className="text-xl font-semibold">{ page }</h1>
       <div className='profile flex items-center gap-3'>
         <span className='text-xs'>Bonjour, {user.name}</span>
         <div
