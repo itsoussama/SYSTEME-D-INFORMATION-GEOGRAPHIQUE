@@ -18,10 +18,13 @@
 
 .table-content::-webkit-scrollbar-track {
     background: #F0F9FF;
+
+    border-radius: 20px;
 }
 
 .table-content::-webkit-scrollbar-thumb {
     background-color: #806B2F;
+    border-radius: 12px;
 
 }
 

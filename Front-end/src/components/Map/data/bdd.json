@@ -1,0 +1,64 @@
+{
+    "etab_edu":[
+        {
+            "nom": "zaouia",
+            "longitude": -8.81552271789905717,
+            "latitude" : 31.6709419762912034
+        },
+        {
+            "nom": "Oulad lhaj",
+            "longitude": -8.92305398135613359,
+            "latitude" : 31.65435716025479
+        },
+        {
+            "nom": "lmakarbat",
+            "longitude": -8.96384,
+            "latitude" : 31.731323
+        },
+        {
+            "nom": "bousaid",
+            "longitude": -8.85338592791816836,
+            "latitude" : 31.7089623338446813
+        }
+    ],
+
+    "etab_sante":[
+        {
+            "nom": "Houggat",
+            "longitude": -8.894525771827707,
+            "latitude" : 31.561230683366116
+        },
+        {
+            "nom": "Laadilat",
+            "longitude": -8.911970296325691,
+            "latitude" : 31.691235602032602
+        },
+        {
+            "nom": "hdil",
+            "longitude": -8.820330556,
+            "latitude" : 31.6782194444444
+        },
+        {
+            "nom": "Ait Hadi",
+            "longitude": -8.77074919911621009,
+            "latitude" : 31.3964718358066079
+        }
+    ],
+    "douar": [
+        {
+            "nom": "Lhougat",
+            "longitude": -8.89422,
+            "latitude" : 31.56619
+        },
+        {
+            "nom": "Draa ben sder",
+            "longitude": -8.899584,
+            "latitude" : 31.537199
+        },
+        {
+            "nom": "Lahminate",
+            "longitude": -8.903660,
+            "latitude" : 31.575590
+        }
+    ]
+}

@@ -66,13 +66,7 @@ export function AuthProvider({children}) {
             logoutUser()
         }
     }
-    const dataContext = {
-        authTokens,
-        user,
-        loginUser,
-        logoutUser,
-        error,
-    }
+    
     useEffect(() => {
         let updateAuthInterval = setInterval(() => {
             if (authTokens) {
@@ -83,6 +77,14 @@ export function AuthProvider({children}) {
             clearInterval(updateAuthInterval)
         }
     }, [authTokens?.access])
+
+    const dataContext = {
+        authTokens,
+        user,
+        loginUser,
+        logoutUser,
+        error,
+    }
     return (
         <AuthContext.Provider value={dataContext}>
             {children }

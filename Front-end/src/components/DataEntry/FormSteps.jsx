@@ -9,6 +9,12 @@ import React, {
 import { realTimeStep } from "./DataEntry";
 import AuthContext from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import MapForm from "../Map/MapForm";
+import MapFormComplet from "../Map/MapFormComplet";
+
+
+// api openstreetmap
+const NOMINATIM_BASE_URL = 'https://nominatim.openstreetmap.org/search?';
 
 // we will use context here as a temporary database
 // it will use the function to update data in the object from each form step
@@ -57,6 +63,7 @@ function Form1({ ActvateAnimation }) {
         ...formData,
         [e.target.id]:isFinite(e.target.value) && e.target.value !== ''? parseInt(e.target.value) : e.target.value,
       }));
+      setAddress(e.target.value), setValueAddress(e.target.value)
     } else {
       setFormData((formData) => ({
         ...formData,
@@ -112,6 +119,53 @@ function Form1({ ActvateAnimation }) {
         setFormData((formData) => ({ ...formData, Douar: "" }));
     }
   }, [formData["Type_douar"]]);
+
+
+  const [coordinate, setCoordinate] = useState({
+      lat: "",
+      lng: ""
+  });
+
+  const childToParent1 = (coord) => {
+      setCoordinate({
+          lat: coord.lat,
+          lng: coord.lng
+      })
+    }
+
+  // debut search
+  
+
+  const [ position, setPosition ] = useState({});
+  const [address, setAddress] = useState("");
+  const [valueAddress, setValueAddress] = useState("");
+  const [listPlace, setListPlace] = useState([])
+
+  useEffect(()=>{
+      const params = {
+          q: address,
+          format: 'json',
+          addressdetails: 1,
+          polygon_geojson: 0
+      };
+
+      const queryString = new URLSearchParams(params).toString();
+      const requestOption = {
+          method: "GET",
+          redirect: "follow"
+      };
+
+      fetch(`${NOMINATIM_BASE_URL}${queryString}`, requestOption)
+          .then((response)=> response.text())
+          .then((result)=>{
+              // console.log(JSON.parse(result))
+              setListPlace(JSON.parse(result))
+          })
+          .catch((err)=>console.log("err: ", err))
+  },[address])
+
+  // console.log(position)
+  //fin search
 
   return (
     <div
@@ -180,10 +234,22 @@ function Form1({ ActvateAnimation }) {
               type='text'
               name='Adresse'
               id='Adresse'
-              value={formData.Adresse || ""}
+              // value={formData.Adresse || ""}
+              value={valueAddress}
               className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
               onChange={handelChange}
             />
+
+          </div>
+          <div>
+              {listPlace.map((item)=>{
+                return(
+                  <ul key={item.osm_id} style={{listStyle:"none", listStyleImage: "url('../../src/assets/iconMarker/douar.png')"}}>
+                      <li onClick={()=>{setValueAddress(item.display_name), setPosition(item), setListPlace([])}}>{item.display_name}</li>
+                  </ul>
+                  ) 
+              })
+              }   
           </div>
           <div className='input-group flex flex-col gap-2'>
             <label htmlFor='Type_douar' className='mb-1'>
@@ -299,19 +365,6 @@ function Form1({ ActvateAnimation }) {
               />
             </span>
             <div className='input-group flex flex-col'>
-              <label htmlFor='Longitude' className='mb-1'>
-                Longitude
-              </label>
-              <input
-                type='text'
-                name='long'
-                id='Longitude'
-                value={formData.Longitude || ""}
-                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
-                onChange={handelChange}
-              />
-            </div>
-            <div className='input-group flex flex-col'>
               <label htmlFor='Latitude' className='mb-1'>
                 Latitude
               </label>
@@ -319,7 +372,22 @@ function Form1({ ActvateAnimation }) {
                 type='text'
                 name='Latitude'
                 id='Latitude'
-                value={formData.Latitude || ""}
+                // value={formData.Latitude || ""}
+                value={coordinate.lat}
+                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                onChange={handelChange}
+              />
+            </div>
+            <div className='input-group flex flex-col'>
+              <label htmlFor='Longitude' className='mb-1'>
+                Longitude
+              </label>
+              <input
+                type='text'
+                name='long'
+                id='Longitude'
+                // value={formData.Longitude || ""}
+                value={coordinate.lng}
                 className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
                 onChange={handelChange}
               />
@@ -327,7 +395,7 @@ function Form1({ ActvateAnimation }) {
           </div>
         </div>
         <div className='map h-full w-full bg-slate-100'>
-          <div className='h-full w-full'>map</div>
+          <div className='h-full w-full'><MapForm childToParent1={childToParent1} position={position} /></div>
         </div>
       </div>
     </div>
