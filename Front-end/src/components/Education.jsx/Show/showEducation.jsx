@@ -110,6 +110,40 @@ function ShowEducation() {
                     <p className="p-2  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Type Etablissement :</span> <span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{type && type.find(e => e.id === Edus.Type_etab)?.Type_etab}</span></p>
                     <p className="p-2  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Fonctionnel :</span> <span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{Edus?.Fonctionne}</span></p>
                 </div>
+                <div className="other-info my-5 shadow-md shadow-gray-100 p-3">
+                    <h1 className="text-xl mb-5 w-fit border-b border-fieldDrab-500">Other information: </h1>
+                    <p className="p-2  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Nbr Enseignant H : </span><span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{Edus?.Nbr_enseignant_h}</span></p>
+                    <p className="p-2  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Nbr Enseignant F : </span><span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{Edus?.Nbr_enseignant_f}</span></p>
+                    <p className="p-2  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Nbr Inscrit G :</span> <span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{Edus?.Nbr_inscrit_g}</span></p>
+                    <p className="p-2  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Nbr Inscrit F :</span> <span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{Edus?.Nbr_inscrit_f}</span></p>
+                </div>
+                <div className="services my-5 shadow-md shadow-gray-100 p-3">
+                    <h1 className="text-xl mb-5 w-fit border-b border-fieldDrab-500">Services: </h1>
+                    <p className="pt-2  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Transport Existant : </span><span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{Edus?.Transport_g !== 0 || Edus?.Transport_f !== 0 ? 'Oui' : 'Non'}</span></p>
+                    {Edus?.Transport_g !== 0 || Edus?.Transport_f !== 0 ? 
+                    <>
+                    <p className="p-1  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Transport G : </span><span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{Edus?.Transport_g}</span></p>
+                    <p className="p-1  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Transport F :</span> <span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{Edus?.Transport_f}</span></p>
+                    </>
+                    : 
+                    <></>}
+                    <p className="pt-2  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Internat Existant : </span><span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{Edus?.Internat_g !== 0 || Edus?.Internat_f !== 0 ? 'Oui' : 'Non'}</span></p>
+                    {Edus?.Internat_g !== 0 || Edus?.Internat_f !== 0 ? 
+                    <>
+                    <p className="p-1  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Internat G : </span><span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-1 py-1.5">{Edus?.Internat_g}</span></p>
+                    <p className="p-1  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Internat F :</span> <span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{Edus?.Internat_f}</span></p>
+                    </>
+                    : 
+                    <></>}
+                    <p className="pt-2  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Hebergement Existant : </span><span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{Edus?.Hebergement_g !== 0 || Edus?.Hebergement_f !== 0 ? 'Oui' : 'Non'}</span></p>
+                    {Edus?.Hebergement_g !== 0 || Edus?.Hebergement_f !== 0 ? 
+                    <>
+                    <p className="p-1  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Hebergement G : </span><span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{Edus?.Hebergement_g}</span></p>
+                    <p className="p-1  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Hebergement F :</span> <span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{Edus?.Hebergement_f}</span></p>
+                    </>
+                    : 
+                    <></>}
+                </div>
                 <div className="base-info my-10 shadow-md shadow-gray-100 p-3">
                     <h1 className="text-xl mb-5 w-fit border-b border-fieldDrab-500">Localiser l’etablissement: </h1>
                     <p className="p-2  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Region : </span><span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{region}</span></p>
