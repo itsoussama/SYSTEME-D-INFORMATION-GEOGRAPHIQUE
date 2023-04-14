@@ -20,42 +20,42 @@ function UpdateEdu() {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': 'Bearer ' + String(authTokens.access)
+                    'Authorization': 'Bearer ' + String(authTokens?.access)
                 },
             }),
             fetch(`http://127.0.0.1:8000/api/secteurs/`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + String(authTokens.access)
+                'Authorization': 'Bearer ' + String(authTokens?.access)
             },
             }),
             fetch(`http://127.0.0.1:8000/api/nature/`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + String(authTokens.access)
+                'Authorization': 'Bearer ' + String(authTokens?.access)
             },
             }),
             fetch(`http://127.0.0.1:8000/api/secetub/`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': 'Bearer ' + String(authTokens.access)
+                    'Authorization': 'Bearer ' + String(authTokens?.access)
                 },
             }),
             fetch(`http://127.0.0.1:8000/api/categorie/`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + String(authTokens.access)
+                'Authorization': 'Bearer ' + String(authTokens?.access)
             },
             }),
             fetch(`http://127.0.0.1:8000/api/type/`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + String(authTokens.access)
+                'Authorization': 'Bearer ' + String(authTokens?.access)
             },
             })
         ])
@@ -82,7 +82,7 @@ function UpdateEdu() {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + String(authTokens.access)
+                'Authorization': 'Bearer ' + String(authTokens?.access)
             },
             body: JSON.stringify(etabEdu)
         });

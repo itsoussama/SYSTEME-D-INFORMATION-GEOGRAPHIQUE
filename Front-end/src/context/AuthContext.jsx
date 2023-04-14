@@ -58,44 +58,47 @@ export function AuthProvider({ children }) {
     navigate("/login");
   };
 
-  const updateAuthToken = async () => {
-    let response = await fetch(`http://127.0.0.1:8000/api/token/refresh/`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ refresh: authTokens.refresh }),
-    });
-
-    let data = await response.json();
-    if (response.status === 200) {
-      setUser(jwt_decode(data.access));
-      setAuthTokens(data);
-      localStorage.setItem("authtoken", JSON.stringify(data));
-      setError(false);
-    } else {
-      logoutUser();
+    const updateAuthToken = async () => {
+        let response = await fetch(`http://127.0.0.1:8000/api/token/refresh/`, {
+            method: 'POST',
+            headers :{
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({'refresh': authTokens.refresh})
+        })
+        
+        let data = await response.json()
+        if (response.status === 200) {
+            setAuthTokens(data)
+            setUser(jwt_decode(data.access))
+            localStorage.setItem('authtoken', JSON.stringify(data))
+            setError(false)
+        }else {
+            logoutUser()
+        }
     }
-  };
+    
+    useEffect(() => {
+        let updateAuthInterval = setInterval(() => {
+            if (authTokens) {
+                updateAuthToken()
+            }
+        }, 1000 * 60 * 4)
+        return () => {
+            clearInterval(updateAuthInterval)
+        }
+    }, [authTokens?.access])
 
-  useEffect(() => {
-    let updateAuthInterval = setInterval(() => {
-      if (authTokens) {
-        updateAuthToken();
-      }
-    }, 1000 * 60 * 4);
-    return () => {
-      clearInterval(updateAuthInterval);
-    };
-  }, [authTokens?.access]);
-  const dataContext = {
-    authTokens,
-    user,
-    loginUser,
-    logoutUser,
-    error,
-  };
-  return (
-    <AuthContext.Provider value={dataContext}>{children}</AuthContext.Provider>
-  );
+    const dataContext = {
+        authTokens,
+        user,
+        loginUser,
+        logoutUser,
+        error,
+    }
+    return (
+        <AuthContext.Provider value={dataContext}>
+            {children }
+        </AuthContext.Provider>
+    )
 }

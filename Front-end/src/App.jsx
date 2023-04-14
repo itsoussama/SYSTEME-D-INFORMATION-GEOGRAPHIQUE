@@ -16,6 +16,8 @@ import ListEducation from './components/Dashboard/Education/ListEducation';
 import Map from './components/Map/Map';
 import AdminRoute from './utils/AdminRoute';
 
+import DataUpdate from './components/DataEntry/update/DataEntry'
+import ShowEducation from './components/Education.jsx/Show/showEducation';
 
 function App() {
   let { user } = useContext(AuthContext)
@@ -38,7 +40,9 @@ function App() {
             <Route path='/education/add/' element={<PrivateRoute user={user}><AdminRoute user={user}><DataEntry /></AdminRoute></PrivateRoute>} />
             <Route path='/education/:id/update' element={<PrivateRoute user={user}><DataUpdate /></PrivateRoute>} />
             {/* <Route path='/test' element={<Test />} /> */}
-          </Routes>
+              <Route path='/education/:id/' element={<PrivateRoute user={user}><ShowEducation /></PrivateRoute>} />
+
+            </Routes>
 
         </AuthProvider>
       </Router>
