@@ -31,8 +31,9 @@ from ..models import (
     Douar,
     Reseau_hydro,
     TypeEtabSante,
+    edu_changes
 )
-from .serializers import CategorieEtabEduSerializers, CommuneSerializers, EtabEduSerializers, SecteurSerializers, NatureEtabEduSerializers, SecteurEduSerializers, TypeEtabEduSerializers
+from .serializers import CategorieEtabEduSerializers, CommuneSerializers, EtabEduSerializers, SecteurSerializers, NatureEtabEduSerializers, SecteurEduSerializers, TypeEtabEduSerializers, deleteEtabEduSerializers
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from rest_framework.pagination import PageNumberPagination
@@ -196,3 +197,19 @@ def deleteEdus(request):
         Etab_education.objects.get(Code_etab_edu=id_etab).delete()
 
     return Response('Deleted')
+
+
+@api_view(['GET'])
+@permission_classes([IsAdminUser, IsAuthenticated])
+def getEduChange(request):
+    pg = PageNumberPagination()
+    pg.page_size = 5
+    # edu = Etab_education.objects.raw(
+    eduChanges = edu_changes.objects.all()
+    #     'SELECT * FROM stageapp_etab_education where id = 5')
+    result_page = pg.paginate_queryset(eduChanges, request)
+
+    
+    DeletedEduSerializers = deleteEtabEduSerializers(result_page, many=True)
+    return pg.get_paginated_response(DeletedEduSerializers.data)
+    # return Response(DeletedEduSerializers.data)

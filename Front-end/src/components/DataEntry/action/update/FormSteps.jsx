@@ -1,4 +1,4 @@
-import { faCircleExclamation, faLocationDot } from "@fortawesome/free-solid-svg-icons";
+import { faArrowLeft, faCircleExclamation, faLocationDot } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from "@mui/material";
 import React, {
@@ -8,7 +8,7 @@ import React, {
   useRef,
   useState
 } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import AuthContext from './../../../../context/AuthContext';
 import { realTimeStep } from "./DataUpdate";
 import '../../DataEntry.css'
@@ -57,10 +57,7 @@ function Form1({ ActvateAnimation }) {
     if (e.target.type !== "radio") {
       setFormData((formData) => ({
         ...formData,
-        [e.target.id]:
-          isFinite(e.target.value) && e.target.value !== ""
-            ? parseInt(e.target.value)
-            : e.target.value,
+        [e.target.id]: e.target.value,
       }));
     } else {
       setFormData((formData) => ({
@@ -194,7 +191,7 @@ function Form1({ ActvateAnimation }) {
               name='Adresse'
               id='Adresse'
               value={formData.Adresse || ""}
-              className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+              className='Adresse box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
               onChange={handelChange}
             />
           </div>
@@ -303,12 +300,13 @@ function Form1({ ActvateAnimation }) {
               </div>
             </>
           )}
+          <hr className="my-3" />
           <div className='localisation grid grid-cols-2 gap-3'>
             <span className='col-span-2 flex items-center justify-between gap-3'>
-              <p className='text-md'>Click pour marquer l ‘etablissement :</p>
+              <p className='text-sm'>Click sur la cart pour marquer l‘etablissement :</p>
               <FontAwesomeIcon
                 icon={faLocationDot}
-                className='h-6 w-6 rounded-md bg-fieldDrab-100 p-2 text-fieldDrab-500'
+                className='h-5 w-5 rounded-md bg-fieldDrab-100 p-2 text-fieldDrab-500'
               />
             </span>
             <div className='input-group flex flex-col'>
@@ -1851,8 +1849,12 @@ export default function EduUpdate() {
           </DialogActions>
         </Dialog>
       </div>
-      <div className='p-12'>
-        <form onSubmit={(e) => e.preventDefault()}>
+      <div className='p-10'>
+        <span className="space-x-2 text-fieldDrab-500 group">
+          <FontAwesomeIcon className="group-hover:-translate-x-1 transition-all" size="sm" icon={faArrowLeft} />
+            <Link to='/education' className="text-fieldDrab-500 hover:underline active:text-fieldDrab-300">Retour au tableau de bord</Link>
+          </span>
+        <form className='py-5' onSubmit={handelSubmit}>
           {showForm()}
           {/* <Data.Provider value={value}>
               <Form5 ActvateAnimation={true} />

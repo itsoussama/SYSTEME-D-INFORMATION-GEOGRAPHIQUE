@@ -34,7 +34,7 @@ import {
   faSchool,
   faTents
 } from "@fortawesome/free-solid-svg-icons";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
@@ -42,6 +42,7 @@ import { Alert, AlertTitle, Breadcrumbs, Typography } from "@mui/material";
 import { Link, useSearchParams } from "react-router-dom";
 import SideBar from "../../Layout/SideBar";
 import ListEducation from "./ListEducation";
+import AuthContext from "../../../context/AuthContext";
 
 ChartJS.register(
   ArcElement,
@@ -121,6 +122,8 @@ function IndicatorTypeD({ title, value, icon }) {
 }
 
 export default function DashboardEdu() {
+  const { user, authTokens, logoutUser } = useContext(AuthContext)
+  const [communes, setCommunes] = useState(null)
   const [isSelected, setIsSelected] = useState({
     region: "Marrakech",
     province: "Chichaoua",
@@ -138,6 +141,23 @@ export default function DashboardEdu() {
       setParams(Boolean(UrlParams.set('triggerAlert', '')))
     }, 2000);
   })
+
+  useEffect(() => {
+    const Payload = async () => {
+      const response = await fetch('http://127.0.0.1:8000/api/commune/', {
+        method: 'GET',
+        headers: {
+          'content-type': 'application/json',
+          'Authorization': 'Bearer ' + String(authTokens?.access)
+        }
+      })
+      const data = await response.json();
+      return data
+    }
+
+    Payload().then((CommuneData) => setCommunes(CommuneData))
+  }, [])
+
 
   useEffect(() => {
     window.onresize = () => {
@@ -166,8 +186,8 @@ export default function DashboardEdu() {
         {console.log(params)}
         {params? 
           <Alert severity="success" className="fixed top-5 right-5">
-            <AlertTitle>Success</AlertTitle>
-            Donner a été ajouter avec succes
+            <AlertTitle>Mise à jour réussie !</AlertTitle>
+            Les informations de l'établissement ont été mises à jours
           </Alert>
           :
           null
@@ -199,6 +219,7 @@ export default function DashboardEdu() {
                   className='w-full max-w-[13rem] min-w-[8rem] rounded-lg bg-white border-2 border-fieldDrab-500 p-2 text-xs sm:w-auto'
                   name='region'
                   id='region'
+                  disabled
                   onChange={handelSelect}
                 // onChange={e => console.log(e.target.options.selectedIndex)}
                 >
@@ -213,8 +234,9 @@ export default function DashboardEdu() {
                   className='w-full max-w-[13rem]  min-w-[8rem] rounded-lg bg-white border-2 border-fieldDrab-500 p-2 text-xs sm:w-auto'
                   name='province'
                   id='province'
-                  onChange={handelSelect}
-                  disabled={isSelected.region ? false : true}
+                  disabled
+                  // onChange={handelSelect}
+                  // disabled={isSelected.region ? false : true}
                 >
                   <option>Chichaoua</option>
                 </select>
@@ -227,10 +249,12 @@ export default function DashboardEdu() {
                   className='w-full max-w-[13rem]  min-w-[8rem] rounded-lg bg-white border-2 border-fieldDrab-500 p-2 text-xs sm:w-auto'
                   name='cercle'
                   id='cercle'
-                  onChange={handelSelect}
-                  disabled={isSelected.province ? false : true}
+                  // onChange={handelSelect}
+                  // disabled={isSelected.province ? false : true}
                 >
                   <option>None</option>
+                  {communes?.map((commune, i) => <option key={i} value={commune.Commune_fr}>{ commune.Commune_fr }</option>)}
+
                 </select>
               </div>
             </div>

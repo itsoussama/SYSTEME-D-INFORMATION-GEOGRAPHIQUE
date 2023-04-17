@@ -40,3 +40,25 @@
     border-left: 8px solid transparent;
     z-index: 1;
 }
+
+.Dialog > div > div{
+    padding: 24px;
+    border-radius: 12px;
+}
+
+.MuiButton-root.ButtonDeny{
+    background-color: #f33012;
+    color: white;
+}
+.MuiButton-root.ButtonDeny:hover{
+    background-color: hsl(8, 90%, 45%);
+}
+
+.MuiButton-root.ButtonRollback{
+    color: #806B2F;
+    background-color: #eadeb8;
+}
+.MuiButton-root.ButtonRollback:hover{
+    color: white;
+    background-color: #d2be84;
+}

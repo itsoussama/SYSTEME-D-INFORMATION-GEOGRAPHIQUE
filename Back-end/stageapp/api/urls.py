@@ -18,4 +18,5 @@ urlpatterns = [
     path('edu/create/', views.setEdus, name='create_edu'),
     path('edu/deleteedus/', views.deleteEdus, name='delete_edu'),
     path('edu/<str:code>/', views.getEdu, name='get_edu'),
+    path('deleted/edu/', views.getEduChange, name='get_edu_changes'),
 ]

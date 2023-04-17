@@ -34,7 +34,7 @@ import {
   faSchool,
   faTents
 } from "@fortawesome/free-solid-svg-icons";
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 
 // id you face any problem when importing Mui components try to add this code >>> optimizeDeps: { exclude: ['blip-ds/loader'] } <<< in vite.config
 import Breadcrumbs from '@mui/material/Breadcrumbs';
@@ -45,6 +45,7 @@ import SideBar from "../Layout/SideBar";
 import DataHistoryTable from "./DataHistory";
 import { Link } from "react-router-dom";
 import {Button, Typography} from "@mui/material"
+import AuthContext from "../../context/AuthContext";
 
 ChartJS.register(
   ArcElement,
@@ -125,6 +126,8 @@ function IndicatorTypeD({ title, value, icon }) {
 }
 
 export default function Dashboard() {
+  const { user, authTokens, logoutUser } = useContext(AuthContext)
+  const [communes, setCommunes] = useState(null)
   const [isSelected, setIsSelected] = useState({
     region: "Marrakech",
     province: "Chichaoua",
@@ -144,14 +147,18 @@ export default function Dashboard() {
 
   useEffect(() => {
     const Payload = async () => {
-      const response = await fetch('URL', {
+      const response = await fetch('http://127.0.0.1:8000/api/commune/', {
         method: 'GET',
         headers: {
           'content-type': 'application/json',
+          'Authorization': 'Bearer ' + String(authTokens?.access)
         }
       })
-      let parseData = response.json();
+      const data = await response.json();
+      return data
     }
+
+    Payload().then((CommuneData) => setCommunes(CommuneData))
   }, [])
 
   const handelSelect = (e) => {
@@ -195,7 +202,8 @@ export default function Dashboard() {
                   className='w-full max-w-[13rem]  min-w-[8rem] rounded-lg bg-white border-2 border-fieldDrab-500 p-2 text-xs sm:w-auto'
                   name='Region'
                   id='Region'
-                  onChange={handelSelect}
+                  disabled
+                  // onChange={handelSelect}
                 // onChange={e => console.log(e.target.options.selectedIndex)}
                 >
                   <option>Marrakech</option>
@@ -209,8 +217,9 @@ export default function Dashboard() {
                   className='w-full max-w-[13rem]  min-w-[8rem] rounded-lg bg-white border-2 border-fieldDrab-500 p-2 text-xs sm:w-auto'
                   name='Province'
                   id='Province'
-                  onChange={handelSelect}
-                  disabled={isSelected.region ? false : true}
+                  disabled
+                  // onChange={handelSelect}
+                  // disabled={isSelected.region ? false : true}
                 >
                   <option>Chichaoua</option>
                 </select>
@@ -223,10 +232,11 @@ export default function Dashboard() {
                   className='w-full max-w-[13rem]  min-w-[8rem] rounded-lg bg-white border-2 border-fieldDrab-500 p-2 text-xs sm:w-auto'
                   name='Cercle'
                   id='Cercle'
-                  onChange={handelSelect}
-                  disabled={isSelected.province ? false : true}
+                  // onChange={handelSelect}
+                  // disabled={isSelected.province ? false : true}
                 >
                   <option>None</option>
+                  {communes?.map((commune, i) => <option key={i} value={commune.Commune_fr}>{ commune.Commune_fr }</option>)}
                 </select>
               </div>
             </div>

@@ -15,8 +15,8 @@
 /* .form-container .fieldset{
     grid-template-columns: ;
 } */
-.Dialog > div > div{
-    padding: 12px;
+.delete-popup > div > div{
+    padding: 20px 12px;
     border-radius: 12px;
 }
 

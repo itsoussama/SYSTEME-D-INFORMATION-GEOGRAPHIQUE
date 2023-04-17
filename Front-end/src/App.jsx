@@ -16,7 +16,6 @@ import ListEducation from './components/Dashboard/Education/ListEducation';
 import Map from './components/Map/Map';
 import AdminRoute from './utils/AdminRoute';
 
-import DataUpdate from './components/DataEntry/update/DataEntry'
 import ShowEducation from './components/Education.jsx/Show/showEducation';
 
 function App() {

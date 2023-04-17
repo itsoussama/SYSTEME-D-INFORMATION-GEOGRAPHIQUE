@@ -241,30 +241,30 @@ function ListEducation() {
                 
                 <div className="flex justify-between items-center px-2 mt-14 mb-2">
                     {isChecked.length !== 0 ? <div>Select {isChecked.length}</div> : <div></div>}
-                    {user.isAdmin ?
-                    <div className="actions flex gap-2 mb-2">
-                        <div className="searchbar hidden bg-blue-200 px-2 py-1 rounded-md">
-                            <FontAwesomeIcon icon={faSearch} className='text-blue-500 mr-3 text-lg ' />
-                        <input type="text" name="search" className="bg-transparent focus:outline-none " />
-                        <button className="bg-sky-300 p-2 rounded-md text-sm">Search</button>
-                        </div>
-                        {/* <FontAwesomeIcon icon={faSearch} className='block lg:hidden text-blue-500 mr-3 text-lg p-3 border border-blue-400 rounded-md bg-sky-200 -scale-x-100' /> */}
-                        <div className="edit flex gap-2">
-                            <button disabled={isChecked.length !== 1 ? true : false} className={`bg-blue-400 px-5 py-3 duration-200 ${isChecked.length !== 1 ? 'opacity-0' : ' opacity-100'} text-white flex justify-center items-center rounded-md duration-200 `}>
-                                <Link to={`/education/${isChecked.length !== 0 && isChecked[0]}/update`} onClick={(e) => isChecked.length !==1 && e.preventDefault() } className={`flex ${isChecked.length !== 1 ? 'cursor-default' : 'cursor-pointer'} items-center`}><FontAwesomeIcon icon={faPen} className=' text-lg md:mr-3' /> <span className="hidden md:block">Edit</span></Link>
-                                {/* <Link to={`${isChecked.length !== 0 && isChecked[0]}/update`} onClick={(e) => isChecked.length !==1 && e.preventDefault() }><FontAwesomeIcon icon={faPen} className=' text-lg mr-3' /> Edit</Link> */}
-                            </button>
-                            <button disabled={isChecked.length === 0 ? true : false} onClick={DeleteChecked} className={`bg-red-500 px-5 py-3 duration-200 ${isChecked.length === 0 ? 'opacity-0' : ' opacity-100'} text-white flex justify-center items-center rounded-md duration-200 `}>
-                                <FontAwesomeIcon icon={faTrash} className=' text-lg md:mr-3' /> <span className="hidden md:block">Delete</span>
-                            </button>
-                            <Link to={'/add/secteur/education'} className="bg-fieldDrab-500 px-5 py-3 text-white flex justify-center items-center rounded-md">
-                                <FontAwesomeIcon icon={faPlus} className='text-lg md:mr-3' /> <span className="hidden md:block text-sm">Ajouter Etablissment</span>
-                            </Link>
-                        </div>
+                        {user.isAdmin ?
+                            <div className="actions flex gap-2 mb-2">
+                                <div className="searchbar hidden bg-blue-200 px-2 py-1 rounded-md">
+                                    <FontAwesomeIcon icon={faSearch} className='text-blue-500 mr-3 text-lg ' />
+                                    <input type="text" name="search" className="bg-transparent focus:outline-none " />
+                                    <button className="bg-sky-300 p-2 rounded-md text-sm">Search</button>
+                                </div>
+                                {/* <FontAwesomeIcon icon={faSearch} className='block lg:hidden text-blue-500 mr-3 text-lg p-3 border border-blue-400 rounded-md bg-sky-200 -scale-x-100' /> */}
+                                {/* <div className="edit flex gap-2"> */}
+                                <button disabled={isChecked.length !== 1 ? true : false} className={`bg-blue-400 px-5 py-3 duration-200 ${isChecked.length !== 1 ? 'opacity-1' : ' opacity-100'} text-white flex justify-center items-center rounded-md duration-200 `}>
+                                    <Link to={`/education/${isChecked.length !== 0 && isChecked[0]}/update`} onClick={(e) => isChecked.length !== 1 && e.preventDefault()} className={`flex ${isChecked.length !== 1 ? 'cursor-default' : 'cursor-pointer'} items-center`}><FontAwesomeIcon icon={faPen} className=' text-lg md:mr-3' /> <span className="hidden md:block">Edit</span></Link>
+                                    {/* <Link to={`${isChecked.length !== 0 && isChecked[0]}/update`} onClick={(e) => isChecked.length !==1 && e.preventDefault() }><FontAwesomeIcon icon={faPen} className=' text-lg mr-3' /> Edit</Link> */}
+                                </button>
+                                <button disabled={isChecked.length === 0 ? true : false} onClick={DeleteChecked} className={`bg-red-500 px-5 py-3 duration-200 ${isChecked.length === 0 ? 'opacity-0' : ' opacity-100'} text-white flex justify-center items-center rounded-md duration-200 `}>
+                                    <FontAwesomeIcon icon={faTrash} className=' text-lg md:mr-3' /> <span className="hidden md:block">Delete</span>
+                                </button>
+                                <Link to={'/add/secteur/education'} className="bg-fieldDrab-500 px-5 py-3 text-white flex justify-center items-center rounded-md">
+                                    <FontAwesomeIcon icon={faPlus} className='text-lg md:mr-3' /> <span className="hidden md:block text-sm">Ajouter Etablissment</span>
+                                </Link>
+                                {/* </div> */}
                         
-                        </div>
+                            </div>
                         
-                     :<></>}
+                            : <></>}
                 </div>
             <div className="list-content rounded-lg my-2 shadow-md overflow-hidden">
                 <div className="flex flex-col">

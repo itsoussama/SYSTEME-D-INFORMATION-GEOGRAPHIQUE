@@ -1,11 +1,11 @@
-import { faLocationDot } from "@fortawesome/free-solid-svg-icons";
+import { faArrowLeft, faLocationDot } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { realTimeStep } from "./DataEntry";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import AuthContext from './../../../../context/AuthContext';
-import MapForm from "../Map/MapForm";
-import MapFormComplet from "../Map/MapFormComplet";
+import MapForm from "../../../Map/MapForm";
+import MapFormComplet from "../../../Map/MapFormComplet";
 
 
 // api openstreetmap
@@ -41,11 +41,15 @@ function Form1({ ActvateAnimation }) {
     Douar_mere: "",
     Douar: "",
     Longitude: "",
-    Latitude: 0.1,
+    Latitude: "",
   });
 
-  const [typeDouar, setTypeDouar] = useState(1);
   let countEmptyField = 0;
+
+  const [ position, setPosition ] = useState({});
+  // const [address, setAddress] = useState("");
+  const [valueAddress, setValueAddress] = useState("");
+  const [listPlace, setListPlace] = useState([])
 
   useEffect(() => {
     setAnimation("true");
@@ -57,7 +61,7 @@ function Form1({ ActvateAnimation }) {
         ...formData,
         [e.target.id]: e.target.value,
       }));
-      setAddress(e.target.value), setValueAddress(e.target.value)
+      // setAddress(e.target.value), setValueAddress(e.target.value)
     } else {
       setFormData((formData) => ({
         ...formData,
@@ -118,29 +122,24 @@ function Form1({ ActvateAnimation }) {
   }, [formData["Type_douar"]]);
 
 
-  const [coordinate, setCoordinate] = useState({
-      lat: "",
-      lng: ""
-  });
+  // const [coordinate, setCoordinate] = useState({
+  //     lat: "",
+  //     lng: ""
+  // });
 
   const childToParent1 = (coord) => {
-      setCoordinate({
-          lat: coord.lat,
-          lng: coord.lng
-      })
+      setFormData((data) => ({...data,
+          Latitude: coord.lat,
+          Longitude: coord.lng
+      }))
     }
 
   // debut search
-  
 
-  const [ position, setPosition ] = useState({});
-  const [address, setAddress] = useState("");
-  const [valueAddress, setValueAddress] = useState("");
-  const [listPlace, setListPlace] = useState([])
 
   useEffect(()=>{
       const params = {
-          q: address,
+          q: formData.Adresse,
           format: 'json',
           addressdetails: 1,
           polygon_geojson: 0
@@ -159,7 +158,7 @@ function Form1({ ActvateAnimation }) {
               setListPlace(JSON.parse(result))
           })
           .catch((err)=>console.log("err: ", err))
-  },[address])
+  },[formData.Adresse])
 
   // console.log(position)
   //fin search
@@ -231,8 +230,8 @@ function Form1({ ActvateAnimation }) {
               type='text'
               name='Adresse'
               id='Adresse'
-              // value={formData.Adresse || ""}
-              value={valueAddress}
+              value={formData.Adresse || ""}
+              // value={valueAddress}
               className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
               onChange={handelChange}
             />
@@ -265,10 +264,7 @@ function Form1({ ActvateAnimation }) {
                     name='Type_douar'
                     checked={formData.Type_douar === "Douar" && true}
                     className='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
-                    onChange={(e) => {
-                      setTypeDouar(Number(e.currentTarget.id));
-                      handelChange(e);
-                    }}
+                    onChange={handelChange}
                   />
                   Douar
                 </label>
@@ -285,10 +281,7 @@ function Form1({ ActvateAnimation }) {
                     name='Type_douar'
                     checked={formData.Type_douar === "sous douar" && true}
                     className='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
-                    onChange={(e) => {
-                      setTypeDouar(Number(e.currentTarget.id));
-                      handelChange(e);
-                    }}
+                    onChange={ handelChange}
                   />
                   Sous douar
                 </label>
@@ -353,12 +346,13 @@ function Form1({ ActvateAnimation }) {
               </div>
             </>
           )}
+          <hr className="my-3" />
           <div className='localisation grid grid-cols-2 gap-3'>
             <span className='col-span-2 flex items-center justify-between gap-3'>
-              <p className='text-md'>Click pour marquer l ‘etablissement :</p>
+              <p className='text-sm'>Click sur la cart pour marquer l‘etablissement :</p>
               <FontAwesomeIcon
                 icon={faLocationDot}
-                className='h-6 w-6 rounded-md bg-fieldDrab-100 p-2 text-fieldDrab-500'
+                className='h-5 w-5 rounded-md bg-fieldDrab-100 p-2 text-fieldDrab-500'
               />
             </span>
             {/* <div className='input-group flex flex-col'>
@@ -382,8 +376,8 @@ function Form1({ ActvateAnimation }) {
                 type='number'
                 name='Latitude'
                 id='Latitude'
-                // value={formData.Latitude || ""}
-                value={coordinate.lat}
+                value={formData.Latitude || ""}
+                // value={coordinate.lat}
                 className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
                 onChange={handelChange}
               />
@@ -396,8 +390,8 @@ function Form1({ ActvateAnimation }) {
                 type='number'
                 name='long'
                 id='Longitude'
-                // value={formData.Longitude || ""}
-                value={coordinate.lng}
+                value={formData.Longitude || ""}
+                // value={coordinate.lng}
                 className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
                 onChange={handelChange}
               />
@@ -1796,8 +1790,12 @@ export default function OverallFrom() {
 
   return (
     <>
-      <div className='p-12'>
-        <form onSubmit={handelSubmit}>
+      <div className='p-10'>
+        <span className="space-x-2 text-fieldDrab-500 group">
+          <FontAwesomeIcon className="group-hover:-translate-x-1 transition-all" size="sm" icon={faArrowLeft} />
+            <Link to='/education' className="text-fieldDrab-500 hover:underline active:text-fieldDrab-300">Retour au tableau de bord</Link>
+          </span>
+        <form className='py-5' onSubmit={handelSubmit}>
           {showForm()}
           {/* <Data.Provider value={value}>
               <Form5 ActvateAnimation={true} />
