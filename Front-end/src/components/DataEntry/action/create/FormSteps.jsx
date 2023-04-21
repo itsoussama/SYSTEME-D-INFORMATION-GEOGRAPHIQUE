@@ -19,6 +19,11 @@ const Data = createContext({
   setDataCollection: () => {},
 });
 
+export const currentLocation = createContext({
+  currentloc: {latitude:'',longitude:''},
+  setCurrentLoc: () => {}
+})
+
 //* Todo: first step of the form
 function Form1({ ActvateAnimation }) {
   const { dataCollection, setDataCollection, setIsFormFilled, isFormFilled } =
@@ -45,7 +50,9 @@ function Form1({ ActvateAnimation }) {
 
   let countEmptyField = 0;
 
-  const [ position, setPosition ] = useState({});
+  const [curloc, setCurLoc] = useState(null)
+  let locationCord = {curloc, setCurLoc}
+  const [ position, setPosition ] = useState({lat:31.5333312, lon: -8.7666636});
   // const [address, setAddress] = useState("");
   const [valueAddress, setValueAddress] = useState("");
   const [listPlace, setListPlace] = useState([])
@@ -126,6 +133,14 @@ function Form1({ ActvateAnimation }) {
   //     lat: "",
   //     lng: ""
   // });
+
+  useEffect(() => {
+    setFormData((data) => ({...data,
+      Latitude: curloc?.latitude,
+      Longitude: curloc?.longitude
+    }))
+    curloc&&setPosition({lat:curloc?.latitude,lon:curloc?.longitude})
+  },[curloc])
 
   const childToParent1 = (coord) => {
       setFormData((data) => ({...data,
@@ -236,7 +251,7 @@ function Form1({ ActvateAnimation }) {
               onChange={handelChange}
             />
 
-          <div className={`absolute top-full bg-white border-2 border-slate-200 rounded-md space-y-3 p-5 mt-2 ${formData?.Adresse?.length > 1? 'block' : position?.display_name?'hidden':'block'} w-full max-h-56 overflow-y-scroll`}>
+          <div className={`absolute top-full bg-white border-2 border-slate-200 rounded-md space-y-3 p-5 mt-2 ${listPlace.length > 1? 'block' : 'hidden'} w-full max-h-56 overflow-y-scroll`}>
               {listPlace.map((item)=>{
                 return(
                   <ul key={item.osm_id} style={{listStyle:"none", listStyleImage: "url('../../src/assets/iconMarker/douar.png')"}}>
@@ -399,7 +414,9 @@ function Form1({ ActvateAnimation }) {
           </div>
         </div>
         <div className='map h-full w-full bg-slate-100'>
-          <div className='h-full w-full'><MapForm childToParent1={childToParent1} position={position} /></div>
+          <currentLocation.Provider value={locationCord}>
+            <div className='h-full w-full'><MapForm childToParent1={childToParent1} pos={position} /></div>
+            </currentLocation.Provider>
         </div>
       </div>
     </div>

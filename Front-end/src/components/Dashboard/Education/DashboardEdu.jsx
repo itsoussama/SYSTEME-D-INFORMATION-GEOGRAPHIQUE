@@ -109,7 +109,7 @@ function IndicatorTypeD({ title, value, icon }) {
           <FontAwesomeIcon size='xl' className='text-fieldDrab-500' icon={icon} />
         </div>
         <span className='text-7xl'>
-          <CountUp end={value} />
+          <CountUp end={value} /><span className='font-black text-6xl text-fieldDrab-600'>%</span>
         </span>
       </div>
     </div>
@@ -124,13 +124,14 @@ export default function DashboardEdu() {
     province: "Chichaoua",
     commune: "",
   });
-  const [countFonctionnel, setCountFonctionnel] = useState()
-  const [countTrans, setCountTrans] = useState()
-  const [countHeber, setCountHeber] = useState()
-  const [countInter, setCountInter] = useState()
-  const [CountCatg, setCountCatg] = useState()
-  const [CountNat, setCountNat] = useState()
-  const [CountType, setCountType] = useState()
+  const [countEdus, setCountEdus]=useState(null)
+  const [countFonctionnel, setCountFonctionnel] = useState(null)
+  const [countTrans, setCountTrans] = useState(null)
+  const [countHeber, setCountHeber] = useState(null)
+  const [countInter, setCountInter] = useState(null)
+  const [CountCatg, setCountCatg] = useState(null)
+  const [CountNat, setCountNat] = useState(null)
+  const [CountType, setCountType] = useState(null)
   const [isMobile, setIsMobile] = useState(
     window.innerWidth <= 640 ? true : false
   );
@@ -217,6 +218,27 @@ export default function DashboardEdu() {
     })
   }
 
+  const getEduCount = async () => {
+    let response = await fetch(`http://127.0.0.1:8000/api/edu/`, {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${authTokens?.access}` 
+        }
+    }) 
+    let data = await response.json()
+    if (response.status === 200) {
+        setCountEdus(data)
+    }
+    else if (response.status === 401) {
+        logoutUser()
+        // window.location.reload()
+    }
+    else { 
+        setCountEdus([])
+    }
+}
+
   const countEduSansService = () => {
     Promise.all([
       fetch(`http://127.0.0.1:8000/api/edu/count/fonctionnel/`, {
@@ -267,6 +289,7 @@ export default function DashboardEdu() {
   useEffect(() => {
     countEduSansService()
     countEduCategorie()
+    getEduCount()
   }, [])
 
   const handelSelect = (e) => {
@@ -282,8 +305,6 @@ export default function DashboardEdu() {
         }
     );
   };
-
-  let total;
 
   return (
     <>
@@ -376,22 +397,22 @@ export default function DashboardEdu() {
               title={
                 "Etablissement qui ne sont pas fonctionnel"
               }
-              value={countFonctionnel}
+              value={countFonctionnel * 100 / countEdus?.count}
               icon={faSchoolCircleExclamation}
             />
             <IndicatorTypeD
               title={"Etablissement sans internat"}
-              value={countInter}
+              value={countInter  * 100 / countEdus?.count}
               icon={faSchoolFlag}
             />
             <IndicatorTypeD
               title={"Etablissement sans hebergement"}
-              value={countHeber}
+              value={countHeber  * 100 / countEdus?.count}
               icon={faPeopleRoof}
             />
             <IndicatorTypeD
               title={"Etablissement sans transport"}
-              value={countTrans}
+              value={countTrans  * 100 / countEdus?.count}
               icon={faBus}
             />
           </div>

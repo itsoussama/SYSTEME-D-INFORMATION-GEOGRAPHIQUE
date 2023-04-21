@@ -16,7 +16,9 @@ import ListEducation from './components/Dashboard/Education/ListEducation';
 import Map from './components/Map/Map';
 import AdminRoute from './utils/AdminRoute';
 
-import ShowEducation from './components/Education.jsx/Show/showEducation';
+// import ShowEducation from './components/Education.jsx/Show/showEducation';
+import ShowEducation from './components/DataEntry/action/show/showEducation';
+import ConstructionPage from './components/ConstructionPage';
 
 function App() {
   let { user } = useContext(AuthContext)
@@ -32,6 +34,7 @@ function App() {
             <Route path='/list-education' element={<PrivateRoute user={user}><ListEducation /></PrivateRoute>} />
             <Route path='/list-education/add' element={<PrivateRoute user={user}><AdminRoute user={user}><AddEducation /></AdminRoute></PrivateRoute>} />
             <Route path='/list-education/:id/update' element={<PrivateRoute user={user}><AdminRoute user={user}><UpdateEdu /></AdminRoute></PrivateRoute>} />
+            <Route path='/education/:id/' element={<PrivateRoute user={user}><ShowEducation /></PrivateRoute>} />
             <Route path='/map' element={<Map />} />
             {/* ------------------------------------ */}
             <Route path='/' element={<PrivateRoute user={user}><Dashboard /></PrivateRoute>} />
@@ -40,6 +43,7 @@ function App() {
             <Route path='/education/:id/update' element={<PrivateRoute user={user}><DataUpdate /></PrivateRoute>} />
             {/* <Route path='/test' element={<Test />} /> */}
               <Route path='/education/:id/' element={<PrivateRoute user={user}><ShowEducation /></PrivateRoute>} />
+              <Route path='/under_contruction' element={<PrivateRoute user={user}><ConstructionPage /></PrivateRoute>} />
 
             </Routes>
 
