@@ -112,6 +112,7 @@ export default function DataHistoryTable() {
                                             <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Secteur</th>
                                             <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Date</th>
                                             <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Time</th>
+                                            <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Utilisateur</th>
                                             <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Status</th>
 
                                         </tr>
@@ -124,7 +125,14 @@ export default function DataHistoryTable() {
                                                     <td scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">{secteurs && secteurs?.find(e => e.id == edu.secteur)?.Code_secteur }</td>
                                             <td scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">{(new Date(edu?.moved_at)).toLocaleDateString()}</td>
                                             <td scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">{(new Date(edu?.moved_at)).toLocaleTimeString('fr-FR')}</td>
-                                            <td scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]"><span className="bg-red-200 py-1 px-3 text-red-700 rounded-full">Deleted</span></td>
+                                            <td scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">anonyme</td>
+                                                    <td scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">
+                                                        {
+                                                            edu?.action?.match(/delete/i) ? <span className="bg-red-200 py-1 px-3 text-red-700 rounded-full">{edu.action}</span> :
+                                                            edu.action.match(/add/i) ? <span className="bg-green-200 py-1 px-3 text-green-700 rounded-full">{edu.action}</span> :
+                                                            edu.action.match(/update/i) && <span className="bg-sky-200 py-1 px-3 text-sky-700 rounded-full">{edu.action}</span>
+                                                        }
+                                                    </td>
                                             </tr>
                                         ))}
                                     </tbody>
