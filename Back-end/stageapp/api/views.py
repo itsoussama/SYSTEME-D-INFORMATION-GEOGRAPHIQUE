@@ -34,7 +34,7 @@ from ..models import (
 )
 from .serializers import CategorieEtabEduSerializers, CommuneSerializers, EtabEduSerializers, SecteurSerializers, NatureEtabEduSerializers, SecteurEduSerializers, TypeEtabEduSerializers
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework.permissions import IsAuthenticated, IsAdminUser
+from rest_framework.permissions import IsAuthenticated, IsAdminUser, AllowAny
 from rest_framework.pagination import PageNumberPagination
 
 
@@ -196,3 +196,10 @@ def deleteEdus(request):
         Etab_education.objects.get(Code_etab_edu=id_etab).delete()
 
     return Response('Deleted')
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def countEdus(request):
+    count_edu = Etab_education.objects.count()
+    return Response(count_edu)
