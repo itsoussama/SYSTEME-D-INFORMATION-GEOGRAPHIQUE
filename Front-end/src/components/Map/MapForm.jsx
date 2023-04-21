@@ -1,13 +1,16 @@
 import { MapContainer, TileLayer, Marker, Popup, useMap} from "react-leaflet";
 import "./Map.css"
 import LocationMarker from "./LocationMarker";
-import { useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { currentLocation } from "../DataEntry/action/create/FormSteps";
+
+export const LiveLocation = createContext({liveLocation:false, setLiveLocation:()=>{}})
+
 
 function FlyToPosition(props){
     const {position} = props;
     // console.log(props)
-    console.log("ok")
+    // console.log("ok")
     const map = useMap();
 
     useEffect(()=>{
@@ -26,8 +29,9 @@ function FlyToPosition(props){
 function ButtonFlyTo(){
 
     const map = useMap();
-    const [coord, setCoord] = useState([]);
-    let {setCurLoc} = useContext(currentLocation)
+    // const [coord, setCoord] = useState([]);
+    let { setCurLoc } = useContext(currentLocation)
+    let {setLiveLocation} = useContext(LiveLocation)
     
     useEffect(() => {
       if (!map) return;
@@ -47,8 +51,10 @@ function ButtonFlyTo(){
               const latitude = location.coords.latitude;
               const longitude= location.coords.longitude
                 map.flyTo(L.latLng(latitude, longitude), map.getZoom(), { animate: true })
-                setCoord([latitude, longitude])
-                setCurLoc({latitude:latitude,longitude:longitude})
+                // setCoord([latitude, longitude])
+                // console.log(live);
+                setLiveLocation(true)
+                setCurLoc({ latitude: latitude, longitude: longitude })
 
             }
             navigator.geolocation.getCurrentPosition(onSuccess)
@@ -78,12 +84,16 @@ function ButtonFlyTo(){
 export default function MapForm({childToParent1, pos}) {
     const position = pos;
     // console.log("pos",{position})
-    console.log("position",pos)
+    // console.log("position",pos)
     const locationSelected = [pos?.lat, pos?.lon];
     const [coordinate, setCoordinate] = useState({
         lat: "",
         lng: ""
     });
+    const [liveLocation, setLiveLocation] = useState(false)
+    let value = { liveLocation, setLiveLocation }
+    const {curLoc} = useContext(currentLocation)
+
     
     const childToParent = (coord) => {
         setCoordinate({
@@ -94,6 +104,19 @@ export default function MapForm({childToParent1, pos}) {
         {childToParent1(coord)}
     }
 
+    useEffect(() => {
+        setCoordinate({
+            lat: null,
+            lng: null
+        })
+        // setLiveLocation(false)
+        
+    }, [pos])
+    
+    useEffect(() => {
+        setLiveLocation(false)
+    },[locationSelected])
+
     
     return (<>  
         <MapContainer className="mapForm relative" center={[31.5333312, -8.7666636]} zoom={9} scrollWheelZoom={true} >
@@ -101,26 +124,30 @@ export default function MapForm({childToParent1, pos}) {
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
             />
-            <Marker position={[31.5333312, -8.7666636]}>
+            {/* <Marker position={[31.5333312, -8.7666636]}>
                 <Popup>
                 province chichaoua.
                 </Popup>
-            </Marker>
-            {position && (
+            </Marker> */}
+            {position && !coordinate.lat && (
                 <Marker position={locationSelected} >
                     <Popup>
                         {position.display_name}
                     </Popup>
                 </Marker>
-            )}
+            )
+}
             {/* to fly to the position of the typed address */}
             <FlyToPosition position={position} />
 
             {/* Component of click marker */}
-            <LocationMarker childToParent={childToParent} />
 
+            {!liveLocation &&<LocationMarker childToParent={childToParent} />}
+            
             {/* to determine your location */}
-            <ButtonFlyTo />
+            <LiveLocation.Provider value={value}>
+                <ButtonFlyTo />
+            </LiveLocation.Provider>
 
         </MapContainer>
         </> 
