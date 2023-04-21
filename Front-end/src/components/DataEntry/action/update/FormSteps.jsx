@@ -11,7 +11,12 @@ import React, {
 import { Link, useNavigate, useParams } from "react-router-dom";
 import AuthContext from './../../../../context/AuthContext';
 import { realTimeStep } from "./DataUpdate";
+import MapForm from "../../../Map/MapForm";
 import '../../DataEntry.css'
+
+// api openstreetmap
+const NOMINATIM_BASE_URL = 'https://nominatim.openstreetmap.org/search?';
+
 // we will use context here as a temporary database
 // it will use the function to update data in the object from each form step
 const Data = createContext({
@@ -20,6 +25,11 @@ const Data = createContext({
   setIsFormFilled: () => { },
   setDataCollection: () => { },
 });
+
+export const currentLocation = createContext({
+  currentloc: {latitude:'',longitude:''},
+  setCurrentLoc: () => {}
+})
 
 //* Todo: first step of the form
 function Form1({ ActvateAnimation }) {
@@ -44,10 +54,15 @@ function Form1({ ActvateAnimation }) {
     Longitude: "",
     Latitude: "",
   });
-  const isDataLoaded = useRef(false);
 
-  const [typeDouar, setTypeDouar] = useState(1);
   let countEmptyField = 0;
+
+  const [curloc, setCurLoc] = useState(null)
+  let locationCord = {curloc, setCurLoc}
+  const [ position, setPosition ] = useState({lat:31.5333312, lon: -8.7666636});
+  // const [address, setAddress] = useState("");
+  const [valueAddress, setValueAddress] = useState("");
+  const [listPlace, setListPlace] = useState([])
 
   useEffect(() => {
     setAnimation("true");
@@ -59,6 +74,7 @@ function Form1({ ActvateAnimation }) {
         ...formData,
         [e.target.id]: e.target.value,
       }));
+      // setAddress(e.target.value), setValueAddress(e.target.value)
     } else {
       setFormData((formData) => ({
         ...formData,
@@ -67,12 +83,6 @@ function Form1({ ActvateAnimation }) {
     }
     // console.log(isFinite(e.target.value));
   };
-
-  // setTimeout(() => {
-  //   isDataLoaded.current = !isDataLoaded.current
-  //   console.log(isDataLoaded.current );
-
-  // }, 5000);
 
   useEffect(() => {
     setFormData({
@@ -101,7 +111,7 @@ function Form1({ ActvateAnimation }) {
         countEmptyField -= 1;
       }
     });
-    console.log(countEmptyField);
+
     if (countEmptyField == 0) {
       setDataCollection((dataCollection) => ({
         ...dataCollection,
@@ -124,6 +134,56 @@ function Form1({ ActvateAnimation }) {
     }
   }, [formData["Type_douar"]]);
 
+
+  // const [coordinate, setCoordinate] = useState({
+  //     lat: "",
+  //     lng: ""
+  // });
+
+  useEffect(() => {
+    curloc&&setFormData((data) => ({...data,
+      Latitude: curloc?.latitude,
+      Longitude: curloc?.longitude
+    }))
+    curloc&&setPosition({lat:curloc?.latitude,lon:curloc?.longitude})
+  },[curloc])
+
+  const childToParent1 = (coord) => {
+      setFormData((data) => ({...data,
+          Latitude: coord.lat,
+          Longitude: coord.lng
+      }))
+    }
+
+  // debut search
+
+
+  useEffect(()=>{
+      const params = {
+          q: formData.Adresse,
+          format: 'json',
+          addressdetails: 1,
+          polygon_geojson: 0
+      };
+
+      const queryString = new URLSearchParams(params).toString();
+      const requestOption = {
+          method: "GET",
+          redirect: "follow"
+      };
+
+      fetch(`${NOMINATIM_BASE_URL}${queryString}`, requestOption)
+          .then((response)=> response.text())
+          .then((result)=>{
+              // console.log(JSON.parse(result))
+              setListPlace(JSON.parse(result))
+          })
+          .catch((err)=>console.log("err: ", err))
+  },[formData.Adresse])
+
+  // console.log(position)
+  //fin search
+  
   return (
     <div
       className={`${animation ? "opacity-100" : "opacity-0"
@@ -182,7 +242,7 @@ function Form1({ ActvateAnimation }) {
               <option value='1'>Gmassa</option>
             </select>
           </div>
-          <div className='input-group flex flex-col'>
+          <div className='input-group relative flex flex-col'>
             <label htmlFor='Adresse' className='mb-1 text-sm'>
               Adresse
             </label>
@@ -191,9 +251,21 @@ function Form1({ ActvateAnimation }) {
               name='Adresse'
               id='Adresse'
               value={formData.Adresse || ""}
-              className='Adresse box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+              // value={valueAddress}
+              className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
               onChange={handelChange}
             />
+
+          <div className={`absolute top-full bg-white border-2 border-slate-200 rounded-md space-y-3 p-5 mt-2 ${listPlace.length > 1? 'block' : 'hidden'} w-full max-h-56 overflow-y-scroll`}>
+              {listPlace.map((item)=>{
+                return(
+                  <ul key={item.osm_id} style={{listStyle:"none", listStyleImage: "url('../../src/assets/iconMarker/douar.png')"}}>
+                      <li onClick={()=>{setValueAddress(item.display_name), setPosition(item), setListPlace([]), setFormData(data => ({...data, Adresse:item.display_name}))}}>{item.display_name}</li>
+                  </ul>
+                  ) 
+              })
+              }   
+          </div>
           </div>
           <div className='input-group flex flex-col gap-2'>
             <label htmlFor='Type_douar' className='mb-1'>
@@ -212,10 +284,7 @@ function Form1({ ActvateAnimation }) {
                     name='Type_douar'
                     checked={formData.Type_douar === "Douar" && true}
                     className='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
-                    onChange={(e) => {
-                      setTypeDouar(Number(e.currentTarget.id));
-                      handelChange(e);
-                    }}
+                    onChange={handelChange}
                   />
                   Douar
                 </label>
@@ -232,10 +301,7 @@ function Form1({ ActvateAnimation }) {
                     name='Type_douar'
                     checked={formData.Type_douar === "sous douar" && true}
                     className='h-4 w-4 border-fieldDrab-300 bg-fieldDrab-100 accent-fieldDrab-500 focus:ring-[.5px] focus:ring-fieldDrab-500'
-                    onChange={(e) => {
-                      setTypeDouar(Number(e.currentTarget.id));
-                      handelChange(e);
-                    }}
+                    onChange={ handelChange}
                   />
                   Sous douar
                 </label>
@@ -258,7 +324,7 @@ function Form1({ ActvateAnimation }) {
                 <option value='' disabled>
                   Selectionner un choix
                 </option>
-                <option value='9'>Gmassa</option>
+                <option value='1'>Gmassa</option>
               </select>
             </div>
           ) : (
@@ -277,7 +343,7 @@ function Form1({ ActvateAnimation }) {
                   <option value='' disabled>
                     Selectionner un choix
                   </option>
-                  <option value='9'>Gmassa</option>
+                  <option value='1'>Gmassa</option>
                 </select>
               </div>
               <div className='input-group flex flex-col'>
@@ -295,7 +361,7 @@ function Form1({ ActvateAnimation }) {
                   <option value='' disabled>
                     Selectionner un choix
                   </option>
-                  <option value='9'>Gmassa</option>
+                  <option value='1'>Gmassa</option>
                 </select>
               </div>
             </>
@@ -309,30 +375,43 @@ function Form1({ ActvateAnimation }) {
                 className='h-5 w-5 rounded-md bg-fieldDrab-100 p-2 text-fieldDrab-500'
               />
             </span>
-            <div className='input-group flex flex-col'>
+            {/* <div className='input-group flex flex-col'>
               <label htmlFor='Longitude' className='mb-1'>
                 Longitude
               </label>
               <input
                 type='number'
-                inputMode="decimal"
                 name='long'
                 id='Longitude'
                 value={formData.Longitude || ""}
                 className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
                 onChange={handelChange}
               />
-            </div>
+            </div> */}
             <div className='input-group flex flex-col'>
               <label htmlFor='Latitude' className='mb-1'>
-                Latitude
+              Latitude
               </label>
               <input
                 type='number'
-                inputMode="decimal"
                 name='Latitude'
                 id='Latitude'
                 value={formData.Latitude || ""}
+                // value={coordinate.lat}
+                className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
+                onChange={handelChange}
+              />
+            </div>
+            <div className='input-group flex flex-col'>
+              <label htmlFor='Longitude' className='mb-1'>
+                Longitude
+              </label>
+              <input
+                type='number'
+                name='long'
+                id='Longitude'
+                value={formData.Longitude || ""}
+                // value={coordinate.lng}
                 className='box-border h-10 w-full rounded-md border-[3px] border-fieldDrab-500 px-3 focus:outline-1 focus:outline-fieldDrab-300'
                 onChange={handelChange}
               />
@@ -340,7 +419,9 @@ function Form1({ ActvateAnimation }) {
           </div>
         </div>
         <div className='map h-full w-full bg-slate-100'>
-          <div className='h-full w-full'>map</div>
+          <currentLocation.Provider value={locationCord}>
+              <div className='h-full w-full'><MapForm childToParent1={childToParent1} pos={position} /></div>
+            </currentLocation.Provider>
         </div>
       </div>
     </div>
@@ -1671,9 +1752,11 @@ export default function EduUpdate() {
 
 
   useEffect(() => {
-    window.onbeforeunload = function () {
-      return "Data will be lost if you leave the page, are you sure?";
-    };
+    if (currentStep < 5) {
+      window.onbeforeunload = function () {
+        return "Data will be lost if you leave the page, are you sure?";
+      }   
+    }
   }, []);
 
   // check for the step and display the proper form step
@@ -1722,7 +1805,8 @@ export default function EduUpdate() {
     }
   }
 
-  const handelSubmit = async () => {
+  const handelSubmit = async (e) => {
+    e.preventDefault();
       let response = await fetch(`http://127.0.0.1:8000/api/edu/${id}/update/`, {
         method: "PUT",
         headers: {
@@ -1874,7 +1958,7 @@ export default function EduUpdate() {
             </button>
             <button
               type='button'
-              className='w-full max-w-xs rounded-md bg-fieldDrab-500 py-2 px-6 text-white hover:bg-fieldDrab-600 active:bg-fieldDrab-700 disabled:bg-fieldDrab-50 disabled:text-fieldDrab-300'
+              className={`w-full ${currentStep<1? 'hidden' : 'block'} max-w-xs rounded-md bg-fieldDrab-500 py-2 px-6 text-white hover:bg-fieldDrab-600 active:bg-fieldDrab-700 disabled:bg-fieldDrab-50 disabled:text-fieldDrab-300`}
               onClick={() => formSwitchBehavior("backward")}
             >
               retour

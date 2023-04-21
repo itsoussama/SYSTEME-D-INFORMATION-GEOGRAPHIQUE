@@ -105,7 +105,6 @@ function Form1({ ActvateAnimation }) {
       }
     });
 
-    console.log(countEmptyField);
     if (countEmptyField == 0) {
       setDataCollection((dataCollection) => ({
         ...dataCollection,
@@ -135,7 +134,7 @@ function Form1({ ActvateAnimation }) {
   // });
 
   useEffect(() => {
-    setFormData((data) => ({...data,
+    curloc&&setFormData((data) => ({...data,
       Latitude: curloc?.latitude,
       Longitude: curloc?.longitude
     }))
@@ -414,8 +413,8 @@ function Form1({ ActvateAnimation }) {
           </div>
         </div>
         <div className='map h-full w-full bg-slate-100'>
-          <currentLocation.Provider value={locationCord}>
-            <div className='h-full w-full'><MapForm childToParent1={childToParent1} pos={position} /></div>
+            <currentLocation.Provider value={locationCord}>
+              <div className='h-full w-full'><MapForm childToParent1={childToParent1} pos={position} /></div>
             </currentLocation.Provider>
         </div>
       </div>
@@ -1829,7 +1828,7 @@ export default function OverallFrom() {
             </button>
             <button
               type='button'
-              className='w-full max-w-xs rounded-md bg-fieldDrab-500 py-2 px-6 text-white hover:bg-fieldDrab-600 active:bg-fieldDrab-700 disabled:bg-fieldDrab-50 disabled:text-fieldDrab-300'
+              className={`w-full ${currentStep<1? 'hidden' : 'block'} max-w-xs rounded-md bg-fieldDrab-500 py-2 px-6 text-white hover:bg-fieldDrab-600 active:bg-fieldDrab-700 disabled:bg-fieldDrab-50 disabled:text-fieldDrab-300`}
               onClick={() => formSwitchBehavior("backward")}
             >
               retour
