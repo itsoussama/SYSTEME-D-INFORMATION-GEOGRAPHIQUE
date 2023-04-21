@@ -33,7 +33,7 @@ function ButtonFlyTo(){
       button.onAdd = function () {
         this._div = L.DomUtil.create("div");
         const buttonElement = `<div class="btnWrapper">
-        <button type="button" class="inline-block rounded-full bg-primary px-6 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal text-primary-700 transition duration-150 ease-in-out hover:bg-primary-accent-100 focus:bg-primary-accent-100 focus:outline-none focus:ring-0 active:bg-primary-accent-200">
+        <button type="button" class="inline-block rounded-full bg-white z-10 px-6 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal text-primary-700 transition duration-150 ease-in-out hover:bg-primary-accent-100 focus:bg-primary-accent-100 focus:outline-none focus:ring-0 active:bg-primary-accent-200">
         Click me to localate
         </button>
         </div>`;
@@ -59,7 +59,7 @@ function ButtonFlyTo(){
     const onSuccess = (location) =>{
         setCoord([location.coords.latitude, location.coords.longitude])
     }
-    navigator.geolocation.getCurrentPosition(onSuccess)
+    // navigator.geolocation.getCurrentPosition(onSuccess)
 
     return (coord.length && 
         <Marker position={coord}>
@@ -88,7 +88,7 @@ export default function MapForm({childToParent1, props}) {
     }
     
     return (    
-        <MapContainer className="mapForm" center={[31.5333312, -8.7666636]} zoom={9} scrollWheelZoom={true} >
+        <MapContainer className="mapForm relative" center={[31.5333312, -8.7666636]} zoom={9} scrollWheelZoom={true} >
             <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'

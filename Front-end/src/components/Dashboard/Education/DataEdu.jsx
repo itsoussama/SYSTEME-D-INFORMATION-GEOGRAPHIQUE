@@ -332,7 +332,7 @@ export const etabSanteType = {
   ],
 };
 
-export const etabSanteTypeOptions = {
+export const piePercentValueOption = {
   plugins: {
     legend: {
       display: true,
@@ -370,6 +370,11 @@ export const etabSanteTypeOptions = {
       titleSpacing: 15,
       padding: 15,
       boxPadding: 10,
+      callbacks: {
+        label: function (tooltipItems) { 
+          return tooltipItems.formattedValue + '%'
+        }
+    }
     },
   },
 };

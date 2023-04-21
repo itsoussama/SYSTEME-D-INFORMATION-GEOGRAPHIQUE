@@ -246,30 +246,30 @@ export const etabSanteOptions = {
 // };
 
 
-export const etabEduSecteur = {
-  labels: [
-    "Public",
-    "Privé",
-    "Traditionnel",
-    "Autonome",
-    "Communautaire"
-  ],
-  datasets: [
-    {
-      label: "etablissemet",
-      data: [12, 2, 5, 9, 5],
-      backgroundColor: [
-        "#f72585",
-        "#7209b7",
-        "#3a0ca3",
-        "#4361ee",
-        "#4cc9f0",
-        "#b3efb2",
-      ],
-      borderWidth: 0,
-    },
-  ],
-};
+// export const etabEduSecteur = {
+//   labels: [
+//     "Public",
+//     "Privé",
+//     "Traditionnel",
+//     "Autonome",
+//     "Communautaire"
+//   ],
+//   datasets: [
+//     {
+//       label: "etablissemet",
+//       data: [12, 2, 5, 9, 5],
+//       backgroundColor: [
+//         "#f72585",
+//         "#7209b7",
+//         "#3a0ca3",
+//         "#4361ee",
+//         "#4cc9f0",
+//         "#b3efb2",
+//       ],
+//       borderWidth: 0,
+//     },
+//   ],
+// };
 
 export const etabEduSecteurOptions = {
   plugins: {

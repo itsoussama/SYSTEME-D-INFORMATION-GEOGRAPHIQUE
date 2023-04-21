@@ -15,7 +15,7 @@ import { Bar, Doughnut, Pie } from "react-chartjs-2";
 import Header from "../Layout/Header";
 
 import {
-  etabEduSecteur,
+  // etabEduSecteur,
   etabEduSecteurOptions,
   etabSanteType,
   etabSanteTypeOptions,
@@ -134,6 +134,9 @@ export default function Dashboard() {
     commune: "",
   });
 
+  const [count, setCount] = useState()
+  const [countSecteurs, setCountSecteurs] = useState([])
+
   const [isMobile, setIsMobile] = useState(
     window.innerWidth <= 640 ? true : false
   );
@@ -155,11 +158,70 @@ export default function Dashboard() {
         }
       })
       const data = await response.json();
-      return data
+      if (response.status === 200) {
+        return data
+      }
+      else if (response.status === 401) {
+        logoutUser()
+    }
+      
     }
 
     Payload().then((CommuneData) => setCommunes(CommuneData))
   }, [])
+
+
+const countEdu = async () => {
+    let response = await fetch(`http://127.0.0.1:8000/api/edu/count/`, {
+      method: 'GET',
+      headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authTokens?.access}`
+    }
+  })
+  let data = await response.json()
+  if (response.status === 200) {
+  setCount(data)
+
+  }
+  else if (response.status === 401) {
+  logoutUser()
+  // window.location.reload()
+  }
+  else {
+  setCount([])
+  }
+
+  }
+
+  const countEduSecteur = async () => {
+    let response = await fetch(`http://127.0.0.1:8000/api/edu/count/secteurs/`, {
+      method: 'GET',
+      headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authTokens?.access}`
+    }
+  })
+  let data = await response.json()
+  if (response.status === 200) {
+    setCountSecteurs(data)
+
+  }
+  else if (response.status === 401) {
+  logoutUser()
+  // window.location.reload()
+  }
+  else {
+  setCountSecteurs([])
+  }
+
+  }
+  
+  useEffect(() => {
+    countEdu()
+    countEduSecteur()
+  }, [])
+
 
   const handelSelect = (e) => {
     setIsSelected((isSelected) =>
@@ -262,12 +324,12 @@ export default function Dashboard() {
             />
             <IndicatorTypeD
               title={"Nombre établissements d'éducation"}
-              value={30}
+              value={count}
               icon={faSchool}
             />
           </div>
           <IndicatorTypeA
-            title={"Pourcentage des différents types d'établissements santé"}
+            title={"Différents types d'établissements santé"}
             data={etabSanteType}
             options={etabSanteTypeOptions}
             gridTemplate='col-start-1 col-end-3 lg:col-start-1 lg:col-end-2'
@@ -280,7 +342,25 @@ export default function Dashboard() {
           />
           <IndicatorTypeE
             title={"Nomber d'établissements d'education par secteur"}
-            data={etabEduSecteur}
+            data={{
+              labels: countSecteurs?.map((values) => values.Secteur_edu),
+              datasets: [
+                {
+                  label: "etablissemet",
+                  // data: [12, 2, 5, 9, 5],
+                  data: countSecteurs?.map((values) => values.eduSecteurCount),
+                  backgroundColor: [
+                    "#f72585",
+                    "#7209b7",
+                    "#3a0ca3",
+                    "#4361ee",
+                    "#4cc9f0",
+                    "#b3efb2",
+                  ],
+                  borderWidth: 0,
+                },
+              ],
+            }}
             options={etabEduSecteurOptions}
             gridTemplate='col-start-1 col-end-3 lg:col-start-3 lg:col-end-4'
           />

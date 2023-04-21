@@ -1732,7 +1732,10 @@ export default function EduUpdate() {
         body: JSON.stringify(dataCollection),
       });
       if (response.status === 200) {
-        navigate("/education");
+        navigate({
+          pathname: '/education',
+          search: '?triggerUpdatedAlert=true',
+        });
         // console.log(dataCollection);
       }
 

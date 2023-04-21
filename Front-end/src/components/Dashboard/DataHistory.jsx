@@ -98,7 +98,7 @@ export default function DataHistoryTable() {
     return (
         <>
             <div className="col-span-full flex flex-col gap-2 bg-white p-9">
-            <h1 className='text-lg font-semibold sm:text-xl flex-1'>Traçabilité des modifications effectuées</h1>
+            <h1 className='text-lg font-semibold sm:text-xl flex-1'>Journal des modifications</h1>
                 <div className="list-content rounded-my shadow-md">
                     <div className="flex flex-col">
                         <div className="table-content overflow-x-auto sm:-mx-6 lg:-mx-8">
@@ -108,7 +108,7 @@ export default function DataHistoryTable() {
                                     <thead
                                         className="border-b bg-fieldDrab-500 text-white font-medium ">
                                         <tr>
-                                            <th scope="col" className="px-2 py-4 w-max max-w-xs text-center">Id</th>
+                                            <th scope="col" className="px-2 py-4 w-max max-w-xs text-center"></th>
                                             <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Secteur</th>
                                             <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Date</th>
                                             <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Time</th>

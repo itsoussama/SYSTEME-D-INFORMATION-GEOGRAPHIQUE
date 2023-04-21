@@ -15,12 +15,7 @@ import { Bar, Doughnut, Pie } from "react-chartjs-2";
 import Header from "../../Layout/Header";
 
 import {
-  etabEduSecteur,
-  etabEduSecteurOptions,
-  etabSanteType,
-  etabSanteTypeOptions,
-  typeVoirie,
-  typeVoirieOptions
+  piePercentValueOption,
 } from "./DataEdu";
 
 import CountUp from "react-countup";
@@ -28,11 +23,11 @@ import CountUp from "react-countup";
 import "./DashboardEdu.css";
 
 import {
+  faBus,
   faHome,
-  faHospital,
-  faRoad,
-  faSchool,
-  faTents
+  faPeopleRoof,
+  faSchoolCircleExclamation,
+  faSchoolFlag
 } from "@fortawesome/free-solid-svg-icons";
 import { useContext, useEffect, useState } from "react";
 
@@ -40,9 +35,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import { Alert, AlertTitle, Breadcrumbs, Typography } from "@mui/material";
 import { Link, useSearchParams } from "react-router-dom";
+import AuthContext from "../../../context/AuthContext";
 import SideBar from "../../Layout/SideBar";
 import ListEducation from "./ListEducation";
-import AuthContext from "../../../context/AuthContext";
 
 ChartJS.register(
   ArcElement,
@@ -129,17 +124,31 @@ export default function DashboardEdu() {
     province: "Chichaoua",
     commune: "",
   });
+  const [countFonctionnel, setCountFonctionnel] = useState()
+  const [countTrans, setCountTrans] = useState()
+  const [countHeber, setCountHeber] = useState()
+  const [countInter, setCountInter] = useState()
+  const [CountCatg, setCountCatg] = useState()
+  const [CountNat, setCountNat] = useState()
+  const [CountType, setCountType] = useState()
   const [isMobile, setIsMobile] = useState(
     window.innerWidth <= 640 ? true : false
   );
-  const [UrlParams] = useSearchParams();
-  const [params, setParams] = useState(Boolean(UrlParams.get('triggerAlert')))
+  const [UrlParams, setUrlParams] = useSearchParams();
   
 
   useEffect(() => {
-    setTimeout(() => {
-      setParams(Boolean(UrlParams.set('triggerAlert', '')))
-    }, 2000);
+    if (UrlParams.get('triggerAddedAlert')) { 
+      setTimeout(() => {
+        UrlParams.delete('triggerAddedAlert')
+        setUrlParams(UrlParams)
+      }, 2000);
+    } else if (UrlParams.get('triggerUpdatedAlert')) {
+      setTimeout(() => {
+        UrlParams.delete('triggerUpdatedAlert')
+        setUrlParams(UrlParams)
+      }, 2000);
+    }
   })
 
   useEffect(() => {
@@ -152,7 +161,12 @@ export default function DashboardEdu() {
         }
       })
       const data = await response.json();
-      return data
+      if (response.status === 200) {
+        return data
+      }
+      else if (response.status === 401) {
+        logoutUser()
+    }
     }
 
     Payload().then((CommuneData) => setCommunes(CommuneData))
@@ -164,6 +178,96 @@ export default function DashboardEdu() {
       setIsMobile(window.innerWidth <= 640 ? true : false);
     };
   }, [window.innerWidth]);
+
+  const countEduCategorie = () => {
+    Promise.all([
+      fetch(`http://127.0.0.1:8000/api/edu/count/categorie/`, {
+      method: 'GET',
+      headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authTokens?.access}`
+    }
+  }),
+      fetch(`http://127.0.0.1:8000/api/edu/count/type/`, {
+      method: 'GET',
+      headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authTokens?.access}`
+    }
+  }),
+      fetch(`http://127.0.0.1:8000/api/edu/count/nature/`, {
+      method: 'GET',
+      headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authTokens?.access}`
+    }
+  })
+    ]).then(([dataCategorie, dataType, dataNature]) => {
+      return Promise.all([dataCategorie.json(), dataType.json(), dataNature.json()])
+    }).then(([dataCategorieParse, dataTypeParse, dataNatureParse]) => {
+      setCountCatg(dataCategorieParse)
+      setCountType(dataTypeParse)
+      setCountNat(dataNatureParse)
+    }).catch(() => {
+      logoutUser()
+    }).catch(() => {
+      setCountCatg([])
+      setCountType([])
+      setCountNat([])
+    })
+  }
+
+  const countEduSansService = () => {
+    Promise.all([
+      fetch(`http://127.0.0.1:8000/api/edu/count/fonctionnel/`, {
+      method: 'GET',
+      headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authTokens?.access}`
+    }
+  }),
+      fetch(`http://127.0.0.1:8000/api/edu/count/transport/`, {
+      method: 'GET',
+      headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authTokens?.access}`
+    }
+  }),
+      fetch(`http://127.0.0.1:8000/api/edu/count/hebergement/`, {
+      method: 'GET',
+      headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authTokens?.access}`
+    }
+  }),
+      fetch(`http://127.0.0.1:8000/api/edu/count/internat/`, {
+      method: 'GET',
+      headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authTokens?.access}`
+    }
+  })
+    ]) .then(([dataFonctionnel, dataTransport, dataHebergement, dataInternat]) => {
+      return Promise.all([dataFonctionnel.json(), dataTransport.json(), dataHebergement.json(), dataInternat.json()])
+    }).then(([dataFonctionnelParse, dataTransportParse, dataHebergementParse, dataInternatParse]) => {
+      setCountFonctionnel(dataFonctionnelParse)
+      setCountTrans(dataTransportParse)
+      setCountHeber(dataHebergementParse)
+      setCountInter(dataInternatParse)
+    }).catch(() => {
+      logoutUser()
+    }).catch(() => {
+      setCountFonctionnel([])
+      setCountTrans([])
+      setCountHeber([])
+      setCountInter([])
+    })
+  }
+  
+  useEffect(() => {
+    countEduSansService()
+    countEduCategorie()
+  }, [])
 
   const handelSelect = (e) => {
     setIsSelected((isSelected) =>
@@ -179,17 +283,24 @@ export default function DashboardEdu() {
     );
   };
 
+  let total;
+
   return (
     <>
       <Header page='Dashboard' />
       <div className='relative bg-[#f8f9fb] flex'>
-        {console.log(params)}
-        {params? 
+        {UrlParams.get('triggerUpdatedAlert')? 
           <Alert severity="success" className="fixed top-5 right-5">
             <AlertTitle>Mise à jour réussie !</AlertTitle>
             Les informations de l'établissement ont été mises à jours
           </Alert>
           :
+          UrlParams.get('triggerAddedAlert') ?
+            <Alert severity="success" className="fixed top-5 right-5">
+              <AlertTitle>Ajouté avec succés !</AlertTitle>
+              Les informations de l'établissement ont été Ajouter
+            </Alert>
+            :
           null
         }
         <SideBar deviceRes={isMobile} />
@@ -265,41 +376,95 @@ export default function DashboardEdu() {
               title={
                 "Etablissement qui ne sont pas fonctionnel"
               }
-              value={32}
-              icon={faHospital}
+              value={countFonctionnel}
+              icon={faSchoolCircleExclamation}
             />
             <IndicatorTypeD
               title={"Etablissement sans internat"}
-              value={40}
-              icon={faTents}
+              value={countInter}
+              icon={faSchoolFlag}
             />
             <IndicatorTypeD
               title={"Etablissement sans hebergement"}
-              value={15}
-              icon={faRoad}
+              value={countHeber}
+              icon={faPeopleRoof}
             />
             <IndicatorTypeD
               title={"Etablissement sans transport"}
-              value={30}
-              icon={faSchool}
+              value={countTrans}
+              icon={faBus}
             />
           </div>
           <IndicatorTypeA
             title={"Percentage d'etablissement par categories"}
-            data={etabSanteType}
-            options={etabSanteTypeOptions}
+            data={{
+              labels: CountCatg?.map((values) => values.Categorie_etab),
+              datasets: [
+                {
+                  label: "etablissemet",
+                  // data: [12, 2, 5, 9, 5],
+                  data: CountCatg?.map((values) => ((values.eduCategorieCount * 100) / CountCatg?.reduce((t,c) => t+c.eduCategorieCount, 0)).toFixed(2)),
+                  backgroundColor: [
+                    "#f72585",
+                    "#7209b7",
+                    "#3a0ca3",
+                    "#4361ee",
+                    "#4cc9f0",
+                    "#b3efb2",
+                  ],
+                  borderWidth: 0,
+                },
+              ],
+            }}
+            options={piePercentValueOption}
             gridTemplate='col-start-1 col-end-3 lg:col-start-1 lg:col-end-2'
           />
           <IndicatorTypeA
             title={"Percentage d'etablissement par type"}
-            data={typeVoirie}
-            options={typeVoirieOptions}
+            data={{
+              labels: CountType?.map((values) => values.Type_etab),
+              datasets: [
+                {
+                  label: "etablissemet",
+                  // data: [12, 2, 5, 9, 5],
+                  data: CountType?.map((values) => ((values.eduTypeCount * 100) / CountType?.reduce((t,c) => t+c.eduTypeCount, 0)).toFixed(2)),
+                  backgroundColor: [
+                    "#f72585",
+                    "#7209b7",
+                    "#3a0ca3",
+                    "#4361ee",
+                    "#4cc9f0",
+                    "#b3efb2",
+                  ],
+                  borderWidth: 0,
+                },
+              ],
+            }}
+            options={piePercentValueOption}
             gridTemplate='col-start-1 col-end-3 lg:col-start-2 lg:col-end-3'
           />
-          <IndicatorTypeE
+          <IndicatorTypeA
             title={"Percentage d'etablissement par nature"}
-            data={etabEduSecteur}
-            options={etabEduSecteurOptions}
+            data={{
+              labels: CountNat?.map((values) => values.Nature_etab),
+              datasets: [
+                {
+                  label: "etablissemet",
+                  // data: [12, 2, 5, 9, 5],
+                  data: CountNat?.map((values) => ((values.eduNatureCount * 100) / CountNat?.reduce((t,c) => t+c.eduNatureCount, 0)).toFixed(2)),
+                  backgroundColor: [
+                    "#f72585",
+                    "#7209b7",
+                    "#3a0ca3",
+                    "#4361ee",
+                    "#4cc9f0",
+                    "#b3efb2",
+                  ],
+                  borderWidth: 0,
+                },
+              ],
+            }}
+            options={piePercentValueOption}
             gridTemplate='col-start-1 col-end-3 lg:col-start-3 lg:col-end-4'
           />
           <ListEducation />

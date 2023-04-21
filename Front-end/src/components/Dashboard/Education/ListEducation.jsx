@@ -158,8 +158,18 @@ function ListEducation() {
     function handlePage(page) {
         goToPage(page)
         setCurrentPage(page)
-        
     }
+
+    // function exportReportToExcel() {
+    //     let table = document.getElementById('table');
+    //     TableToExcel.convert(table[0], {
+    //         name: `export.xlsx`,
+    //         sheet: {
+    //           name: 'Sheet 1'
+    //         }
+    //     });
+    // }
+    
     useEffect(() => {
         document.title = 'Chichaoua | List Education'
         getEdu()
@@ -225,6 +235,7 @@ function ListEducation() {
         })
         // SecteurData()
     }, [])
+
     useEffect(() => {
         fetch(`http://127.0.0.1:8000/api/edu/?Etablissement_ar=${Search.Etb_ar}&Etablissement_fr=${Search.Etb_fr}&Fonctionne=${Search.fonc}&Nbr_Inscrit_G=${Search.inscG}&Code_etab_edu=${Search.code_edu}&Code_gresa=${Search.code_gre}&Nbr_enseignant_h=${Search.n_E_h}&Nbr_enseignant_f=${Search.n_E_f}&Nbr_Inscrit_G=${Search.inscG}&Nbr_Inscrit_F=${Search.inscF}&Code_commune=${Search.code_commune}&Code_secteur=${Search.secteur}`, 
         {
@@ -305,6 +316,7 @@ function ListEducation() {
                             <Link to={'/education/add'} className="bg-fieldDrab-500 py-3 text-white flex justify-center items-center px-3 rounded-md">
                                 <FontAwesomeIcon icon={faPlus} className='text-lg mr-3' /> Ajouter Etablissment
                             </Link>
+                            {/* <button id="btnExport" onClick={exportReportToExcel}>Export HTML Table</button> */}
                         </div>
                         
                     </div>
@@ -316,11 +328,11 @@ function ListEducation() {
                         <div className="inline-block min-w-full sm:px-6 lg:px-8">
                             <div className="overflow-hidden">
                                 
-                                <table className="min-w-full text-left text-sm font-light">
+                                <table id="table" className="min-w-full text-left text-sm font-light">
                                     <thead
                                     className="border-b bg-fieldDrab-500 text-white font-medium ">
                                     <tr>
-                                    <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[50px]"></th>
+                                    <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[50px]">#</th>
                                     <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Code Etab Edu</th>
                                     <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Code Gresa</th>
                                     <th scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">Commune</th>

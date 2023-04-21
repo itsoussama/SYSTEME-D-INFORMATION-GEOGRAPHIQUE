@@ -7,7 +7,6 @@ import AuthContext from './../../../../context/AuthContext';
 import MapForm from "../../../Map/MapForm";
 import MapFormComplet from "../../../Map/MapFormComplet";
 
-
 // api openstreetmap
 const NOMINATIM_BASE_URL = 'https://nominatim.openstreetmap.org/search?';
 
@@ -98,6 +97,7 @@ function Form1({ ActvateAnimation }) {
         countEmptyField -= 1;
       }
     });
+
     console.log(countEmptyField);
     if (countEmptyField == 0) {
       setDataCollection((dataCollection) => ({
@@ -222,7 +222,7 @@ function Form1({ ActvateAnimation }) {
               <option value='1'>Gmassa</option>
             </select>
           </div>
-          <div className='input-group flex flex-col'>
+          <div className='input-group relative flex flex-col'>
             <label htmlFor='Adresse' className='mb-1 text-sm'>
               Adresse
             </label>
@@ -236,16 +236,16 @@ function Form1({ ActvateAnimation }) {
               onChange={handelChange}
             />
 
-          </div>
-          <div>
+          <div className={`absolute top-full bg-white border-2 border-slate-200 rounded-md space-y-3 p-5 mt-2 ${formData?.Adresse?.length > 1? 'block' : position?.display_name?'hidden':'block'} w-full max-h-56 overflow-y-scroll`}>
               {listPlace.map((item)=>{
                 return(
                   <ul key={item.osm_id} style={{listStyle:"none", listStyleImage: "url('../../src/assets/iconMarker/douar.png')"}}>
-                      <li onClick={()=>{setValueAddress(item.display_name), setPosition(item), setListPlace([])}}>{item.display_name}</li>
+                      <li onClick={()=>{setValueAddress(item.display_name), setPosition(item), setListPlace([]), setFormData(data => ({...data, Adresse:item.display_name}))}}>{item.display_name}</li>
                   </ul>
                   ) 
               })
               }   
+          </div>
           </div>
           <div className='input-group flex flex-col gap-2'>
             <label htmlFor='Type_douar' className='mb-1'>
@@ -1782,9 +1782,9 @@ export default function OverallFrom() {
     if (response.status === 200) {
       navigate({
         pathname: '/education',
-        search: '?triggerAlert=true',
+        search: '?triggerAddedAlert=true',
       });
-      console.log(dataCollection);
+      // console.log(dataCollection);
     }
   };
 
