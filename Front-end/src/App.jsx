@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import './App.css';
 import Dashboard from './components/Dashboard/Dashboard';
@@ -19,12 +19,16 @@ import AdminRoute from './utils/AdminRoute';
 // import ShowEducation from './components/Education.jsx/Show/showEducation';
 import ShowEducation from './components/DataEntry/action/show/showEducation';
 import ConstructionPage from './components/ConstructionPage';
+export const menuBtn = createContext({toggelMenu:false, setToggelMenu: () => {}})
 
 function App() {
+  const [toggelMenu, setToggelMenu] = useState();
+  let value = { toggelMenu, setToggelMenu };
   let { user } = useContext(AuthContext)
 
   return (
     <div className="App">
+      <menuBtn.Provider value={value}>
       <Router>
         <AuthProvider>
 
@@ -46,9 +50,9 @@ function App() {
               <Route path='/under_contruction' element={<PrivateRoute user={user}><ConstructionPage /></PrivateRoute>} />
 
             </Routes>
-
         </AuthProvider>
       </Router>
+    </menuBtn.Provider>
     </div>
   )
 }

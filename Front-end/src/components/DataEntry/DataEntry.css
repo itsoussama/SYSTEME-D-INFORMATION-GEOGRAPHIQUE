@@ -3,7 +3,7 @@
     height: calc(100% - 72px);
 }
 
-.container > div{
+.container-bar > div{
     grid-template-columns: 1fr;
 }
 
@@ -11,7 +11,22 @@
     grid-template-columns: min-content 1fr;
     
 }
+@media(max-width: 768px) {
+    .section{
+        grid-template-columns: 1fr;
+    }
+    .form-container{
+        grid-template-rows: 1fr 1fr;
+        grid-template-columns: 1fr;
+    }
+}
 
+@media(max-width: 1180px) {
+    .form-container{
+        grid-template-rows: 1fr 1fr;
+        grid-template-columns: 1fr;
+    }
+ }
 /* .form-container .fieldset{
     grid-template-columns: ;
 } */

@@ -294,18 +294,18 @@ function ListEducation() {
           </DialogActions>
         </Dialog>
                 
-                    <div className="flex justify-center items-center gap-4 px-2 mb-5">
-                    <h1 className='text-lg font-semibold sm:text-xl flex-1'>List Etablissement d'Education</h1>
-                    {isChecked.length !== 0 ? <div className="bg-fieldDrab-50 rounded-md p-3">Select {isChecked.length}</div> : <div></div>}
+                    <div className="grid lg:flex lg:flex-row lg:justify-center lg:items-center gap-4 px-2 mb-5">
+                    <h1 className='text-lg text-left font-semibold sm:text-xl flex-1 max-lg:col-[span_1_/_span_2]'>List Etablissement d'Education</h1>
+                    {isChecked.length !== 0 ? <div className="bg-fieldDrab-50 rounded-md p-3 flex max-lg:col-[span_1_/_span_2] max-sm:col-[span_2_/_span_3]">{isChecked.length} Selected</div> : null}
                     {user.isAdmin ?
-                    <div className="actions flex gap-2">
+                    <div className="actions flex max-lg:col-[span_2_/_span_3] max-lg:place-self-end gap-2">
                         {/* <div className="searchbar hidden bg-blue-200 px-2 py-1 rounded-md">
                             <FontAwesomeIcon icon={faSearch} className='text-blue-500 mr-3 text-lg ' />
                         <input type="text" name="search" className="bg-transparent focus:outline-none " />
                         <button className="bg-sky-300 p-2 rounded-md text-sm">Search</button>
                         </div>
                         <FontAwesomeIcon icon={faSearch} className='block lg:hidden text-blue-500 mr-3 text-lg p-3 border border-blue-400 rounded-md bg-sky-200 -scale-x-100' /> */}
-                        <div className="edit hidden md:flex gap-2">
+                        <div className="edit flex md:flex gap-2">
                                 <button disabled={isChecked.length === 0 ? true : false} onClick={()=> (DeleteChecked, setValidatePopup(true))} className={`bg-red-500 px-5 py-3 duration-200 ${isChecked.length === 0 ? 'opacity-0' : ' opacity-100'} text-white flex justify-center items-center rounded-md duration-200 `}>
                                     <FontAwesomeIcon icon={faTrash} className=' text-lg md:mr-3' /> <span className="hidden md:block">Delete</span>
                                 </button>
@@ -313,8 +313,8 @@ function ListEducation() {
                                     <Link to={`/education/${isChecked.length !== 0 && isChecked[0]}/update`} onClick={(e) => isChecked.length !== 1 && e.preventDefault()} className={`flex ${isChecked.length !== 1 ? 'cursor-default' : 'cursor-pointer'} items-center`}><FontAwesomeIcon icon={faPen} className=' text-lg md:mr-3' /> <span className="hidden md:block">Edit</span></Link>
                                     {/* <Link to={`${isChecked.length !== 0 && isChecked[0]}/update`} onClick={(e) => isChecked.length !==1 && e.preventDefault() }><FontAwesomeIcon icon={faPen} className=' text-lg mr-3' /> Edit</Link> */}
                                 </button>
-                            <Link to={'/education/add'} className="bg-fieldDrab-500 py-3 text-white flex justify-center items-center px-3 rounded-md">
-                                <FontAwesomeIcon icon={faPlus} className='text-lg mr-3' /> Ajouter Etablissment
+                            <Link to={'/education/add'} className="bg-fieldDrab-500 px-5 py-3 md:py-3 text-white flex justify-center items-center md:px-3 rounded-md">
+                                <FontAwesomeIcon icon={faPlus} className='text-lg md:mr-3' /> <p className="hidden md:block">Ajouter Etablissment</p>
                             </Link>
                             {/* <button id="btnExport" onClick={exportReportToExcel}>Export HTML Table</button> */}
                         </div>
@@ -408,7 +408,7 @@ function ListEducation() {
                                 <tr key={i} className={`border-b ${i%2 !== 0 ? 'bg-white' : 'bg-fieldDrab-50'} `}>
                                     <td className="text-center flex items-center min-h-full py-5 pl-3">
                                         <Link to={`/education/${edu.Code_etab_edu}/`} className="flex items-center"><FontAwesomeIcon icon={faEye} className=' text-lg md:mr-3 text-fieldDrab-500' /></Link>
-                                        <input type="checkbox" name="action" id="" onChange={handlerCheck} className="action w-4 h-4 accent-[#d17453]" value={edu.Code_etab_edu} />
+                                        <input type="checkbox" name="action" id="" onChange={handlerCheck} className="action w-4 h-4 accent-[#d17453] ml-3" value={edu.Code_etab_edu} />
                                     </td>
                                     <td className="whitespace-nowrap px-6 py-4 font-medium">{edu.Code_etab_edu}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{edu.Code_gresa}</td>
@@ -456,7 +456,7 @@ function ListEducation() {
                         }
                         </div>
                         </div> */}
-                    <div className="flex items-center justify-between">
+                    <div className="flex mt-6 sm:mt-0 flex-col sm:flex-row items-center justify-between">
                         <div className="text-slate-400">Showing <span>{Math.ceil( currentPage * pageSize - (pageSize - 1))}</span> to <span>{Math.ceil((pageSize * currentPage) - (pageSize - Edus?.results?.length))}</span> of <span>{ Edus?.count}</span></div>
                             <div className="text-center">
                             {Math.floor(Edus?.count / pageSize) >= 1 ?

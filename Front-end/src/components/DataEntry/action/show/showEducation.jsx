@@ -95,8 +95,8 @@ function ShowEducation() {
                             </div>
                     </span>
             </div>
-            <div className="flex h-[91.5vh]">
-                <div className="etab-info w-5/12 px-4 overflow-y-auto">
+            <div className="flex flex-col md:flex-row min-h-[91.5vh] md:h-[91.5vh]">
+                <div className="etab-info w-full md:w-5/12 px-4 overflow-y-auto">
                 <div className="my-2"><Link to={`/education`} className="ml-1 pb-0.5 text-fieldDrab-800 border-b border-fieldDrab-500"><FontAwesomeIcon icon={faAngleLeft}/>  Reteur à la list</Link></div>
                 <div className="base-info my-5 shadow-md shadow-gray-100 p-3">
                     <h1 className="text-xl mb-5 w-fit border-b border-fieldDrab-500">Base information: </h1>
@@ -116,7 +116,7 @@ function ShowEducation() {
                     <p className="p-2  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Commune Fr :</span> <span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{commune && commune?.find(e => e.id === Edus.Code_commune)?.Commune_fr}</span></p>
                 </div>
                 </div>
-                <div className="map w-7/12 h-full min-h-screen fixed right-0 bg-fieldDrab-300 text-3xl">Map</div>
+                <div className="map w-full md:w-7/12 h-full min-h-screen md:fixed right-0 bg-fieldDrab-300 text-3xl">Map</div>
             </div>
         </>
     );

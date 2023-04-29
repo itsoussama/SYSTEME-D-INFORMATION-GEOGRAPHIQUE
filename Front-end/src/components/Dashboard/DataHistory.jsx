@@ -141,7 +141,7 @@ export default function DataHistoryTable() {
                         </div>
                     </div>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex mt-6 sm:mt-0 flex-col sm:flex-row items-center justify-between">
                         <div className="text-slate-400">Showing <span>{Math.ceil( currentPage * pageSize - (pageSize - 1))}</span> to <span>{Math.ceil((pageSize * currentPage) - (pageSize - edusChanges?.results?.length))}</span> of <span>{ edusChanges?.count}</span></div>
                     <div className="text-center">
                     {Math.floor(edusChanges?.count / pageSize) >= 0 ?

@@ -103,7 +103,7 @@ function IndicatorTypeC({ title, gridTemplate, data, options, deviceType }) {
 function IndicatorTypeD({ title, value, icon }) {
   return (
     <div className='flex flex-col h-full w-full justify-between gap-5 rounded-md bg-white p-9'>
-      <span className='text-start text-sm sm:text-md'>{title}</span>
+      <span className='text-start text-md'>{title}</span>
       <div className="flex justify-between gap-4">
         <div className='rounded-xl bg-fieldDrab-50 p-5'>
           <FontAwesomeIcon size='xl' className='text-fieldDrab-500' icon={icon} />
@@ -392,7 +392,7 @@ export default function DashboardEdu() {
             </div>
           </div>
           {/* Indicators for the dashbord */}
-          <div className='col-start-1 col-end-3 grid w-full h-full grid-cols-1 gap-8 text-lg font-semibold sm:grid-cols-2 xl:grid-cols-4 lg:col-start-1 lg:col-end-4'>
+          <div className='col-start-1 col-end-3 grid w-full h-full grid-cols-1 gap-8 text-lg font-semibold md:grid-cols-2 xl:grid-cols-4 lg:col-start-1 lg:col-end-4'>
             <IndicatorTypeD
               title={
                 "Etablissement qui ne sont pas fonctionnel"

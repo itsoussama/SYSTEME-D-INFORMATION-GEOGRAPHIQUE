@@ -149,7 +149,7 @@ def getEdus(request):
             Nbr_inscrit_g__gte=search_query['Nbr_Inscrit_G'] or str(0),
             Nbr_inscrit_f__gte=search_query['Nbr_Inscrit_F'] or str(0),
             Code_gresa__istartswith=search_query['Code_gresa'],
-            # Code_commune=search_query['Code_commune'] if search_query['Code_commune'] != '' else 'd',
+            # Code_commune=search_query['Code_commune'] if search_query['Code_commune'] != '' else 1,
         ).order_by('id')
         # edu = Etab_education.objects.raw(
         #     'SELECT * FROM stageapp_etab_education where id = 5')

@@ -34,7 +34,7 @@ import {
   faSchool,
   faTents
 } from "@fortawesome/free-solid-svg-icons";
-import { useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 // id you face any problem when importing Mui components try to add this code >>> optimizeDeps: { exclude: ['blip-ds/loader'] } <<< in vite.config
 import Breadcrumbs from '@mui/material/Breadcrumbs';
@@ -112,18 +112,19 @@ function IndicatorTypeC({ title, gridTemplate, data, options, deviceType }) {
 function IndicatorTypeD({ title, value, icon }) {
   return (
     <div className='flex flex-col h-full w-full justify-between gap-5 rounded-md bg-white p-9'>
-      <span className='text-start text-sm sm:text-md'>{title}</span>
+      <span className='text-start text-md'>{title}</span>
       <div className="flex justify-between gap-4">
         <div className='rounded-xl bg-fieldDrab-50 p-5'>
           <FontAwesomeIcon size='xl' className='text-fieldDrab-500' icon={icon} />
         </div>
-        <span className='text-7xl'>
+        <span className='text-7xl max-w-lg'>
           <CountUp end={value} />
         </span>
       </div>
     </div>
   );
 }
+
 
 export default function Dashboard() {
   const { user, authTokens, logoutUser } = useContext(AuthContext)
@@ -138,13 +139,13 @@ export default function Dashboard() {
   const [countSecteurs, setCountSecteurs] = useState([])
 
   const [isMobile, setIsMobile] = useState(
-    window.innerWidth <= 640 ? true : false
+    window.innerWidth <= 768 ? true : false
   );
 
   useEffect(() => {
     window.onresize = () => {
       // console.log(window.innerWidth);
-      setIsMobile(window.innerWidth <= 640 ? true : false);
+      setIsMobile(window.innerWidth <= 768 ? true : false);
     };
   }, [window.innerWidth]);
 
@@ -238,9 +239,9 @@ const countEdu = async () => {
   };
   return (
     <>
-      <Header page='Dashboard' />
+        <Header page='Dashboard' />
       <div className='relative bg-[#f8f9fb] flex'>
-        <SideBar deviceRes={isMobile} />
+        <SideBar deviceRes={isMobile} page='Dashboard' />   
         <div
           className={`indicators ${isMobile ? "m-0" : "ml-16"
             } grid h-full w-full grid-cols-2 mt-6 items-center gap-8 self-center p-5 md:px-16 md:py-4 lg:grid-cols-3`}
@@ -304,7 +305,7 @@ const countEdu = async () => {
             </div>
           </div>
           {/* Indicators for the dashbord */}
-          <div className='col-start-1 col-end-3 grid w-full h-full grid-cols-1 gap-8 text-lg font-semibold sm:grid-cols-2 xl:grid-cols-4 lg:col-start-1 lg:col-end-4'>
+          <div className='col-start-1 col-end-3 grid w-full h-full grid-cols-1 gap-8 text-lg font-semibold md:grid-cols-2 xl:grid-cols-4 lg:col-start-1 lg:col-end-4'>
             <IndicatorTypeD
               title={
                 "Nombre établissements de santé"
