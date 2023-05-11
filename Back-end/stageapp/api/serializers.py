@@ -15,14 +15,13 @@ from ..models import (
     Service_exist_edu,
     Service_exist_sante,
     Etab_sante,
-    Nature_etab_edu,
-    Categorie_etab_edu,
-    Type_etab_edu,
+    Niveau_edu,
+    Type_attachement,
+    Type_enseignement,
     Etab_education,
     Voirie,
     Voie_ferree,
     TypeVoirie,
-    MilieuVoirie,
     EtatVoirie,
     NiveauVoirie,
     Douar,
@@ -46,10 +45,10 @@ class SecteurEduSerializers(ModelSerializer):
         fields = '__all__'
 
 
-class NatureEtabEduSerializers(ModelSerializer):
+class NiveauEduSerializers(ModelSerializer):
 
     class Meta:
-        model = Nature_etab_edu
+        model = Niveau_edu
         fields = '__all__'
 
 
@@ -61,15 +60,15 @@ class SecteurSerializers(serializers.ModelSerializer):
         fields = '__all__'
 
 
-class CategorieEtabEduSerializers(ModelSerializer):
+class TypeAttachementSerializers(ModelSerializer):
     class Meta:
-        model = Categorie_etab_edu
+        model = Type_attachement
         fields = '__all__'
 
 
-class TypeEtabEduSerializers(ModelSerializer):
+class TypeEnseignementSerializers(ModelSerializer):
     class Meta:
-        model = Type_etab_edu
+        model = Type_enseignement
         fields = '__all__'
 
 

@@ -1,42 +1,64 @@
-import React, { useEffect, useState } from "react";
+// import { faCircleExclamation } from "@fortawesome/free-solid-svg-icons";
+// import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+// import { Breadcrumb, Button, Modal } from "flowbite-react";
+// import React, { useState } from "react";
 
-export default function Test() {
-  const [formData, setFormData] = useState({
-    Region: "",
-  });
+// export default function Test() {
+//   const [open, setOpen] = useState(false);
+//   const [message, setMessage] = useState('Not submited')
+//   const handelChangeAccept = () => {
+//     setMessage('Submited')
+//     onClose()
+//   }
+//   const handelChangeCancel = () => {
+//     setMessage('Not submited')
+//     onClose()
+//   }
+//     const onClick = () => {
+//       setOpen((open) => open = true)
+//     }
 
-  useEffect(() => {
-    let GetData = async () => {
-      let response = await fetch("http://127.0.0.1:8000/api/secteurs/", {
-        method: "GET",
-        headers: {
-          'content-type': 'application/json'
-        }
-      })
+//     const onClose = () => {
+//       setOpen((open) => open = false)
+//   }
 
-      const data = await response.json()
-      console.log(data);
-    };
-
-    GetData()
-  },[]);
-
-  return (
-    <>
-    <label htmlFor="Region">Region</label><br />
-      <input
-        className="border border-black"
-      type='text'
-      name='Region'
-      value={formData.Region}
-      id='Region'
-      onChange={(e) =>
-        setFormData((RegionData) => ({
-          ...RegionData,
-          [e.target.name]: e.target.value,
-        }))
-      }
-    />
-    </>
-  );
-}
+ 
+//   return (
+//     <>
+//   <Button onClick={onClick}>
+//     Toggle modal
+//   </Button>
+//   <Modal
+//     show={open}
+//     size="md"
+//     popup={true}
+//     onClose={onClose}
+//   >
+//     <Modal.Header />
+//     <Modal.Body>
+//       <div className="text-center">
+//         <FontAwesomeIcon icon={faCircleExclamation} className="mx-auto mb-4 h-14 w-14 text-gray-400 dark:text-gray-200" />
+//         <h3 className="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
+//           Are you sure you want to delete this product?
+//         </h3>
+//         <div className="flex justify-center gap-4">
+//           <Button
+//             color="failure"
+//             onClick={handelChangeAccept}
+//           >
+//             Yes, I'm sure
+//           </Button>
+//           <Button
+//             color="gray"
+//             onClick={handelChangeCancel}
+//           >
+//             No, cancel
+//           </Button>
+//         </div>
+//       </div>
+//     </Modal.Body>
+//       </Modal>
+//       <h1>{ message }</h1>
+//     </>
+//   );
+// }

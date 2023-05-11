@@ -1,0 +1,42 @@
+.filter {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.profile .profile-setting {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: -5px;
+    background-color: white;
+    border: 1px solid #e6e6e6;
+    border-radius: 7px;
+    padding: 15px 25px;
+    z-index: 10;
+}
+
+.profile .profile-setting::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 4px;
+    translate: -50% -14px;
+    width: 0;
+    border-bottom: 8px solid white;
+    border-top: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-left: 8px solid transparent;
+    z-index: 1;
+}
+
+.profile .profile-setting::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 4px;
+    translate: -50% -15px;
+    width: 0;
+    border-bottom: 8px solid #e6e6e6;
+    border-top: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-left: 8px solid transparent;
+    z-index: 1;
+}
