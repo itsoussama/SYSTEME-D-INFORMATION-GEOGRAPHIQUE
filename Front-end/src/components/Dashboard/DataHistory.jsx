@@ -142,7 +142,7 @@ export default function DataHistoryTable() {
                     </div>
                 </div>
                 <div className="flex mt-6 sm:mt-0 flex-col sm:flex-row items-center justify-between">
-                        <div className="text-slate-400">Showing <span>{Math.ceil( currentPage * pageSize - (pageSize - 1))}</span> to <span>{Math.ceil((pageSize * currentPage) - (pageSize - edusChanges?.results?.length))}</span> of <span>{ edusChanges?.count}</span></div>
+                        <div className="text-slate-400">Showing <span>{Math.ceil( currentPage * pageSize - (pageSize - 1))}</span> to <span>{Math.ceil((pageSize * currentPage) - (pageSize - edusChanges?.results?.length || 0))}</span> of <span>{ edusChanges?.count}</span></div>
                     <div className="text-center">
                     {Math.floor(edusChanges?.count / pageSize) >= 0 ?
                         <> <button disabled={!edusChanges?.previous} className={`px-4 py-2 my-5 mx-3 duration-100 ${edusChanges?.previous ? 'opacity-100' : 'opacity-0'}`} onClick={() => getPage(edusChanges.previous, currentPage - 1)}><FontAwesomeIcon className="text-fieldDrab-500" icon={faChevronLeft} /></button>

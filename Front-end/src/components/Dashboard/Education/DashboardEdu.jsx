@@ -311,13 +311,13 @@ export default function DashboardEdu() {
       <Header page='Dashboard' />
       <div className='relative bg-[#f8f9fb] flex'>
         {UrlParams.get('triggerUpdatedAlert')? 
-          <Alert severity="success" className="fixed top-5 right-5">
+          <Alert severity="success" className="fixed top-5 right-5 z-50">
             <AlertTitle>Mise à jour réussie !</AlertTitle>
             Les informations de l'établissement ont été mises à jours
           </Alert>
           :
           UrlParams.get('triggerAddedAlert') ?
-            <Alert severity="success" className="fixed top-5 right-5">
+            <Alert severity="success" className="fixed top-5 right-5 z-50">
               <AlertTitle>Ajouté avec succés !</AlertTitle>
               Les informations de l'établissement ont été Ajouter
             </Alert>
@@ -384,7 +384,7 @@ export default function DashboardEdu() {
                   // onChange={handelSelect}
                   // disabled={isSelected.province ? false : true}
                 >
-                  <option>None</option>
+                  <option>Tous</option>
                   {communes?.map((commune, i) => <option key={i} value={commune.Commune_fr}>{ commune.Commune_fr }</option>)}
 
                 </select>

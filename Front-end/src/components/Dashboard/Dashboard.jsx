@@ -298,7 +298,7 @@ const countEdu = async () => {
                   // onChange={handelSelect}
                   // disabled={isSelected.province ? false : true}
                 >
-                  <option>None</option>
+                  <option>Tous</option>
                   {communes?.map((commune, i) => <option key={i} value={commune.Commune_fr}>{ commune.Commune_fr }</option>)}
                 </select>
               </div>

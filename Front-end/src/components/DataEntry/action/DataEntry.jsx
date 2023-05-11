@@ -1,26 +1,23 @@
 import React, { createContext, useState } from "react";
-import Header from "../../../Layout/Header";
-import "./../../DataEntry.css";
+import Header from "../../Layout/Header";
+import "./../DataEntry.css";
+import OverallFrom from './FormSteps';
 import ProgressForm from "./ProgressForm";
-import EduUpdate from "./FormSteps";
+// import Test from "../../test";
 
-export const realTimeStep = createContext({
-  currentStep: 0,
-  stepsNumber: 0,
-  setCurrentStep: () => { },
-  setStepsNumber: () => { },
-});
-export default function DataUpdate() {
+export const realTimeStep = createContext({ currentStep: 0, stepsNumber: 0, setCurrentStep: () => { }, setStepsNumber: () => { } })
+export default function DataEntry() {
+
   const [currentStep, setCurrentStep] = useState(0);
   const [stepsNumber, setStepsNumber] = useState(0);
   let value = { currentStep, setCurrentStep, stepsNumber, setStepsNumber };
   return (
     <>
-      <Header page='Secteur Education / mise à jour' />
+      <Header page='Secteur Education' activeMenu={true}/>
       <div className='section grid'>
         <realTimeStep.Provider value={value}>
           <ProgressForm />
-          <EduUpdate />
+          <OverallFrom />
         </realTimeStep.Provider>
       </div>
       {/* <Test /> */}
