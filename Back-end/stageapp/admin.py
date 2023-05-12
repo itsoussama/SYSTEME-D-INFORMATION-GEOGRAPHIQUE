@@ -14,14 +14,13 @@ from .models import (
     Service_exist_edu,
     Service_exist_sante,
     Etab_sante,
-    Nature_etab_edu,
-    Categorie_etab_edu,
-    Type_etab_edu,
+    Niveau_edu,
+    Type_attachement,
+    Type_enseignement,
     Etab_education,
     Voirie,
     Voie_ferree,
     TypeVoirie,
-    MilieuVoirie,
     EtatVoirie,
     NiveauVoirie,
     Douar,
@@ -44,14 +43,13 @@ admin.site.register(Service_etab_sante)
 admin.site.register(Service_exist_sante)
 admin.site.register(Secteur_etab_edu)
 admin.site.register(Etab_sante)
-admin.site.register(Nature_etab_edu)
-admin.site.register(Categorie_etab_edu)
-admin.site.register(Type_etab_edu)
+admin.site.register(Niveau_edu)
+admin.site.register(Type_attachement)
+admin.site.register(Type_enseignement)
 admin.site.register(Etab_education)
 admin.site.register(Voirie)
 admin.site.register(Voie_ferree)
 admin.site.register(TypeVoirie)
-admin.site.register(MilieuVoirie)
 admin.site.register(EtatVoirie)
 admin.site.register(NiveauVoirie)
 admin.site.register(Douar)

@@ -14,8 +14,8 @@ class Region(models.Model):
     def Region_fr(self):
         return self.place
 
-    def __str__(self):
-        return self.Region_fr
+#     def __str__(self):
+#         return self.Region_fr
 
 
 class Province(models.Model):
@@ -53,11 +53,12 @@ class Bdt_commune(models.Model):
 
 
 class Bdt_caidat(models.Model):
-    Code_caidat = models.CharField(max_length=15)
+    Code_caidat = models.CharField(
+        max_length=15, primary_key=True, unique=True)
     Code_cercle = models.ForeignKey(Cercle, on_delete=models.CASCADE)
     Caidat_fr = models.CharField("nom de caidat", max_length=50)
     Caidat_ar = models.CharField("nom de caidat en arabe", max_length=50)
-    # Limite          = models.GeometryField()
+    # Limite          = models.MultiPointField(blank=True, null=True)
 
     def __str__(self):
         return self.Caidat_fr
@@ -65,23 +66,29 @@ class Bdt_caidat(models.Model):
 
 class Batiments_administratif(models.Model):
     Type_batiment = models.CharField(max_length=20)
-    Code_caidat = models.ForeignKey(Bdt_caidat, on_delete=models.CASCADE)
-    Code_commune = models.ForeignKey(Bdt_commune, on_delete=models.CASCADE)
-    Milieu = models.CharField(max_length=20)
+    Code_caidat = models.ForeignKey(
+        Bdt_caidat, on_delete=models.CASCADE, blank=True, null=True)
+    Code_commune = models.ForeignKey(
+        Bdt_commune, on_delete=models.CASCADE, blank=True, null=True)
+    Milieu = models.CharField(max_length=20, blank=True, null=True)
     Lieu_siege = models.CharField(max_length=100)
     Lieu_siege_statut = models.CharField(max_length=100)
     Latitude = models.TextField()
     Longitude = models.TextField()
+    # Geom                = models.PointField(blank=True, null=True)
 
     def __str__(self):
         return self.Type_batiment
 
 
 class Bdt_centre(models.Model):
-    Code_caidat = models.ForeignKey(Bdt_caidat, on_delete=models.CASCADE)
-    Code_commune = models.ForeignKey(Bdt_commune, on_delete=models.CASCADE)
+    Code_caidat = models.ForeignKey(
+        Bdt_caidat, on_delete=models.CASCADE, blank=True, null=True)
+    Code_commune = models.ForeignKey(
+        Bdt_commune, on_delete=models.CASCADE, blank=True, null=True)
     Centre_fr = models.CharField("nom de centre", max_length=50)
     Centre_ar = models.CharField("nom de centre en arabe", max_length=50)
+    # Geom        = models.PointField(blank=True, null=True)
 
     def __str__(self):
         return self.Centre_fr
@@ -90,7 +97,8 @@ class Bdt_centre(models.Model):
 class Secteurs(models.Model):
     Code_secteur = models.CharField(max_length=15, unique=True)
     Secteur = models.CharField(max_length=30)
-    Code_secteur_parent = models.ForeignKey('self', on_delete=models.CASCADE)
+    Code_secteur_parent = models.ForeignKey(
+        'self', on_delete=models.CASCADE, blank=True, null=True)
 
     def __str__(self):
         return self.Secteur
@@ -105,6 +113,13 @@ class Secteur_etab_edu(models.Model):
         return self.Secteur_edu
 
 
+class Niveau_edu(models.Model):
+    Niveau_edu = models.CharField(max_length=40)
+
+    def __str__(self):
+        return self.Niveau_edu
+
+
 class Nature_etab_edu(models.Model):
     Nature_etab = models.CharField(max_length=40)
 
@@ -112,18 +127,18 @@ class Nature_etab_edu(models.Model):
         return self.Nature_etab
 
 
-class Categorie_etab_edu(models.Model):
-    Categorie_etab = models.CharField(max_length=40)
+class Type_attachement(models.Model):
+    Type_attachement = models.CharField(max_length=40)
 
     def __str__(self):
-        return self.Categorie_etab
+        return self.Type_attachement
 
 
-class Type_etab_edu(models.Model):
-    Type_etab = models.CharField(max_length=40)
+class Type_enseignement(models.Model):
+    Type_enseignement = models.CharField(max_length=40)
 
     def __str__(self):
-        return self.Type_etab
+        return self.Type_enseignement
 
 
 class edu_changes(models.Model):
@@ -158,10 +173,11 @@ class Etab_education(models.Model):
     Etablissement_ar = models.CharField(max_length=100)
     Secteur_etab = models.ForeignKey(
         Secteur_etab_edu, on_delete=models.CASCADE)
-    Nature_etab = models.ForeignKey(Nature_etab_edu, on_delete=models.CASCADE)
-    Categorie_etab = models.ForeignKey(
-        Categorie_etab_edu, on_delete=models.CASCADE)
-    Type_etab = models.ForeignKey(Type_etab_edu, on_delete=models.CASCADE)
+    Niveau_education = models.ForeignKey(Niveau_edu, on_delete=models.CASCADE)
+    Type_attachement = models.ForeignKey(
+        Type_attachement, on_delete=models.CASCADE)
+    Type_enseignement = models.ForeignKey(
+        Type_enseignement, on_delete=models.CASCADE, blank=True, null=True)
     Fonctionne = models.CharField(max_length=3)
     Nbr_enseignant_h = models.IntegerField()
     Nbr_enseignant_f = models.IntegerField()
@@ -175,7 +191,10 @@ class Etab_education(models.Model):
     Hebergement_f = models.IntegerField()
     Longitude = models.TextField()
     Latitude = models.TextField()
-    # Geom              = models.GeometryField()
+    # Geom                = models.PointField(blank=True, null=True)
+
+    def __str__(self):
+        return self.Etablissement_fr
 
     def __str__(self):
         return self.Etablissement_fr
@@ -194,6 +213,7 @@ class Service_exist_edu(models.Model):
     Id_service_edu = models.ForeignKey(
         Service_etab_edu, on_delete=models.CASCADE)
 
+
 # voirie
 
 
@@ -202,10 +222,6 @@ class TypeVoirie(models.Model):
 
     def __str__(self):
         return self.Type_voirie
-
-
-class MilieuVoirie(models.Model):
-    Milieu_voirie = models.CharField(max_length=20)
 
     def __str__(self):
         return self.Milieu_voirie
@@ -232,7 +248,7 @@ class Voirie(models.Model):
     Nom_voirie = models.CharField(max_length=30)
     Nom_voirie_ar = models.CharField(max_length=30)
     Type = models.ForeignKey(TypeVoirie, on_delete=models.CASCADE)
-    Milieu = models.ForeignKey(MilieuVoirie, on_delete=models.CASCADE)
+    # Milieu = models.ForeignKey(MilieuVoirie, on_delete=models.CASCADE)
     Etat = models.ForeignKey(EtatVoirie, on_delete=models.CASCADE)
     Niveau = models.ForeignKey(NiveauVoirie, on_delete=models.CASCADE)
     # Geom            = models.GeometryField()
@@ -336,3 +352,23 @@ class Service_exist_sante(models.Model):
     Id_service_sante = models.ForeignKey(
         Service_etab_sante, on_delete=models.CASCADE)
     Code_etab_sante = models.ForeignKey(Etab_sante, on_delete=models.CASCADE)
+
+
+# mask_ocean
+
+class Mask_ocean(models.Model):
+    gid = models.IntegerField(primary_key=True, unique=True)
+    # Geom = models.PolygonField(blank=True, null=True)
+
+# barrages
+
+
+class Infrastructure_hydrolique(models.Model):
+    gid = models.IntegerField(primary_key=True, unique=True)
+    Code_secteur = models.ForeignKey(Secteurs, on_delete=models.CASCADE)
+    osm_id = models.CharField(max_length=15)
+    code = models.IntegerField()
+    fclass = models.CharField(max_length=20)
+    name = models.CharField(max_length=100, blank=True, null=True)
+    name_ar = models.CharField(max_length=100, blank=True, null=True)
+    # Geom = models.PointField(blank=True, null=True)

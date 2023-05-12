@@ -1,9 +1,11 @@
+from django.db.models import Count
 from rest_framework.response import Response
 from rest_framework.decorators import api_view, permission_classes, authentication_classes
 from rest_framework.authentication import BasicAuthentication
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.views import TokenObtainPairView
 from ..models import (
+    Niveau_edu,
     Region,
     Cercle,
     Batiments_administratif,
@@ -19,13 +21,14 @@ from ..models import (
     Service_exist_sante,
     Etab_sante,
     Nature_etab_edu,
-    Categorie_etab_edu,
-    Type_etab_edu,
+    # Categorie_etab_edu,
+    Type_attachement,
+    Type_enseignement,
+    # Type_etab_edu,
     Etab_education,
     Voirie,
     Voie_ferree,
     TypeVoirie,
-    MilieuVoirie,
     EtatVoirie,
     NiveauVoirie,
     Douar,
@@ -33,7 +36,7 @@ from ..models import (
     TypeEtabSante,
     edu_changes
 )
-from .serializers import CategorieEtabEduSerializers, CommuneSerializers, EtabEduSerializers, SecteurSerializers, NatureEtabEduSerializers, SecteurEduSerializers, TypeEtabEduSerializers, deleteEtabEduSerializers
+from .serializers import CommuneSerializers, EtabEduSerializers, NiveauEduSerializers, SecteurSerializers, SecteurEduSerializers, TypeAttachementSerializers, TypeEnseignementSerializers, deleteEtabEduSerializers
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.permissions import IsAuthenticated, IsAdminUser, AllowAny
 from rest_framework.pagination import PageNumberPagination
@@ -78,10 +81,10 @@ def getSecteurs(request):
 
 
 @api_view(['GET'])
-@permission_classes([IsAuthenticated])
+# @permission_classes([IsAuthenticated])
 def getNature(request):
-    nature = Nature_etab_edu.objects.all()
-    natureSerializers = NatureEtabEduSerializers(nature, many=True)
+    nature = Niveau_edu.objects.all()
+    natureSerializers = NiveauEduSerializers(nature, many=True)
     return Response(natureSerializers.data)
 
 
@@ -96,16 +99,16 @@ def getSecEtub(request):
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def getCategorie(request):
-    categorie = Categorie_etab_edu.objects.all()
-    categorieSerializers = CategorieEtabEduSerializers(categorie, many=True)
+    categorie = Type_attachement.objects.all()
+    categorieSerializers = TypeAttachementSerializers(categorie, many=True)
     return Response(categorieSerializers.data)
 
 
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def getType(request):
-    type = Type_etab_edu.objects.all()
-    typeSerializers = TypeEtabEduSerializers(type, many=True)
+    type = Type_enseignement.objects.all()
+    typeSerializers = TypeEnseignementSerializers(type, many=True)
     return Response(typeSerializers.data)
 
 
@@ -142,15 +145,26 @@ def getEdus(request):
     if None not in search_query.values():
 
         # if search_query['Etablissement_fr'] is not None and search_query['Fonctionne'] is not None and search_query['Nbr_Inscrit_G'] is not None:
-        edu = Etab_education.objects.filter(
-            Etablissement_fr__istartswith=search_query[
-                'Etablissement_fr'],
-            Fonctionne__istartswith=search_query['Fonctionne'],
-            Nbr_inscrit_g__gte=search_query['Nbr_Inscrit_G'] or str(0),
-            Nbr_inscrit_f__gte=search_query['Nbr_Inscrit_F'] or str(0),
-            Code_gresa__istartswith=search_query['Code_gresa'],
-            # Code_commune=search_query['Code_commune'] if search_query['Code_commune'] != '' else 1,
-        ).order_by('id')
+        if search_query['Code_commune'] == '':
+            edu = Etab_education.objects.filter(
+                Etablissement_fr__istartswith=search_query[
+                    'Etablissement_fr'],
+                Fonctionne__istartswith=search_query['Fonctionne'],
+                Nbr_inscrit_g__gte=search_query['Nbr_Inscrit_G'] or str(0),
+                Nbr_inscrit_f__gte=search_query['Nbr_Inscrit_F'] or str(0),
+                Code_gresa__istartswith=search_query['Code_gresa'],
+                # Code_commune=search_query['Code_commune'] if search_query['Code_commune'] != '' else 1,
+            ).order_by('id')
+        else:
+            edu = Etab_education.objects.filter(
+                Etablissement_fr__istartswith=search_query[
+                    'Etablissement_fr'],
+                Fonctionne__istartswith=search_query['Fonctionne'],
+                Nbr_inscrit_g__gte=search_query['Nbr_Inscrit_G'] or str(0),
+                Nbr_inscrit_f__gte=search_query['Nbr_Inscrit_F'] or str(0),
+                Code_gresa__istartswith=search_query['Code_gresa'],
+                Code_commune=search_query['Code_commune'],
+            ).order_by('id')
         # edu = Etab_education.objects.raw(
         #     'SELECT * FROM stageapp_etab_education where id = 5')
         result_page = pg.paginate_queryset(edu, request)
@@ -200,6 +214,7 @@ def deleteEdus(request):
 
 # soft delete
 
+
 @api_view(['GET'])
 @permission_classes([IsAdminUser, IsAuthenticated])
 def getEduChange(request):
@@ -210,64 +225,80 @@ def getEduChange(request):
     #     'SELECT * FROM stageapp_etab_education where id = 5')
     result_page = pg.paginate_queryset(eduChanges, request)
 
-    
     DeletedEduSerializers = deleteEtabEduSerializers(result_page, many=True)
     return pg.get_paginated_response(DeletedEduSerializers.data)
     # return Response(DeletedEduSerializers.data)
 
 # count etablissement edu
+
+
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def countEdus(request):
     count_edu = Etab_education.objects.count()
     return Response(count_edu)
 
-from django.db.models import Count
+
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def countEdusSecteurs(request):
-    count_edu_secteurs = Secteur_etab_edu.objects.annotate(eduSecteurCount=Count('etab_education')).values()
+    count_edu_secteurs = Secteur_etab_edu.objects.annotate(
+        eduSecteurCount=Count('etab_education')).values()
     return Response(count_edu_secteurs)
+
 
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def countEdusCategorie(request):
-    count_edu_categorie = Categorie_etab_edu.objects.annotate(eduCategorieCount=Count('etab_education')).values()
+    count_edu_categorie = Type_attachement.objects.annotate(
+        eduCategorieCount=Count('etab_education')).values()
     return Response(count_edu_categorie)
+
 
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def countEdusNature(request):
-    count_edu_nature = Nature_etab_edu.objects.annotate(eduNatureCount=Count('etab_education')).values()
+    count_edu_nature = Niveau_edu.objects.annotate(
+        eduNatureCount=Count('etab_education')).values()
     return Response(count_edu_nature)
+
 
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def countEdusTyoe(request):
-    count_edu_type = Type_etab_edu.objects.annotate(eduTypeCount=Count('etab_education')).values()
+    count_edu_type = Type_enseignement.objects.annotate(
+        eduTypeCount=Count('etab_education')).values()
     return Response(count_edu_type)
+    return Response(0)
 
 
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def countEdusFonctionnel(request):
-    count_edu_fonctionnel = Etab_education.objects.filter(Fonctionne='non').count()
+    count_edu_fonctionnel = Etab_education.objects.filter(
+        Fonctionne='non').count()
     return Response(count_edu_fonctionnel)
+
 
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def countEdusSansTransport(request):
-    count_edu_sans_trans = Etab_education.objects.filter(Transport_f=0,Transport_g=0).count()
+    count_edu_sans_trans = Etab_education.objects.filter(
+        Transport_f=0, Transport_g=0).count()
     return Response(count_edu_sans_trans)
-    
+
+
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def countEdusSansHebergment(request):
-    count_edu_sans_heber = Etab_education.objects.filter(Hebergement_f=0,Hebergement_g=0).count()
+    count_edu_sans_heber = Etab_education.objects.filter(
+        Hebergement_f=0, Hebergement_g=0).count()
     return Response(count_edu_sans_heber)
-    
+
+
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def countEdusSansInternat(request):
-    count_edu_sans_inter = Etab_education.objects.filter(Internat_f=0,Internat_g=0).count()
+    count_edu_sans_inter = Etab_education.objects.filter(
+        Internat_f=0, Internat_g=0).count()
     return Response(count_edu_sans_inter)
