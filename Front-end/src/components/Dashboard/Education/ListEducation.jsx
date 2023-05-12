@@ -365,6 +365,8 @@ function ListEducation() {
 
                                     <FontAwesomeIcon icon={faSearch} className='text-fieldDrab-500 text-lg' />
                                     <select name="code_commune" id="" onChange={searchBar} className="px-8 py-2 focus:outline-none w-10/12">
+                                    {/* <FontAwesomeIcon icon={faSearch} className='text-fieldDrab-500 text-xs md:text-lg' />
+                                    <select name="code_commune" id="" onChange={searchBar} className="text-xs md:text-base px-2 md:px-8 py-2 focus:outline-none w-10/12"> */}
                                         <option value="" disabled>Commune</option>
                                         <option value="">All</option>
                                         {commune && commune?.map((com, i) => (
@@ -421,9 +423,9 @@ function ListEducation() {
                                     {/* <td className="whitespace-nowrap px-6 py-4">{edu.Code_secteur}</td> */}
                                     <td className="whitespace-nowrap px-6 py-4">{secteurs && secteurs[0]?.Secteur}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{secetub && secetub.find(e => e.id === edu.Secteur_etab)?.Secteur_edu}</td>
-                                    <td className="whitespace-nowrap px-6 py-4">{nature && nature.find(e => e.id === edu.Nature_etab)?.Nature_etab}</td>
-                                    <td className="whitespace-nowrap px-6 py-4">{categorie && categorie.find(e => e.id === edu.Categorie_etab)?.Categorie_etab}</td>
-                                    <td className="whitespace-nowrap px-6 py-4">{type && type.find(e => e.id === edu.Type_etab)?.Type_etab}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{nature && nature.find(e => e.id === edu.Niveau_education)?.Niveau_edu}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{categorie && categorie.find(e => e.id === edu.Type_attachement)?.Type_attachement}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{type && type.find(e => e.id === edu.Type_enseignement)?.Type_enseignement}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{edu.Internat_g}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{edu.Internat_f}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{edu.Hebergement_g}</td>

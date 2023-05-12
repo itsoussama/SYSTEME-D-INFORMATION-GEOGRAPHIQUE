@@ -224,6 +224,7 @@ function ListEducation() {
     const searchBar = (e) => {
         setSearch((prev) => ({...prev, [e.target.name]: e.target.value}))
     }
+    console.log(type);
     return ( 
         <>
             <div className="px-14 py-4 bg-gray-100 head flex justify-between items-center">
@@ -367,9 +368,10 @@ function ListEducation() {
                                     {/* <td className="whitespace-nowrap px-6 py-4">{edu.Code_secteur}</td> */}
                                     <td className="whitespace-nowrap px-6 py-4">{secteurs && secteurs[0]?.Secteur}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{secetub && secetub.find(e => e.id === edu.Secteur_etab)?.Secteur_edu}</td>
-                                    <td className="whitespace-nowrap px-6 py-4">{nature && nature.find(e => e.id === edu.Nature_etab)?.Nature_etab}</td>
-                                    <td className="whitespace-nowrap px-6 py-4">{categorie && categorie.find(e => e.id === edu.Categorie_etab)?.Categorie_etab}</td>
-                                    <td className="whitespace-nowrap px-6 py-4">{type && type.find(e => e.id === edu.Type_etab)?.Type_etab}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{nature && nature.find(e => e.id === edu.Niveau_education)?.Niveau_education}</td>
+                                    <td className="whitespace-nowrap px-6 py-4">{categorie && categorie.find(e => e.id === edu.Type_attachement)?.Type_attachement}</td>
+                                    <td className="whitespace-nowrap px-6 py-4" >{console.log(type)}</td>
+                                    {/* <td className="whitespace-nowrap px-6 py-4" >{type && type.find(e => e.id === edu.Type_attachement)?.Type_attachement}</td> */}
                                     <td className="whitespace-nowrap px-6 py-4">{edu.Internat_g}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{edu.Internat_f}</td>
                                     <td className="whitespace-nowrap px-6 py-4">{edu.Hebergement_g}</td>
