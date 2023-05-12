@@ -23,7 +23,7 @@ export default function DataHistoryTable() {
         if (response.status === 200) {
             setEdusChanges(data)
             setCurrentPage(page)
-            setIsChecked([])
+            // setIsChecked([])
             let checkboxs = document.getElementsByClassName('action')
             for (let i = 0; i < checkboxs.length; i++ ) {
                     checkboxs.item(i).checked = false
@@ -35,7 +35,7 @@ export default function DataHistoryTable() {
         }
     }
     async function goToPage(page) {
-        let response = await fetch(`http://127.0.0.1:8000/deleted/edu/&page=${page}`, {
+        let response = await fetch(`http://127.0.0.1:8000/api/deleted/edu/?page=${page}`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
@@ -93,6 +93,7 @@ export default function DataHistoryTable() {
                 logoutUser()
             })
         // SecteurData()
+        console.log(secteurs);
     }, [])
 
     return (
@@ -122,10 +123,11 @@ export default function DataHistoryTable() {
                                             edusChanges?.results?.map((edu, i) => (
                                             <tr key={i}>
                                             <td scope="col" className="px-2 py-4 w-max max-w-xs text-center">{edu.id}</td>
-                                                    <td scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">{secteurs && secteurs?.find(e => e.id == edu.secteur)?.Code_secteur }</td>
+                                                    <td scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">{ edu.secteur }</td>
+                                                    {/* <td scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">{secteurs && secteurs?.find(e => e.Code_secteur == edu.Code_secteur)?.Secteur }</td> */}
                                             <td scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">{(new Date(edu?.moved_at)).toLocaleDateString()}</td>
                                             <td scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">{(new Date(edu?.moved_at)).toLocaleTimeString('fr-FR')}</td>
-                                            <td scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">anonyme</td>
+                                            <td scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">{edu.username}</td>
                                                     <td scope="col" className="px-6 py-4 min-w-[100px] md:min-w-[200px]">
                                                         {
                                                             edu?.action?.match(/delete/i) ? <span className="bg-red-200 py-1 px-3 text-red-700 rounded-full">{edu.action}</span> :
