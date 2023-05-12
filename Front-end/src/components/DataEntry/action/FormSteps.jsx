@@ -79,7 +79,6 @@ function Form1({ ActvateAnimation }) {
   };
 
   useEffect(() => {
-    console.log(dataCollection?.Code_commune);
     setFormData({
       Code_commune: dataCollection?.Code_commune || "",
       Adresse: dataCollection?.Adresse || "",
@@ -90,13 +89,17 @@ function Form1({ ActvateAnimation }) {
       Latitude: dataCollection?.Latitude || "",
       Code_secteur: 1,
     });
-    (dataCollection?.Code_commune && !dataCollection?.Adresse)&&
-    fetch(`https://nominatim.openstreetmap.org/search.php?q=${dataCollection?.Latitude},${dataCollection?.Longitude}&polygon_geojson=1&format=json`)
+  }, [dataCollection?.Code_commune]);
+
+  useEffect(() => {
+    (formData.Latitude)&&
+    fetch(`https://nominatim.openstreetmap.org/search.php?q=${formData?.Latitude},${formData?.Longitude}&polygon_geojson=1&format=json`)
     .then(response => response.json())
       .then(results => {
+        // console.log(results);
         setFormData( data => ({...data,Adresse: results[0]?.display_name}))
-})
-  }, [dataCollection?.Code_commune]);
+  }) 
+  },[formData.Latitude, formData.Longitude])
 
   useEffect(() => {
     Object.entries(formData).map((data, i) => {
@@ -1104,8 +1107,8 @@ function Form4({ ActvateAnimation }) {
   const [checkedSecteurEtab, setCheckedSecteurEtab] = useState({
     Secteur_etab: 0,
   });
-  // const [checkedNiveauEdu, setCheckedNiveauEdu] = useState({ Nature_etab: [] });
-  const [checkedNiveauEdu, setCheckedNiveauEdu] = useState({ Nature_etab: 0 });
+  // const [checkedNiveauEdu, setCheckedNiveauEdu] = useState({ Niveau_edu: [] });
+  const [checkedNiveauEdu, setCheckedNiveauEdu] = useState({ Niveau_edu: 0 });
 
   let newState;
 
@@ -1125,17 +1128,17 @@ function Form4({ ActvateAnimation }) {
 
     setCheckedNiveauEdu((prev) => ({
       ...prev,
-      Nature_etab: dataCollection.Nature_etab || "",
+      Niveau_edu: dataCollection.Niveau_edu || "",
     }));
 
-    // setCheckedNiveauEdu((prev) => ({ Nature_etab: dataCollection?.Nature_etab?.split(',') || [] }))
+    // setCheckedNiveauEdu((prev) => ({ Niveau_edu: dataCollection?.Niveau_edu?.split(',') || [] }))
   }, []);
 
   // update data in the context
   useEffect(() => {
     if (
       checkedSecteurEtab.Secteur_etab !== "" &&
-      checkedNiveauEdu.Nature_etab !== ""
+      checkedNiveauEdu.Niveau_edu !== ""
     ) {
       setDataCollection((dataCollection) => ({
         ...dataCollection,
@@ -1146,18 +1149,18 @@ function Form4({ ActvateAnimation }) {
     } else {
       setIsFormFilled((isFormFilled) => (isFormFilled = false));
     }
-    // console.log(checkedNiveauEdu.Nature_etab[0] !== undefined);
+    // console.log(checkedNiveauEdu.Niveau_edu[0] !== undefined);
 
     // console.log(Public.current.id == checkedSecteurEtab.Secteur_etab);
   }, [checkedSecteurEtab, checkedNiveauEdu]);
 
   // const handelChangeNature = (e) => {
   //   if (e.target.checked) {
-  //     setCheckedNiveauEdu((prev) => ({ [e.target.name]: [...prev.Nature_etab, e.target.value] }))
+  //     setCheckedNiveauEdu((prev) => ({ [e.target.name]: [...prev.Niveau_edu, e.target.value] }))
   //     // console.log(checkedNiveauEdu);
 
   //   } else {
-  //     newState = checkedNiveauEdu.Nature_etab.filter((niveau) => {
+  //     newState = checkedNiveauEdu.Niveau_edu.filter((niveau) => {
   //       return niveau !== e.target.value
   //     })
   //     setCheckedNiveauEdu(({ [e.target.name]: [...newState] }))
@@ -1181,7 +1184,7 @@ function Form4({ ActvateAnimation }) {
 
       <div className='space-y-2'>
         <h1 className='text-4xl font-semibold'>
-          Choisir le secteur et nature d'etablissement
+          Choisir le secteur et nature d'education
         </h1>
         <h3 className='text-base'>
           veuillez saisir tout les information sous-dessous
@@ -1298,31 +1301,31 @@ function Form4({ ActvateAnimation }) {
           </p>
           <div className='nature mt-5 grid w-full grid-cols-1 md:grid-cols-[repeat(auto-fit,_300px)] gap-6'>
             {/* <span className="input-group flex justify-center items-center">
-              <input type="checkbox" id='Creche' name='Nature_etab' value='La crèche' className="hidden peer" checked={checkedNiveauEdu?.Nature_etab?.find((value) => value === 'La crèche')&& true || false} onChange={handelChangeNature} />
+              <input type="checkbox" id='Creche' name='Niveau_edu' value='La crèche' className="hidden peer" checked={checkedNiveauEdu?.Niveau_edu?.find((value) => value === 'La crèche')&& true || false} onChange={handelChangeNature} />
                 <label htmlFor='Creche' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">
                       La crèche
                 </label>
             </span>
             <span className="input-group flex justify-center items-center">
-                <input type="checkbox" id='Pre-scolaire' name='Nature_etab' value='Pré Scolaire' className="hidden peer" checked={checkedNiveauEdu?.Nature_etab?.find((value) => value === 'Pré Scolaire')&& true || false} onChange={handelChangeNature} />
+                <input type="checkbox" id='Pre-scolaire' name='Niveau_edu' value='Pré Scolaire' className="hidden peer" checked={checkedNiveauEdu?.Niveau_edu?.find((value) => value === 'Pré Scolaire')&& true || false} onChange={handelChangeNature} />
                 <label htmlFor='Pre-scolaire' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">
                       Pré Scolaire
                 </label>
             </span>
             <span className="input-group flex justify-center items-center">
-                <input type="checkbox" id='Primaire' name='Nature_etab' value='Primaire' className="hidden peer" checked={checkedNiveauEdu?.Nature_etab?.find((value) => value === 'Primaire')&& true || false} onChange={handelChangeNature} />
+                <input type="checkbox" id='Primaire' name='Niveau_edu' value='Primaire' className="hidden peer" checked={checkedNiveauEdu?.Niveau_edu?.find((value) => value === 'Primaire')&& true || false} onChange={handelChangeNature} />
                 <label htmlFor='Primaire' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">
                       Primaire
                 </label>
             </span>
             <span className="input-group flex justify-center items-center">
-                <input type="checkbox" id='College' name='Nature_etab' value={1} className="hidden peer" checked={checkedNiveauEdu?.Nature_etab?.find((value) => value === '1')&& true || false} onChange={handelChangeNature} />
+                <input type="checkbox" id='College' name='Niveau_edu' value={1} className="hidden peer" checked={checkedNiveauEdu?.Niveau_edu?.find((value) => value === '1')&& true || false} onChange={handelChangeNature} />
                 <label htmlFor='College' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">
                       Collége
                 </label>
             </span>
             <span className="input-group flex justify-center items-center">
-                <input type="checkbox" id='Lycee' name='Nature_etab' value='Lycée' className="hidden peer" checked={checkedNiveauEdu?.Nature_etab?.find((value) => value === 'Lycée')&& true || false} onChange={handelChangeNature} />
+                <input type="checkbox" id='Lycee' name='Niveau_edu' value='Lycée' className="hidden peer" checked={checkedNiveauEdu?.Niveau_edu?.find((value) => value === 'Lycée')&& true || false} onChange={handelChangeNature} />
                 <label htmlFor='Lycee' className="inline-flex justify-center items-center rounded-md text-center peer-checked:bg-fieldDrab-500 peer-checked:text-white bg-[#F9F0D6] text-black w-full h-full px-12 py-3">
                       Lycée
                 </label>
@@ -1331,10 +1334,10 @@ function Form4({ ActvateAnimation }) {
               <input
                 type='checkbox'
                 id='Creche'
-                name='Nature_etab'
+                name='Niveau_edu'
                 value={1}
                 className='peer hidden'
-                checked={(checkedNiveauEdu?.Nature_etab === 1 && true) || false}
+                checked={(checkedNiveauEdu?.Niveau_edu === 1 && true) || false}
                 onChange={handelChangeNature}
               />
               <label
@@ -1348,10 +1351,10 @@ function Form4({ ActvateAnimation }) {
               <input
                 type='checkbox'
                 id='Prescolaire'
-                name='Nature_etab'
+                name='Niveau_edu'
                 value={2}
                 className='peer hidden'
-                checked={(checkedNiveauEdu?.Nature_etab === 2 && true) || false}
+                checked={(checkedNiveauEdu?.Niveau_edu === 2 && true) || false}
                 onChange={handelChangeNature}
               />
               <label
@@ -1365,10 +1368,10 @@ function Form4({ ActvateAnimation }) {
               <input
                 type='checkbox'
                 id='sec_collegial'
-                name='Nature_etab'
+                name='Niveau_edu'
                 value={3}
                 className='peer hidden'
-                checked={(checkedNiveauEdu?.Nature_etab === 3 && true) || false}
+                checked={(checkedNiveauEdu?.Niveau_edu === 3 && true) || false}
                 onChange={handelChangeNature}
               />
               <label
@@ -1382,10 +1385,10 @@ function Form4({ ActvateAnimation }) {
               <input
                 type='checkbox'
                 id='sec_qualifiant'
-                name='Nature_etab'
+                name='Niveau_edu'
                 value={4}
                 className='peer hidden'
-                checked={(checkedNiveauEdu?.Nature_etab === 4 && true) || false}
+                checked={(checkedNiveauEdu?.Niveau_edu === 4 && true) || false}
                 onChange={handelChangeNature}
               />
               <label
@@ -1409,10 +1412,10 @@ function Form5({ ActvateAnimation }) {
 
   const [animation, setAnimation] = useState(false);
   const [checkedTypeAttachement, setCheckedTypeAttachement] = useState({
-    Categorie_etab: 1,
+    Type_attachement: 1,
   });
   const [checkedTypeEnseignement, setCheckedTypeEnseignement] = useState({
-    Type_etab: "",
+    Type_enseignement: "",
   });
 
   let newState;
@@ -1428,23 +1431,23 @@ function Form5({ ActvateAnimation }) {
   useEffect(() => {
     setCheckedTypeAttachement((prev) => ({
       ...prev,
-      Categorie_etab: dataCollection.Categorie_etab || 1,
+      Type_attachement: dataCollection.Type_attachement || 1,
     }));
     setCheckedTypeEnseignement((prev) => ({
       ...prev,
-      Type_etab: dataCollection.Type_etab || "",
+      Type_enseignement: dataCollection.Type_enseignement || "",
     }));
 
-    // setCheckedTypeEnseignement((prev) =>({Type_etab: dataCollection?.Type_etab?.split(',')||[]}))
+    // setCheckedTypeEnseignement((prev) =>({Type_enseignement: dataCollection?.Type_enseignement?.split(',')||[]}))
   }, []);
 
   // update data in the context
   useEffect(() => {
     if (
-      checkedTypeAttachement.Categorie_etab !== "" &&
-      checkedTypeEnseignement.Type_etab !== ""
+      checkedTypeAttachement.Type_attachement !== "" &&
+      checkedTypeEnseignement.Type_enseignement !== ""
     ) {
-      // setParseType((parse) => ({Type:checkedTypeEnseignement.Type_etab.toString()}))
+      // setParseType((parse) => ({Type:checkedTypeEnseignement.Type_enseignement.toString()}))
       setDataCollection((dataCollection) => ({
         ...dataCollection,
         ...checkedTypeAttachement,
@@ -1455,14 +1458,14 @@ function Form5({ ActvateAnimation }) {
       setIsFormFilled((isFormFilled) => (isFormFilled = false));
     }
 
-    // console.log(Public.current.id == checkedTypeAttachement.Categorie_etab);
+    // console.log(Public.current.id == checkedTypeAttachement.Type_attachement);
   }, [checkedTypeAttachement, checkedTypeEnseignement]);
 
   // const handelChangeType = (e) => {
   //   if (e.target.checked) {
-  //     setCheckedTypeEnseignement((prev) => ({ [e.target.name]: [...prev.Type_etab, e.target.value] }))
+  //     setCheckedTypeEnseignement((prev) => ({ [e.target.name]: [...prev.Type_enseignement, e.target.value] }))
   //   } else {
-  //     newState = checkedTypeEnseignement.Type_etab.filter((type) => {
+  //     newState = checkedTypeEnseignement.Type_enseignement.filter((type) => {
   //       return type !== e.target.value
   //     })
   //     // console.log(newState);
@@ -1504,11 +1507,11 @@ function Form5({ ActvateAnimation }) {
             <input
               type='radio'
               id='Independent'
-              name='Categorie_etab'
+              name='Type_attachement'
               value={1}
               className='peer hidden'
               checked={
-                (checkedTypeAttachement?.Categorie_etab === 1 && true) || false
+                (checkedTypeAttachement?.Type_attachement === 1 && true) || false
               }
               onChange={handelChangeCategorie}
             />
@@ -1523,11 +1526,11 @@ function Form5({ ActvateAnimation }) {
             <input
               type='radio'
               id='Ecole_mere'
-              name='Categorie_etab'
+              name='Type_attachement'
               value={2}
               className='peer hidden'
               checked={
-                (checkedTypeAttachement?.Categorie_etab === 2 && true) || false
+                (checkedTypeAttachement?.Type_attachement === 2 && true) || false
               }
               onChange={handelChangeCategorie}
             />
@@ -1542,11 +1545,11 @@ function Form5({ ActvateAnimation }) {
             <input
               type='radio'
               id='EcoleSatellite'
-              name='Categorie_etab'
+              name='Type_attachement'
               value={3}
               className='peer hidden'
               checked={
-                (checkedTypeAttachement?.Categorie_etab === 3 && true) || false
+                (checkedTypeAttachement?.Type_attachement === 3 && true) || false
               }
               onChange={handelChangeCategorie}
             />
@@ -1561,11 +1564,11 @@ function Form5({ ActvateAnimation }) {
             <input
               type='radio'
               id='Principale'
-              name='Categorie_etab'
+              name='Type_attachement'
               value={4}
               className='peer hidden'
               checked={
-                (checkedTypeAttachement?.Categorie_etab === 4 && true) || false
+                (checkedTypeAttachement?.Type_attachement === 4 && true) || false
               }
               onChange={handelChangeCategorie}
             />
@@ -1580,11 +1583,11 @@ function Form5({ ActvateAnimation }) {
             <input
               type='radio'
               id='Annexe'
-              name='Categorie_etab'
+              name='Type_attachement'
               value={5}
               className='peer hidden'
               checked={
-                (checkedTypeAttachement?.Categorie_etab === 5 && true) || false
+                (checkedTypeAttachement?.Type_attachement === 5 && true) || false
               }
               onChange={handelChangeCategorie}
             />
@@ -1599,11 +1602,11 @@ function Form5({ ActvateAnimation }) {
             <input
               type='radio'
               id='RattacheMosque'
-              name='Categorie_etab'
+              name='Type_attachement'
               value={6}
               className='peer hidden'
               checked={
-                (checkedTypeAttachement?.Categorie_etab === 6 && true) || false
+                (checkedTypeAttachement?.Type_attachement === 6 && true) || false
               }
               onChange={handelChangeCategorie}
             />
@@ -1625,11 +1628,11 @@ function Form5({ ActvateAnimation }) {
             <input
               type='checkbox'
               id='General'
-              name='Type_etab'
+              name='Type_enseignement'
               value={1}
               className='peer hidden'
               checked={
-                (checkedTypeEnseignement?.Type_etab === 1 && true) || false
+                (checkedTypeEnseignement?.Type_enseignement === 1 && true) || false
               }
               onChange={handelChangeType}
             />
@@ -1644,11 +1647,11 @@ function Form5({ ActvateAnimation }) {
             <input
               type='checkbox'
               id='Technique'
-              name='Type_etab'
+              name='Type_enseignement'
               value={2}
               className='peer hidden'
               checked={
-                (checkedTypeEnseignement?.Type_etab === 2 && true) || false
+                (checkedTypeEnseignement?.Type_enseignement === 2 && true) || false
               }
               onChange={handelChangeType}
             />
@@ -1663,11 +1666,11 @@ function Form5({ ActvateAnimation }) {
             <input
               type='checkbox'
               id='Agriculture'
-              name='Type_etab'
+              name='Type_enseignement'
               value={3}
               className='peer hidden'
               checked={
-                (checkedTypeEnseignement?.Type_etab === 3 && true) || false
+                (checkedTypeEnseignement?.Type_enseignement === 3 && true) || false
               }
               onChange={handelChangeType}
             />
@@ -1682,11 +1685,11 @@ function Form5({ ActvateAnimation }) {
             <input
               type='checkbox'
               id='Assil'
-              name='Type_etab'
+              name='Type_enseignement'
               value={4}
               className='peer hidden'
               checked={
-                (checkedTypeEnseignement?.Type_etab === 4 && true) || false
+                (checkedTypeEnseignement?.Type_enseignement === 4 && true) || false
               }
               onChange={handelChangeType}
             />
@@ -1701,11 +1704,11 @@ function Form5({ ActvateAnimation }) {
             <input
               type='checkbox'
               id='Attik'
-              name='Type_etab'
+              name='Type_enseignement'
               value={5}
               className='peer hidden'
               checked={
-                (checkedTypeEnseignement?.Type_etab === 5 && true) || false
+                (checkedTypeEnseignement?.Type_enseignement === 5 && true) || false
               }
               onChange={handelChangeType}
             />
@@ -1853,7 +1856,6 @@ export default function OverallFrom() {
   };
 
   useEffect(() => {
-    console.log(id);
     if (id) {
       Promise.all([
         fetch(`http://127.0.0.1:8000/api/edu/${id}/`, {

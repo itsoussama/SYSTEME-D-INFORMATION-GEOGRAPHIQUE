@@ -1055,7 +1055,7 @@ function Form4({ ActvateAnimation }) {
       {/* {console.log(CheckForSelectedSecteur())} */}
 
       <div className='space-y-2'>
-        <h1 className='text-4xl font-semibold'>Choisir le secteur et nature d'etablissement</h1>
+        <h1 className='text-4xl font-semibold'>Choisir le secteur et niveau d'education</h1>
         <h3 className='text-base'>
           veuillez saisir tout les information sous-dessous
         </h3>

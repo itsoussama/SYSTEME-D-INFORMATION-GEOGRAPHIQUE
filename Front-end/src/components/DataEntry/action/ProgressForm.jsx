@@ -54,7 +54,6 @@ export default function ProgressForm() {
 
   useEffect(() => {
     window.onresize = () => {
-      console.log(window.innerWidth);
       window.innerWidth <= 768 ? setMediaSize(true) : setMediaSize(false)
     }
   },[window.innerWidth])

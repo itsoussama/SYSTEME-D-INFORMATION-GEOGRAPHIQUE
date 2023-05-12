@@ -58,7 +58,12 @@ function IndicatorTypeA({ title, gridTemplate, data, options }) {
       <span className='text-lg font-semibold sm:text-xl'>{title}</span>
       <div className='flex justify-center w-full min-w-[12rem] h-fit max-h-[19rem] space-y-5'>
         <div className='hidden'>hidden</div>
-        <Doughnut data={data} options={options} />
+        {
+          data.datasets.find(d => d).data?.length ?
+          <Doughnut data={data} options={options} /> 
+            :
+            <span className="text-slate-500 text-lg md:text-xl h-52 text-center flex items-center justify-center">Pas de données disponibles pour le moment</span>
+        }
       </div>
     </div>
   );
@@ -71,7 +76,12 @@ function IndicatorTypeE({ title, gridTemplate, data, options }) {
       <span className='text-lg font-semibold sm:text-xl'>{title}</span>
       <div className='flex justify-center w-full min-w-[12rem] h-fit max-h-[19rem] space-y-5'>
         <div className='hidden'>hidden</div>
-        <Pie data={data} options={options} />
+        {
+          data.datasets.find(d => d).data?.length?
+            <Pie data={data} options={options} />
+            :
+            <span className="text-slate-500 text-lg md:text-xl h-52 text-center flex items-center justify-center">Pas de données disponibles pour le moment</span>
+        }
       </div>
     </div>
   );
@@ -133,7 +143,7 @@ export default function DashboardEdu() {
   const [CountNat, setCountNat] = useState(null)
   const [CountType, setCountType] = useState(null)
   const [isMobile, setIsMobile] = useState(
-    window.innerWidth <= 640 ? true : false
+    window.innerWidth <= 768 ? true : false
   );
   const [UrlParams, setUrlParams] = useSearchParams();
   

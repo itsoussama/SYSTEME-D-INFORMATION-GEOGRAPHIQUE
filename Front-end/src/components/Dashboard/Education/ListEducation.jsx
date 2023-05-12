@@ -36,7 +36,6 @@ function ListEducation() {
 
         if (checked) {
             setIsChecked([...isChecked, value])
-            console.log([...isChecked]);
         }else {
             setIsChecked(isChecked.filter((e) => e !== value))
         }
@@ -115,7 +114,6 @@ function ListEducation() {
     }
     async function DeleteChecked() {
         if (isChecked.length !== 0 ) {
-                console.log("Deleted");
                 let response = await fetch('http://127.0.0.1:8000/api/edu/deleteedus/', {
                     method: 'POST',
                     headers: {

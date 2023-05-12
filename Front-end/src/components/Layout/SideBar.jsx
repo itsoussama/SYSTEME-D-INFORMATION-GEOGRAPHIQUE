@@ -23,7 +23,6 @@ export default function SideBar({ deviceRes, page }) {
 
   useEffect(() => {
     toggelMenu? setMenuVisability(true) : setMenuVisability(false)
-    console.log(menuVisability);
   }, [toggelMenu])
   
   return (
