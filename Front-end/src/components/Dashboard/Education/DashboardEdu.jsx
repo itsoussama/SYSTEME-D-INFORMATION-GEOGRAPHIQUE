@@ -24,6 +24,7 @@ import "./DashboardEdu.css";
 
 import {
   faBus,
+  faCircleExclamation,
   faHome,
   faPeopleRoof,
   faSchoolCircleExclamation,
@@ -62,7 +63,10 @@ function IndicatorTypeA({ title, gridTemplate, data, options }) {
           data.datasets.find(d => d).data?.length ?
           <Doughnut data={data} options={options} /> 
             :
-            <span className="text-slate-500 text-lg md:text-xl h-52 text-center flex items-center justify-center">Pas de données disponibles pour le moment</span>
+            <span className="text-slate-400 text-lg md:text-xl h-52 text-center flex flex-col items-center justify-center gap-y-5">
+            <FontAwesomeIcon icon={faCircleExclamation} size="2xl" />
+            Pas de données disponibles pour le moment
+          </span>
         }
       </div>
     </div>
@@ -80,7 +84,10 @@ function IndicatorTypeE({ title, gridTemplate, data, options }) {
           data.datasets.find(d => d).data?.length?
             <Pie data={data} options={options} />
             :
-            <span className="text-slate-500 text-lg md:text-xl h-52 text-center flex items-center justify-center">Pas de données disponibles pour le moment</span>
+            <span className="text-slate-400 text-lg md:text-xl h-52 text-center flex flex-col items-center justify-center gap-y-5">
+            <FontAwesomeIcon icon={faCircleExclamation} size="2xl" />
+            Pas de données disponibles pour le moment
+          </span>
         }
       </div>
     </div>
@@ -427,9 +434,9 @@ export default function DashboardEdu() {
             />
           </div>
           <IndicatorTypeA
-            title={"Percentage d'etablissement par categories"}
+            title={"Percentage d'etablissement par type d'attachement"}
             data={{
-              labels: CountCatg?.map((values) => values.Categorie_etab),
+              labels: CountCatg?.map((values) => values.Type_attachement),
               datasets: [
                 {
                   label: "etablissemet",
@@ -451,9 +458,9 @@ export default function DashboardEdu() {
             gridTemplate='col-start-1 col-end-3 lg:col-start-1 lg:col-end-2'
           />
           <IndicatorTypeA
-            title={"Percentage d'etablissement par type"}
+            title={"Percentage d'etablissement par type d'enseignement"}
             data={{
-              labels: CountType?.map((values) => values.Type_etab),
+              labels: CountType?.map((values) => values.Type_enseignement),
               datasets: [
                 {
                   label: "etablissemet",
@@ -475,9 +482,9 @@ export default function DashboardEdu() {
             gridTemplate='col-start-1 col-end-3 lg:col-start-2 lg:col-end-3'
           />
           <IndicatorTypeA
-            title={"Percentage d'etablissement par nature"}
+            title={"Percentage d'etablissement par niveau"}
             data={{
-              labels: CountNat?.map((values) => values.Nature_etab),
+              labels: CountNat?.map((values) => values.Niveau_edu),
               datasets: [
                 {
                   label: "etablissemet",

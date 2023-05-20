@@ -1,1 +1,0 @@
-this a directory for the backend side of the application

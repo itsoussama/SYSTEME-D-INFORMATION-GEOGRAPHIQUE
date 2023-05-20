@@ -23,12 +23,12 @@ export default function ProgressForm() {
     },
     {
       step: 4,
-      label: "Choisir le catégorie et Type d’etablissement",
+      label: "Choisir le secteur et nature d'education",
       formFilled: false,
     },
     {
       step: 5,
-      label: "Choisir le catégorie et Type d’etablissement",
+      label: "Choisir le type d'attachement et d'enseignement d’etablissement",
       formFilled: false,
     },
   ]);

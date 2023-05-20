@@ -37,7 +37,7 @@ export default function Header({page, activeMenu}) {
       <div className='profile flex items-center gap-3 z-50'>
         <span className='text-xs text-right'>Bonjour, {user.name}</span>
         <div
-          className='user-img relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#D9D9D9]'
+          className='user-img relative flex h-8 w-8 flex-shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#D9D9D9]'
           ref={profileStg}
         >
           <img

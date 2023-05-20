@@ -4,6 +4,9 @@ import { useContext, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import userImg from './../../../../assets/user.png';
 import AuthContext from './../../../../context/AuthContext';
+import Header from "../../../Layout/Header";
+import MapForm from "../../../Map/MapForm";
+import Map from "../../../Map/Map";
 function ShowEducation() {
     const {user,authTokens,logoutUser} = useContext(AuthContext)
     const [Edus, setEdus] = useState(null)
@@ -86,7 +89,7 @@ function ShowEducation() {
     }, [])
     return ( 
         <>
-        <div className="px-14 py-4 bg-gray-100 head flex justify-between items-center">
+        {/* <div className="px-14 py-4 bg-gray-100 head flex justify-between items-center">
                     <p className="text-xs md:text-lg">Etablissement Education information</p>
                     <span className="flex items-center md:gap-5">
                         <p className="text-xs md:text-lg mr-1">Salut, {user?.name}</p>
@@ -94,7 +97,8 @@ function ShowEducation() {
                                 <img src={userImg} alt="" className="w-1/3 md:w-1/2" />
                             </div>
                     </span>
-            </div>
+            </div> */}
+            <Header page={"Etablissement Education information"} activeMenu={true} />
             <div className="flex flex-col md:flex-row min-h-[91.5vh] md:h-[91.5vh]">
                 <div className="etab-info w-full md:w-5/12 px-4 overflow-y-auto">
                 <div className="my-2"><Link to={`/education`} className="ml-1 pb-0.5 text-fieldDrab-800 border-b border-fieldDrab-500"><FontAwesomeIcon icon={faAngleLeft}/>  Reteur à la list</Link></div>
@@ -116,7 +120,11 @@ function ShowEducation() {
                     <p className="p-2  text-sm px-5 cursor-default w-full flex items-center"><span className="w-6/12">Commune Fr :</span> <span className="w-5/12 text-center text-base ml-5 border-b border-fieldDrab-500 px-4 py-1.5">{commune && commune?.find(e => e.id === Edus.Code_commune)?.Commune_fr}</span></p>
                 </div>
                 </div>
-                <div className="map w-full md:w-7/12 h-full min-h-screen md:fixed right-0 bg-fieldDrab-300 text-3xl">Map</div>
+                <div className="map w-full md:w-7/12 h-full min-h-screen md:fixed right-0 bg-fieldDrab-300 text-3xl">
+              { Edus &&
+              <div className='h-full w-full'><Map position={[parseFloat(Edus?.Latitude), parseFloat(Edus?.Longitude)]} /></div>}
+          
+                </div>
             </div>
         </>
     );

@@ -28,6 +28,7 @@ import CountUp from "react-countup";
 import "./Dashboard.css";
 
 import {
+  faCircleExclamation,
   faHome,
   faHospital,
   faRoad,
@@ -71,7 +72,10 @@ function IndicatorTypeA({ title, gridTemplate, data, options }) {
           data.datasets.find(d => d).data?.length ?
           <Doughnut data={data} options={options} /> 
             :
-            <span className="text-slate-500 text-lg md:text-xl h-52 text-center flex items-center justify-center">Pas de données disponibles pour le moment</span>
+            <span className="text-slate-400 text-lg md:text-xl h-52 text-center flex flex-col items-center justify-center gap-y-5">
+              <FontAwesomeIcon icon={faCircleExclamation} size="2xl" />
+              Pas de données disponibles pour le moment
+            </span>
         }
       </div>
     </div>
@@ -89,7 +93,10 @@ function IndicatorTypeE({ title, gridTemplate, data, options }) {
           data.datasets.find(d => d).data?.length?
             <Pie data={data} options={options} />
             :
-            <span className="text-slate-500 text-lg md:text-xl h-52 text-center flex items-center justify-center">Pas de données disponibles pour le moment</span>
+            <span className="text-slate-400 text-lg md:text-xl h-52 text-center flex flex-col items-center justify-center gap-y-5">
+            <FontAwesomeIcon icon={faCircleExclamation} size="2xl" />
+            Pas de données disponibles pour le moment
+          </span>
         }
       </div>
     </div>
