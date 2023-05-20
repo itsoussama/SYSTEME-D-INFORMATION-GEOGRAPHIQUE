@@ -26,10 +26,7 @@ from .models import (
     Douar,
     Reseau_hydro,
     TypeEtabSante,
-    # Etab_education_test,
-    # Region_V2,
-    # TestRgi,
-    # TestRgion
+    edu_changes,
 )
 
 admin.site.register(Region)
@@ -58,7 +55,4 @@ admin.site.register(NiveauVoirie)
 admin.site.register(Douar)
 admin.site.register(Reseau_hydro)
 admin.site.register(TypeEtabSante)
-# admin.site.register(Etab_education_test)
-# admin.site.register(Region_V2)
-# admin.site.register(TestRgi)
-# admin.site.register(TestRgion)
+admin.site.register(edu_changes)

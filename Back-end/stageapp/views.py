@@ -6,7 +6,12 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 
 
 def home(request):
-    return HttpResponse(f'This is Home page {get_token(request)}')
+    request.COOKIES['csrftoken'] = get_token(request)
+    x = request.COOKIES['csrftoken']
+    response = HttpResponse(f'This is Home page  {x}')
+    response.set_cookie(
+        'csrftoken', get_token(request))
+    return response
 
 
 def csrf(request):

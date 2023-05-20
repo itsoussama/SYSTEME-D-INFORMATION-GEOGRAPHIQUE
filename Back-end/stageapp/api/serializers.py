@@ -28,10 +28,15 @@ from ..models import (
     Douar,
     Reseau_hydro,
     TypeEtabSante,
-    # Etab_education_test,
-    # Region_V2,
-    # TestRgion,
+    edu_changes,
 )
+
+
+class CommuneSerializers(ModelSerializer):
+
+    class Meta:
+        model = Bdt_commune
+        fields = '__all__'
 
 
 class SecteurEduSerializers(ModelSerializer):
@@ -58,7 +63,7 @@ class SecteurSerializers(serializers.ModelSerializer):
 
 class TypeAttachementSerializers(ModelSerializer):
     class Meta:
-        model = Type_attachement,
+        model = Type_attachement
         fields = '__all__'
 
 
@@ -68,8 +73,15 @@ class TypeEnseignementSerializers(ModelSerializer):
         fields = '__all__'
 
 
+class deleteEtabEduSerializers(ModelSerializer):
+    class Meta:
+        model = edu_changes
+        fields = '__all__'
+
+
 class EtabEduSerializers(serializers.ModelSerializer):
     # Code_secteur = SecteurSerializers()
+    # Code_secteur = serializers.StringRelatedField(read_only=True)
     # Code_secteur = serializers.PrimaryKeyRelatedField(read_only=True)
     # Code_secteur = serializers.RelatedField(source='secteur', read_only=True)
 

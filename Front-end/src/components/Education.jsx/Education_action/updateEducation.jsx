@@ -4,7 +4,7 @@ import userImg from './../../../assets/user.png';
 import { useNavigate, useParams } from "react-router-dom";
 
 function UpdateEdu() {
-    const {user} = useContext(AuthContext)
+    const {user,authTokens} = useContext(AuthContext)
     const [etabEdu, setEtabEdu] = useState(null)
     // const [getEdu, setGetEdu] = useState(null)
     const [secteurs, setSecteurs] = useState(null)
@@ -19,37 +19,43 @@ function UpdateEdu() {
             fetch(`http://127.0.0.1:8000/api/edu/${id}/`, {
                 method: 'GET',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + String(authTokens?.access)
                 },
             }),
             fetch(`http://127.0.0.1:8000/api/secteurs/`, {
             method: 'GET',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens?.access)
             },
             }),
             fetch(`http://127.0.0.1:8000/api/nature/`, {
             method: 'GET',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens?.access)
             },
             }),
             fetch(`http://127.0.0.1:8000/api/secetub/`, {
                 method: 'GET',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + String(authTokens?.access)
                 },
             }),
             fetch(`http://127.0.0.1:8000/api/categorie/`, {
             method: 'GET',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens?.access)
             },
             }),
             fetch(`http://127.0.0.1:8000/api/type/`, {
             method: 'GET',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens?.access)
             },
             })
         ])
@@ -75,7 +81,8 @@ function UpdateEdu() {
         let response = await fetch(`http://127.0.0.1:8000/api/edu/${id}/update/`, {
             method: 'PUT',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + String(authTokens?.access)
             },
             body: JSON.stringify(etabEdu)
         });
@@ -90,7 +97,7 @@ function UpdateEdu() {
         <>
             <div className="container mx-auto px-7 md:px-14 py-16">
                 <div className="head flex justify-between items-center">
-                    <p className="text-xs md:text-xl">Ajouter enquéte education</p>
+                    <p className="text-xs md:text-xl">Modified enquéte education</p>
                     <span className="flex items-center md:gap-5">
                         <p className="text-xs md:text-lg mr-1">Salut, {user.name}</p>
                         <div className="user-img flex justify-center items-center bg-[#D9D9D9] rounded-full w-10 h-10 md:w-12 md:h-12">

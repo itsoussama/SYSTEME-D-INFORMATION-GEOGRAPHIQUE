@@ -33,7 +33,7 @@ SECRET_KEY = 'django-insecure-a2jdfnmh8*sr+iw!!-#+kndzw%_6(gk=g(fo8cyct&bpy)utp+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = []
 
 
 # Application definition
@@ -49,13 +49,32 @@ INSTALLED_APPS = [
     'corsheaders',
     'stageapp',
     'rest_framework',
+    'django_filters',
     'rest_framework_simplejwt.token_blacklist',
 ]
 
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'django.middleware.common.BrokenLinkEmailsMiddleware',
+]
+
 REST_FRAMEWORK = {
+    'DEFAULT_FILTER_BACKENDS': ['django_filters.rest_framework.DjangoFilterBackend'],
     'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework.authentication.TokenAuthentication',
         'rest_framework_simplejwt.authentication.JWTAuthentication',
-    )
+    ),
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.AllowAny',
+    ],
+
 }
 
 SIMPLE_JWT = {
@@ -98,17 +117,6 @@ SIMPLE_JWT = {
     "TOKEN_OBTAIN_SERIALIZER": "rest_framework_simplejwt.serializers.MyTokenObtainPairSerializer",
 }
 
-MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'corsheaders.middleware.CorsMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'django.middleware.common.BrokenLinkEmailsMiddleware',
-]
 
 ROOT_URLCONF = 'stage.urls'
 
@@ -134,10 +142,12 @@ WSGI_APPLICATION = 'stage.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases
 
+        # 'ENGINE': 'django.db.backends.postgresql',
+        # 'NAME': 'demo_db',
 DATABASES = {
     'default': {
         'ENGINE': 'django.contrib.gis.db.backends.postgis',
-        'NAME': 'test',
+        'NAME': 'demo_db',
         'USER': 'postgres',
         'PASSWORD': 'Ou@iss@2002',
         'HOST': 'localhost',
@@ -184,12 +194,22 @@ STATIC_URL = 'static/'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field
-CORS_ALLOWED_ORIGINS = ['http://127.0.0.1:5173']
-CORS_ORIGIN_WHITELIST = ['http://127.0.0.1:5173']
+CORS_ALLOWED_ORIGINS = ['http://localhost:5173', 'http://127.0.0.1:5173']
+CORS_ORIGIN_WHITELIST = ['http://localhost:5173', 'http://127.0.0.1:5173']
 CORS_ALLOW_CREDENTIALS = True
+# CSRF_USE_SESSIONS = True
 # CORS_ORIGIN_ALLOW_ALL = True
-CSRF_TRUSTED_ORIGINS = ['http://127.0.0.1:5173']
+CSRF_TRUSTED_ORIGINS = ['http://localhost:5173', 'http://127.0.0.1:5173']
 CORS_ALLOW_HEADERS = ['*']
 CORS_ALLOW_METHODS = ['*']
-CSRF_COOKIE_DOMAIN = '127.0.0.1:5173'
+CSRF_COOKIE_DOMAIN = ''
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# CORS_ALLOWED_ORIGINS = ['http://localhost:5173']
+# CORS_ORIGIN_WHITELIST = ['http://localhost:5173']
+# CORS_ALLOW_CREDENTIALS = True
+# # CORS_ORIGIN_ALLOW_ALL = True
+# CSRF_TRUSTED_ORIGINS = ['http://localhost:5173']
+# CORS_ALLOW_HEADERS = ['*']
+# CORS_ALLOW_METHODS = ['*']
+# CSRF_COOKIE_DOMAIN = 'localhost:5173'
+# DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

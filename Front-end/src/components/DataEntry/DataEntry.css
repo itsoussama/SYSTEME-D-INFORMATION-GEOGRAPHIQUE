@@ -3,7 +3,7 @@
     height: calc(100% - 72px);
 }
 
-.container > div{
+.container-bar > div{
     grid-template-columns: 1fr;
 }
 
@@ -11,7 +11,43 @@
     grid-template-columns: min-content 1fr;
     
 }
+@media(max-width: 768px) {
+    .section{
+        grid-template-columns: 1fr;
+    }
+    .form-container{
+        grid-template-rows: 1fr 1fr;
+        grid-template-columns: 1fr;
+    }
+}
 
+@media(max-width: 1180px) {
+    .form-container{
+        grid-template-rows: 1fr 1fr;
+        grid-template-columns: 1fr;
+    }
+ }
 /* .form-container .fieldset{
     grid-template-columns: ;
 } */
+.delete-popup > div > div{
+    padding: 20px 12px;
+    border-radius: 12px;
+}
+
+.MuiButton-root.ButtonSubmit{
+    background-color: #806B2F;
+    color: white;
+}
+.MuiButton-root.ButtonSubmit:hover{
+    background-color: #6b5927;
+}
+
+.MuiButton-root.ButtonRevert{
+    color: #806B2F;
+    background-color: #e1d4ad;
+}
+.MuiButton-root.ButtonRevert:hover{
+    color: white;
+    background-color: #d2be84;
+}

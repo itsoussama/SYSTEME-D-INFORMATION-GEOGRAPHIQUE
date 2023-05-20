@@ -3,6 +3,7 @@ module.exports = {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
+    'node_modules/flowbite-react/**/*.{js,jsx,ts,tsx}'
   ],
   theme: {
     extend: {
@@ -19,9 +20,7 @@ module.exports = {
         "fieldDrab-800": '#403618',
         "fieldDrab-900": '#2b2410',
         "mainColorHover": '#6c5a27',
-        
       }
     },
   },
-  plugins: [],
 }
